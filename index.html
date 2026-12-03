@@ -6319,7 +6319,14 @@ zoom|6|nv
 // (no direct browser-to-browser links, so restrictive mobile / school networks still work).
 // Same surface the game uses from Claude's room capability: join(name) -> { emit, on, presence, peers, onPeers, leave }.
 const MqttRoom = (() => {
-  const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+  // Several free public relays. The host connects to every relay it can reach and passes messages between them,
+  // so a guest whose network only lets one of them through can still find the room.
+  // TBMQ uses port 443 (the normal HTTPS port), which school and office networks rarely block.
+  const BROKERS = [
+    { url: 'wss://demo.tbmq.io:443/mqtt', username: 'demo', name: 'TBMQ' },
+    { url: 'wss://broker.emqx.io:8084/mqtt', name: 'EMQX' },
+    { url: 'wss://broker.hivemq.com:8884/mqtt', name: 'HiveMQ' }
+  ];
   const ROOT = 'zimu-mahjong/v2/';
   const STALE = 60000, BEAT = 15000;
   let libP = null;
@@ -6334,19 +6341,20 @@ const MqttRoom = (() => {
     next();
   }));
   const rid = () => Math.random().toString(36).slice(2, 10);
-  function connect(url, clientId, will) {
+  function connect(b, clientId, will) {
     return new Promise((ok, no) => {
       let done = false;
-      const c = window.mqtt.connect(url, { clientId, clean: true, keepalive: 20, connectTimeout: 8000, reconnectPeriod: 2000, will });
-      const t = setTimeout(() => { if (!done) { done = true; try { c.end(true); } catch (e) {} no(new Error('timeout')); } }, 9000);
+      const c = window.mqtt.connect(b.url, Object.assign({ clientId, clean: true, keepalive: 20, connectTimeout: 7000, reconnectPeriod: 2000, will }, b.username ? { username: b.username, password: '' } : {}));
+      const t = setTimeout(() => { if (!done) { done = true; try { c.end(true); } catch (e) {} no(new Error('逾時')); } }, 8000);
       c.once('connect', () => { if (!done) { done = true; clearTimeout(t); ok(c); } });
       c.once('error', e => { if (!done) { done = true; clearTimeout(t); try { c.end(true); } catch (x) {} no(e); } });
     });
   }
-  async function tryBroker(url, name, create) {
+  // connect to one relay; resolves with { present, api } once retained presences have had time to arrive
+  async function tryBroker(b, name) {
     const myId = 'zm' + rid();
     const base = ROOT + name + '/', presTopic = base + 'p/' + myId, msgTopic = base + 'm';
-    const c = await connect(url, myId, { topic: presTopic, payload: '', qos: 1, retain: true });
+    const c = await connect(b,  myId, { topic: presTopic, payload: '', qos: 1, retain: true });
     const others = new Map(), handlers = {}, peerFns = [];
     let myPres = Object.freeze({}), cached = Object.freeze([]), last = new Map(), alive = true;
     const snapshot = () => {
@@ -6385,17 +6393,16 @@ const MqttRoom = (() => {
         } catch (e) {}
       }
     });
-    await new Promise((ok, no) => c.subscribe([base + 'p/+', msgTopic], { qos: 1 }, e => e ? no(e) : ok()));
+    await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('subscribe timeout')), 6000); c.subscribe([base + 'p/+', msgTopic], { qos: 1 }, e => { clearTimeout(t); e ? no(e) : ok(); }); });
     // retained presences arrive right after subscribing
     await new Promise(r => setTimeout(r, 1800));
-    const present = [...others.values()].length;
-    if (create && present) { alive = false; c.end(true); throw new Error('這個房號正在使用，請重新建立'); }
-    if (!create && !present) { alive = false; c.end(true); return null; }
+    const present = [...others.values()].filter(o => Date.now() - o.seen < STALE).length;
     const pubPres = () => { if (alive) c.publish(presTopic, JSON.stringify({ p: myPres, ts: Date.now() }), { qos: 1, retain: true }); };
     const beat = setInterval(() => { pubPres(); notify(); }, BEAT);
     pubPres(); notify();
-    return {
-      name,
+    const close = () => { alive = false; try { c.end(true); } catch (e) {} };
+    return { present, close, relay: b.name, api: {
+      name, relay: b.name,
       emit: async (topic, data) => { if (alive) c.publish(msgTopic, JSON.stringify({ f: myId, t: topic, d: data }), { qos: 0 }); },
       on: (topic, fn) => { (handlers[topic] = handlers[topic] || []).push(fn); return () => { handlers[topic] = handlers[topic].filter(f => f !== fn); }; },
       presence: async patch => { myPres = Object.freeze(Object.assign({}, myPres, patch)); pubPres(); notify(); },
@@ -6403,19 +6410,49 @@ const MqttRoom = (() => {
       onPeers: fn => { peerFns.push(fn); setTimeout(() => fn({ peers: cached, joined: cached, left: [], updated: [] }), 0); return () => {}; },
       connected: () => alive && c.connected,
       leave: async () => { if (!alive) return; alive = false; clearInterval(beat); c.publish(presTopic, '', { qos: 1, retain: true }, () => c.end()); setTimeout(() => { try { c.end(true); } catch (e) {} }, 1500); }
+    } };
+  }
+  // host side: one room object over several relays (the game is host-centred, so guests only ever talk to the host)
+  function multi(list, name) {
+    const apis = list.map(x => x.api);
+    const peersAll = () => {
+      const out = []; let mine = false;
+      apis.forEach(a => a.peers().forEach(p => { if (p.isMe) { if (mine) return; mine = true; } out.push(p); }));
+      return Object.freeze(out);
+    };
+    return {
+      name, relay: list.map(x => x.relay).join('＋'),
+      emit: async (t, d) => { apis.forEach(a => a.emit(t, d).catch(() => {})); },
+      on: (t, fn) => { const offs = apis.map(a => a.on(t, fn)); return () => offs.forEach(o => o()); },
+      presence: async patch => { await Promise.all(apis.map(a => a.presence(patch))); },
+      peers: peersAll,
+      onPeers: fn => { const offs = apis.map(a => a.onPeers(ch => {
+        const all = peersAll(), ids = new Set(all.map(p => p.peer));
+        fn({ peers: all, joined: ch.joined.filter(p => ids.has(p.peer)), left: ch.left.filter(p => !p.isMe), updated: ch.updated.filter(p => ids.has(p.peer)) });
+      })); return () => offs.forEach(o => o && o()); },
+      connected: () => apis.some(a => a.connected()),
+      leave: async () => { await Promise.all(apis.map(a => a.leave().catch(() => {}))); }
     };
   }
   async function join(name, opt = {}) {
-    await loadLib();
-    let lastErr = null;
-    for (const url of BROKERS) {
-      try {
-        const r = await tryBroker(url, name, !!opt.create);
-        if (r) return r;
-      } catch (e) { lastErr = e; if (e && /正在使用/.test(e.message)) throw e; }
+    const step = typeof opt.onStep === 'function' ? opt.onStep : null;
+    step && step('載入連線工具…');
+    await Promise.race([loadLib(), new Promise((_, no) => setTimeout(() => no(new Error('連線工具載入逾時，請檢查網路後再試')), 12000))]);
+    step && step(opt.create ? '建立房間中（同時連 ' + BROKERS.length + ' 個中繼伺服器）…' : '尋找房間中…');
+    // try every relay at the same time
+    const res = await Promise.all(BROKERS.map(b => tryBroker(b, name).then(r => ({ ok: true, r, b }), e => ({ ok: false, b, e }))));
+    const good = res.filter(x => x.ok).map(x => x.r);
+    const fails = res.filter(x => !x.ok).map(x => x.b.name + '：' + ((x.e && (x.e.message || x.e.code)) || '失敗'));
+    const closeAll = keep => good.forEach(r => { if (r !== keep) r.close(); });
+    if (!good.length) throw new Error('連不上任何中繼伺服器（' + fails.join('、') + '）。可能是這個網路擋住了，換手機網路或別的 Wi-Fi 試試');
+    if (opt.create) {
+      if (good.some(r => r.present)) { closeAll(null); throw new Error('這個房號正在使用，請重新建立'); }
+      return good.length === 1 ? good[0].api : multi(good, name);
     }
-    if (!opt.create) throw new Error(lastErr ? '連不上中繼伺服器，請檢查網路' : '找不到這個房間，確認房號是否正確，或請房主重新建立');
-    throw new Error('連不上中繼伺服器，請檢查網路');
+    const hit = good.find(r => r.present);
+    if (!hit) { closeAll(null); throw new Error('找不到這個房間，確認房號是否正確，或請房主重新建立' + (fails.length ? '（這台連不上：' + fails.map(f => f.split('：')[0]).join('、') + '）' : '')); }
+    closeAll(hit);
+    return hit.api;
   }
   return { join, kind: 'relay' };
 })();
@@ -6754,7 +6791,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261203.2148';
+const APP_VERSION = '20261203.2228';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -7128,7 +7165,7 @@ function statusHTML() {
   const left = [...L.loose, ...L.comp], n = left.length, grouped = myTotal() - n;
   const ptsNote = pts >= REQ ? '' : '，但還不到 1 台（要有一個 L3 以上、或 7 個字母以上的字）';
   if ((myTurn() || myClaim()) && myTotal() === 14) {
-    if (L.comp.some(o => o.claimed)) return `<span>拿來的牌要拼進單字裡。已組好 ${grouped - 1} 張。</span>`;
+    if (L.comp.some(o => o.claimed)) return `<span>拿來的牌（黃框）要拼進單字裡，放在字的哪個位置都可以。點它可以移到最後面；按「組成單字」時也會自動找對的位置。</span>`;
     if (eyeOK(left) && pts < REQ) return `<span class="warn">牌型已經可以胡${ptsNote}，現在不能胡。${n ? '點一張剩下的牌打出去' : '按「拆開一個字」，再打出一張'}，之後換成難一點的字。</span>`;
     if (eyeOK(left)) return '<span class="ok">可以胡了！</span>';
     return `<span>已組好 ${grouped} 張，還有 ${n} 張沒成字。胡牌時最多剩 1 張，或一對相同字母當眼。</span>`;
@@ -7142,7 +7179,18 @@ function ungroupToComp(i) {
   L.comp.push(...g.tiles); L.groups.splice(i, 1); hideModal(); render();
 }
 function compWord() { return L.comp.map(letterOf).join(''); }
+// the claimed tile may sit anywhere in the word: if the spelling as tapped is not a word, try the claimed tile in every other position
+function placeClaimed() {
+  const c = L.comp.find(o => o.claimed);
+  if (!c || L.comp.length < 2 || L.comp.some(o => o.t === WILD && o.as == null) || wordInfo(compWord())) return;
+  const rest = L.comp.filter(o => o !== c);
+  for (let i = 0; i <= rest.length; i++) {
+    const arr = [...rest.slice(0, i), c, ...rest.slice(i)];
+    if (wordInfo(arr.map(letterOf).join(''))) { L.comp = arr; return; }
+  }
+}
 function makeGroup() {
+  placeClaimed();
   const w = compWord(), ml = V.ml;
   if (L.comp.some(o => o.t === WILD && o.as == null)) return toast('先替萬用牌選一個字母');
   if (w.length < ml) return toast(`單字至少要 ${ml} 個字母`);
@@ -7180,7 +7228,11 @@ function tapLoose(id) {
 }
 function tapComp(id) {
   const o = L.comp.find(x => x.id === id); if (!o) return;
-  if (o.claimed) return toast('拿來的牌要用掉，或按「放棄這張」');
+  if (o.claimed) {
+    // tapping the claimed tile moves it to the end, so the next letters go after it
+    L.comp = L.comp.filter(x => x !== o); L.comp.push(o); render();
+    return toast('拿來的牌移到最後了，接著點的字母會排在它後面（放在哪裡都可以）');
+  }
   L.comp = L.comp.filter(x => x.id !== id); if (o.t === WILD) o.as = null;
   L.loose.push(o); render();
 }
@@ -7218,7 +7270,7 @@ function endFlow() {
   }
   if (!V || V.ph !== 'end') { if ($('#mbody').dataset.kind === 'end') hideModal(); return; }
   const r = V.res;
-  if (r && r.draw) { if (L.shownRound !== V.g) { L.shownRound = V.g; showModal(`<h2>流局</h2><p class="sub">牌摸完了，沒有人胡，籌碼不變。</p>${standingsHTML(null)}<div id="reveal">${revealHTML()}</div>${r.last ? finalHTML() : ''}${nextBtn()}`, 'end'); } return; }
+  if (r && r.draw) { if (L.shownRound !== V.g) { L.shownRound = V.g; showModal(`${r.last ? finalHTML() : ''}<h2>流局</h2><p class="sub">牌摸完了，沒有人胡，籌碼不變。</p>${r.last ? '' : standingsHTML(null)}<div id="reveal">${revealHTML()}</div>${nextBtn()}`, 'end'); } return; }
   if (!r) return;
   if (r.pending) {
     if (r.winner === me && L.quizRound !== V.g) { L.quizRound = V.g; quizFlow(r.words); }
@@ -7231,13 +7283,13 @@ function endFlow() {
   const how = r.tsumo ? `自摸 ${tileHTML(r.wt, 'sm hl')}` : `胡 ${r.from === me ? '你' : esc(seatName(r.from))}打出的 ${tileHTML(r.wt, 'sm hl')}`;
   const marks = r.ok ? r.words.map((x, i) => x.pts && meaningOf(x.b) ? (r.ok[i] ? ' <span class="okm">✓</span>' : ' <span class="badm">✗</span>') : '') : null;
   const tai = r.total;
-  showModal(`<h2>${who}${r.tsumo ? '自摸' : '胡了'}！</h2>
+  showModal(`${r.last ? finalHTML() : ''}<h2>${r.last ? '最後一局：' : ''}${who}${r.tsumo ? '自摸' : '胡了'}！</h2>
     <p class="sub big">${how}${r.tsumo ? '，三家各付' : `，${r.from === me ? '你' : esc(seatName(r.from))}放槍`}</p>
     ${handHTML(r)}
     <table class="sc"><tbody>${r.lines.map(l => `<tr><td>${esc(l[0])}</td><td>${l[1] > 0 ? '+' : ''}${l[1]} 台</td></tr>`).join('')}<tr class="tot"><td>合計</td><td>${tai} 台</td></tr></tbody></table>
     <p class="note">每家付：底 ${BASE} ＋ ${tai} 台 × ${PER} ＝ <b>${r.amt}</b> 籌碼${r.tsumo ? '（自摸三家都付）' : ''}</p>
     ${standingsHTML(r.delta)}
-    <h3>胡牌的字</h3>${wordTable(r.words, marks)}<div id="reveal">${revealHTML()}</div>${r.last ? finalHTML() : ''}${nextBtn()}`, 'end');
+    <h3>胡牌的字</h3>${wordTable(r.words, marks)}<div id="reveal">${revealHTML()}</div>${nextBtn()}`, 'end');
 }
 function handHTML(r) {
   if (!r.hand) return '';
@@ -7257,7 +7309,7 @@ function standingsHTML(delta) {
 function finalHTML() {
   const rk = ranks(V.sc), win = [0, 1, 2, 3].filter(p => rk[p] === 1);
   const name = Object.values(MATCH).find(m => m.n === V.mn) || { name: '' };
-  return `<div class="final"><h3>${esc(name.name)}結束：最終排名</h3><p class="big">${win.map(p => p === me ? '你' : esc(seatName(p))).join('、')} 第一名！</p>${standingsHTML(null)}</div>`;
+  return `<div class="final"><h2>🏁 ${esc(name.name)}打完了，比賽結束</h2><h3>最終排名</h3><p class="big">${win.map(p => p === me ? '你' : esc(seatName(p))).join('、')} 第一名！</p>${standingsHTML(null)}</div>`;
 }
 function revealHTML() {
   if (!V || !V.sh) return '';
@@ -7268,7 +7320,12 @@ function revealHTML() {
   }).join('');
   return `<h3>攤牌：其他人排了什麼</h3><p class="note">已拼好的字（點一下看意思）＋還沒用到的牌。</p>${rows}`;
 }
-const nextBtn = () => { const last = V && V.res && V.res.last; const m = MATCH[cfg.match].name; return amHost ? `<div class="acts"><button class="btn pri" data-act="next">${last ? `再來${m}` : '下一局'}</button></div>` : `<p class="note">等房主${last ? '開新的一場' : '開下一局'}。</p>`; };
+const nextBtn = () => {
+  const last = V && V.res && V.res.last, m = (MATCH[cfg.match] || {}).name || '';
+  if (!last) return amHost ? `<div class="acts"><button class="btn pri" data-act="next">下一局</button></div>` : `<p class="note">等房主開下一局。</p>`;
+  // the match is over: nothing starts until the host explicitly asks for a brand-new match
+  return amHost ? `<div class="acts"><button class="btn" data-act="closeend">看一下桌面</button><button class="btn pri" data-act="newmatch">開新的一場（${esc(m)}，籌碼重算）</button></div>` : `<p class="note">比賽結束！等房主決定要不要再開一場。</p>`;
+};
 const links = w => `<a href="https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(w)}" target="_blank" rel="noopener">劍橋</a> · <a href="https://www.collinsdictionary.com/dictionary/english/${encodeURIComponent(w)}" target="_blank" rel="noopener">柯林斯</a>`;
 const lvBadge = x => x ? `<span class="lv l${x.lv}${x.src === 'est' ? ' es' : ''}">${x.src === 'est' ? '估' : ''}L${x.lv}</span>` : '';
 function meaningHTML(m) { return m ? senses(m).map(s => { const p = s.match(POSRE); return `<div class="sn">${p ? `<i>${p[0]}</i>` : ''}${esc(s.replace(POSRE, ''))}</div>`; }).join('') : '<div class="sn mute">（沒有中文釋義，請查字典）</div>'; }
@@ -7339,7 +7396,7 @@ function render() {
   }).join('');
   $('#opps').innerHTML = opp;
   const mname = (Object.values(MATCH).find(m => m.n === V.mn) || {}).name || '';
-  $('#info').innerHTML = `${net ? `<span class="room">房間 ${esc(net.code)}</span>` : ''}<span>${esc(roundName(V.r, V.mn))}${V.mn > 1 ? `（${mname}第 ${V.r + 1}/${V.mn} 局）` : ''}</span><span>牌牆 ${V.wl}</span><span>你：第 ${rk[me]} 名 · ${V.sc[me].toLocaleString()}${me === V.d ? ' · 莊' : ''}</span><span>提示 ${L.hints}</span>`;
+  $('#info').innerHTML = `${net ? `<span class="room">房間 ${esc(net.code)}</span>` : ''}<span>${esc(roundName(V.r, V.mn))}${V.mn > 1 ? `（${mname}第 ${V.r + 1}/${V.mn} 局${V.r + 1 === V.mn ? '・最後一局' : ''}）` : ''}</span><span>牌牆 ${V.wl}</span><span>你：第 ${rk[me]} 名 · ${V.sc[me].toLocaleString()}${me === V.d ? ' · 莊' : ''}</span><span>提示 ${L.hints}</span>`;
   $('#msg').textContent = V.msg;
   $('#log').innerHTML = (V.log || []).filter(e => e.k === 'eat').slice(-3).map(e => `<div>${esc(e.p === me ? '你' : relName(e.p))}吃了${esc(e.f === me ? '你' : relName(e.f))}的 ${tileHTML(e.t, 'xs')}，亮出 <b>${esc(e.w.toUpperCase())}</b></div>`).join('');
   $('#pool').innerHTML = poolHTML();
@@ -7354,6 +7411,7 @@ function render() {
   $('#compw').innerHTML = cw ? `<b>${esc(cw.toUpperCase())}</b>${ci ? `<span class="pv">${lvBadge(ci)}${canLook() ? ' ' + esc(shortMeaning(meaningOf(ci.b))) : ''}</span>` : cw.length >= V.ml ? '<span class="pv mute">不是單字</span>' : ''}` : '';
   $('#hand').innerHTML = L.loose.map(o => `<button class="tb" data-l="${o.id}">${tileHTML(o, o.id === L.drawnId ? 'nw' : '')}</button>`).join('');
   const turn = myTurn(), claim = myClaim(), acts = [];
+  if (V && V.ph === 'end' && V.res && !V.res.pending) acts.push(`<button class="btn pri" data-act="showend">${V.res.last ? '看最終排名' : '看這局結果'}</button>`);
   if (L.comp.length >= V.ml) acts.push(`<button class="btn pri" data-act="group">組字</button>`);
   if (turn && L.comp.length === 1 && !L.comp[0].claimed && myTotal() === 14) acts.push(`<button class="btn dis" data-act="discard">打出 ${L.comp[0].t === WILD ? '萬用' : letterOf(L.comp[0]).toUpperCase()}</button>`);
   const leftT = [...L.loose, ...L.comp], left = leftT.length;
@@ -7396,7 +7454,7 @@ function panel(name) {
     <li><b>算哪些字：</b>大考中心參考詞彙表的 6,000 多字照官方等級；它們的變化形（-s、-ed、-ing、不規則變化）算原形等級；其他真的英文字也能用，等級由程式估計，標成「估」。</li>
     <li><b>打牌：</b>只點一張牌，按「打出」。</li>
     <li><b>胡：</b>最多剩 1 張單牌、或一對相同字母當「眼」，其他牌都要組成單字，而且至少 1 台。14 張全部成字叫「全字胡」，多 1 台。吃別人的牌胡時，吃來的那張要拼進單字，不能當眼。手牌上方會一直顯示還差幾張、聽哪張牌。想把字母加到組好的字後面（PLAN→PLANE、加 S），點那個字選「拆到拼字區」。</li>
-    <li><b>拿別人的牌：</b>別人打牌後有幾秒可以按「拿」，用那張拼一個字（會亮出來），或直接拼完整手牌胡牌。</li>
+    <li><b>拿別人的牌：</b>別人打牌後有幾秒可以按「拿」，用那張拼一個字（會亮出來），或直接拼完整手牌胡牌。拿來的那張放在字的哪個位置都可以（拿 A 可以拼 CAT），不用放第一個。</li>
     <li><b>萬用牌（萬）：</b>可以當任何字母。</li>
     <li><b>籌碼：</b>每人起始 2,000。胡牌時放槍的人付「底 100 ＋ 台數 × 20」，自摸則三家都付。一場可以打一局、一圈（4 局）或一將（4 圈 16 局），結束時依籌碼排名。</li>
     <li><b>台數：</b>每個字 L3=1、L4=2、L5=3、L6=4，7 字母以上 +1、9 字母以上 +2；錯題本裡的字加倍；自摸 +1、門清 +1、全部同一等級 +3；每用一次提示 −1。</li>
@@ -7510,13 +7568,14 @@ function lobbyHTML() {
   const nick = `<label class="fld"><span>你的暱稱</span><input id="nick" maxlength="12" value="${esc(myName)}" placeholder="例如：小明"></label>`;
   if (!net) return `<h2>真人對戰</h2>${nick}
     <div class="acts"><button class="btn pri" data-act="mk">建立房間</button></div>
-    <p class="note">或輸入朋友給你的房號：</p><div class="fld"><input id="code" maxlength="6" placeholder="房號" autocapitalize="off"><button class="btn" data-act="jn">加入</button></div>
+    <p class="note">或輸入朋友給你的房號：</p><div class="fld"><input id="code" maxlength="6" placeholder="房號" autocapitalize="off" autocomplete="off"><button class="btn" data-act="jn">加入</button></div>
+    <p class="note" id="netstep" aria-live="polite"></p>
     <p class="note">2–4 人都能開，空位由電腦補上。${peerMode ? '朋友打開同一個網址就能加入。連線經過免費的公開中繼伺服器（MQTT）轉送，各種網路都能連；房號就是密碼，不要公開貼出來。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
   const ps = peersHere(), hostP = ps.find(p => p.presence && p.presence.host);
   const nPlayers = Math.min(4, ps.filter(sameVer).length);
   const list = ps.slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0)).map(p => `<li>${esc((p.presence && p.presence.name) || '玩家')}${p.sameTab ? '（你）' : ''}${p === hostP ? ' · 房主' : ''}${sameVer(p) ? '' : ' <b class="badm">版本不同，請他重新整理頁面</b>'}</li>`).join('');
   const started = amHost ? !!(H && H.net) : !!V;
-  return `<h2>房間 ${esc(net.code)}</h2>${nick}<p class="sub">把房號 <b>${esc(net.code)}</b> 給朋友。</p><ul class="pl">${list || '<li>等待中…</li>'}</ul>
+  return `<h2>房間 ${esc(net.code)}</h2>${nick}<p class="sub">把房號 <b>${esc(net.code)}</b> 給朋友。${R && R.relay ? `<br><small class="sub">中繼：${esc(R.relay)}</small>` : ''}</p><ul class="pl">${list || '<li>等待中…</li>'}</ul>
     <div class="acts">${net.role === 'host' && !started ? `<button class="btn pri" data-act="go">開始對局（${nPlayers} 人＋${4 - nPlayers} 電腦）</button>` : ''}${net.role === 'client' && !started ? '<span class="note">等房主開始…</span>' : ''}<button class="btn" data-act="leave">離開房間</button></div>`;
 }
 async function openRoom(code, role) {
@@ -7524,8 +7583,15 @@ async function openRoom(code, role) {
   if (joining) return;
   if (R) return toast('你已經在房間裡了，要換房間請先按「離開房間」');
   joining = true;
+  const stepEl = () => document.getElementById('netstep');
+  const step = t => { const el = stepEl(); if (el) el.textContent = t; };
+  document.querySelectorAll('[data-act=mk],[data-act=jn]').forEach(x => { x.disabled = true; });
+  step(role === 'host' ? '建立房間中…' : '加入房間中…');
   try {
-    R = await room.join('lm-' + code, { create: role === 'host' });
+    R = await Promise.race([
+      room.join('lm-' + code, { create: role === 'host', onStep: step }),
+      new Promise((_, no) => setTimeout(() => no(new Error('連線逾時，請再按一次，或換個網路試試')), 30000))
+    ]);
     const myPeer = (R.peers().find(p => p.sameTab) || {}).peer || null;
     net = { code, role, myPeer, hostPeer: null };
     R.presence({ name: myName || '玩家', host: role === 'host', t: Date.now(), pid: myPid, v: APP_VERSION }).catch(() => {});
@@ -7559,8 +7625,12 @@ async function openRoom(code, role) {
       netSend('hello', {});
     }
     panel('net');
-  } catch (e) { toast('連不上房間：' + (e && e.message || e)); R = null; net = null; }
-  finally { joining = false; }
+  } catch (e) {
+    const msg = '連不上房間：' + (e && e.message || e);
+    toast(msg, 5000); R = null; net = null;
+    if ($('#mbody').dataset.kind === 'panel:net') { panel('net'); const el = stepEl(); if (el) { el.textContent = msg; el.classList.add('badm'); } }
+  }
+  finally { joining = false; document.querySelectorAll('[data-act=mk],[data-act=jn]').forEach(x => { x.disabled = false; }); }
 }
 // a player who reloads or reconnects comes back to their own seat instead of becoming a second player
 function rebindSeats() {
@@ -7643,14 +7713,17 @@ document.addEventListener('click', e => {
   else if (a === 'ungroup') ungroup(+b.dataset.gi);
   else if (a === 'tocomp') ungroupToComp(+b.dataset.gi);
   else if (a === 'unstick') { ungroup(L.groups.length - 1); toast('拆開了最後一個字。點一張牌就能打出', 3000); }
-  else if (a === 'next') { hideModal(); hNext(); }
+  else if (a === 'next') { if (V && V.res && V.res.last) return; hideModal(); hNext(); }
+  else if (a === 'newmatch') { hideModal(); hNext(); }
+  else if (a === 'closeend') { hideModal(); }
+  else if (a === 'showend') { L.shownRound = -1; endFlow(); }
   else if (a === 'close') hideModal();
   else if (a === 'reload') location.reload();
   else if (a === 'clearbook') { mistakes = {}; store.set('lm_mistakes', mistakes); panel('book'); }
   else if (a === 'imp-merge') importWords('merge'); else if (a === 'imp-replace') importWords('replace');
   else if (a === 'imp-reset') { try { localStorage.removeItem('lm_dict'); } catch (x) {} loadDict(); toast('已恢復官方詞表'); panel('dict'); }
   else if (a === 'mk') openRoom(Math.random().toString(36).slice(2, 6), 'host');
-  else if (a === 'jn') { const c = ($('#code').value || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (c) openRoom(c, 'client'); }
+  else if (a === 'jn') { const c = ($('#code').value || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (c) openRoom(c, 'client'); else toast('先輸入房號'); }
   else if (a === 'go') startNetGame();
   else if (a === 'leave') { hideModal(); leaveRoom(); }
 });
