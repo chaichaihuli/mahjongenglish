@@ -243,3 +243,11 @@ from the Ispell distribution they are under the Ispell copyright:
   LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
   ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
   POSSIBILITY OF SUCH DAMAGE.
+
+----------------------------------------------------------------------
+Word difficulty levels in en.txt (the number at the end of each line)
+are derived from wordfreq word-frequency data:
+  wordfreq, by Robyn Speer et al. — https://github.com/rspeer/wordfreq
+  Data licensed under Creative Commons Attribution-ShareAlike 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+The level numbers in en.txt are therefore shared under CC BY-SA 4.0 as well.
