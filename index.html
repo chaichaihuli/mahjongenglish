@@ -6768,6 +6768,7 @@ if (!MATCH[cfg.match]) cfg.match = 'round';
 cfg.diff = { easy: 'A2', normal: 'B1', hard: 'B2' }[cfg.diff] || (DIFF[cfg.diff] ? cfg.diff : 'B1');
 let mistakes = store.get('lm_mistakes', {});
 let myName = store.get('lm_name', '');
+const myPid = (() => { let p = store.get('lm_pid', ''); if (!p) { p = Math.random().toString(36).slice(2, 12); store.set('lm_pid', p); } return p; })();
 
 // ================= dictionaries =================
 let entries = [], D = null;
@@ -6855,7 +6856,7 @@ function hDraw(p) {
   if (H.seats[p].kind === 'ai') hT = setTimeout(() => hAI(p), 750);
 }
 function hAI(p) {
-  if (!H || H.phase !== 'turn' || H.cur !== p) return;
+  if (!H || H.phase !== 'turn' || H.cur !== p || H.seats[p].kind !== 'ai') return;
   if (LM.canWinEye(H.aiDict[p], LM.countsOf(H.hands[p]))) return hWinAI(p, -1);
   hDiscard(p, H.hands[p][LM.aiDiscard(H.aiDict[p], H.hands[p])]);
 }
@@ -6903,7 +6904,7 @@ function aiClaim(q, p, t) {
   H.msg = `${H.seats[q].name}吃了 ${letter(t)}，亮出 ${f.s.toUpperCase()}。`;
   pub();
   hT = setTimeout(() => {
-    if (!H || H.phase !== 'turn' || H.cur !== q) return;
+    if (!H || H.phase !== 'turn' || H.cur !== q || H.seats[q].kind !== 'ai') return;
     if (H.hands[q].length && LM.canWinEye(H.aiDict[q], LM.countsOf(H.hands[q]))) return hWinAI(q, p);
     hDiscard(q, H.hands[q][LM.aiDiscard(H.aiDict[q], H.hands[q])]);
   }, 900);
@@ -7479,7 +7480,20 @@ let room = null, R = null, net = null, roomState = 'loading';
   if ($('#mbody').dataset.kind === 'panel:net') panel('net');
 })();
 function netSend(topic, data) { if (R) R.emit(topic, data).catch(() => {}); }
-const peersHere = () => R ? R.peers().filter(p => p.kind === 'viewer') : [];
+// one entry per player: several tabs / double joins of the same browser share a player id, keep the newest
+const peersHere = () => {
+  if (!R) return [];
+  const best = new Map(), out = [];
+  for (const p of R.peers()) {
+    if (p.kind !== 'viewer') continue;
+    const pid = p.presence && p.presence.pid;
+    if (!pid) { out.push(p); continue; }
+    const cur = best.get(pid);
+    if (!cur || p.sameTab || (!cur.sameTab && ((p.presence.t || 0) > (cur.presence.t || 0)))) best.set(pid, p);
+  }
+  return out.concat([...best.values()]);
+};
+let joining = false;
 function lobbyHTML() {
   if (roomState === 'loading') return '<h2>真人對戰</h2><p>連線中…</p>';
   if (!room) return `<h2>真人對戰</h2><p>這個畫面沒辦法連線對戰。對戰需要在 Claude 裡打開這個頁面，而且每個人都要被分享成「協作者」以上的權限（只能檢視的人或公開連結無法加入）。</p>`;
@@ -7490,23 +7504,28 @@ function lobbyHTML() {
     <p class="note">或輸入朋友給你的房號：</p><div class="fld"><input id="code" maxlength="6" placeholder="房號" autocapitalize="off"><button class="btn" data-act="jn">加入</button></div>
     <p class="note">2–4 人都能開，空位由電腦補上。${peerMode ? '朋友打開同一個網址就能加入。連線是瀏覽器之間直接連（PeerJS），少數公司或學校網路可能擋住，換成手機網路通常就能連。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
   const ps = peersHere(), hostP = ps.find(p => p.presence && p.presence.host);
+  const nPlayers = Math.min(4, ps.length);
   const list = ps.slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0)).map(p => `<li>${esc((p.presence && p.presence.name) || '玩家')}${p.sameTab ? '（你）' : ''}${p === hostP ? ' · 房主' : ''}</li>`).join('');
   const started = amHost ? !!(H && H.net) : !!V;
   return `<h2>房間 ${esc(net.code)}</h2>${nick}<p class="sub">把房號 <b>${esc(net.code)}</b> 給朋友。</p><ul class="pl">${list || '<li>等待中…</li>'}</ul>
-    <div class="acts">${net.role === 'host' && !started ? `<button class="btn pri" data-act="go">開始對局（${Math.min(4, ps.length)} 人＋${Math.max(0, 4 - ps.length)} 電腦）</button>` : ''}${net.role === 'client' && !started ? '<span class="note">等房主開始…</span>' : ''}<button class="btn" data-act="leave">離開房間</button></div>`;
+    <div class="acts">${net.role === 'host' && !started ? `<button class="btn pri" data-act="go">開始對局（${nPlayers} 人＋${4 - nPlayers} 電腦）</button>` : ''}${net.role === 'client' && !started ? '<span class="note">等房主開始…</span>' : ''}<button class="btn" data-act="leave">離開房間</button></div>`;
 }
 async function openRoom(code, role) {
   if (!room) return;
+  if (joining) return;
+  if (R) return toast('你已經在房間裡了，要換房間請先按「離開房間」');
+  joining = true;
   try {
     R = await room.join('lm-' + code, { create: role === 'host' });
     const myPeer = (R.peers().find(p => p.sameTab) || {}).peer || null;
     net = { code, role, myPeer, hostPeer: null };
-    R.presence({ name: myName || '玩家', host: role === 'host', t: Date.now() }).catch(() => {});
+    R.presence({ name: myName || '玩家', host: role === 'host', t: Date.now(), pid: myPid }).catch(() => {});
     R.onPeers(ch => {
       if (!net.myPeer) net.myPeer = (R.peers().find(p => p.sameTab) || {}).peer || null;
       if (net.role === 'host' && H && H.net) {
+        rebindSeats();
         ch.left.forEach(p => { const i = H.seats.findIndex(s => s.peer === p.peer); if (i > 0) seatToAI(i); });
-        if (ch.joined.length) netSend('st', snap());
+        if (ch.joined.length || ch.updated.length) netSend('st', snap());
       }
       if (net.role === 'client' && net.hostPeer && ch.left.some(p => p.peer === net.hostPeer)) { toast('房主離線了，回到單人模式', 4000); leaveRoom(); }
       if ($('#mbody').dataset.kind === 'panel:net') panel('net');
@@ -7531,9 +7550,22 @@ async function openRoom(code, role) {
     }
     panel('net');
   } catch (e) { toast('連不上房間：' + (e && e.message || e)); R = null; net = null; }
+  finally { joining = false; }
+}
+// a player who reloads or reconnects comes back to their own seat instead of becoming a second player
+function rebindSeats() {
+  const here = peersHere();
+  H.seats.forEach((s, i) => {
+    if (i === 0 || !s.pid) return;
+    const p = here.find(x => x.presence && x.presence.pid === s.pid);
+    if (!p || p.peer === s.peer) return;
+    s.peer = p.peer; H.ack[i] = 0;
+    if (s.kind === 'ai' && s.human) { s.kind = 'human'; s.name = s.baseName; H.aiDict[i] = null; H.msg = `${s.name}回來了。`; }
+    pub();
+  });
 }
 function seatToAI(i) {
-  const s = H.seats[i]; s.kind = 'ai'; s.peer = null; s.name += '（電腦接手）'; H.aiDict[i] = makeAIDict();
+  const s = H.seats[i]; if (s.kind === 'ai') return; s.human = true; s.baseName = s.name; s.kind = 'ai'; s.peer = null; s.name += '（電腦代打）'; H.aiDict[i] = makeAIDict();
   if (H.phase === 'claim' && H.claim.by === i) { const { from, t } = H.claim; H.hands[i].splice(H.hands[i].lastIndexOf(t), 1); H.rivers[from].push(t); H.claim = null; H.phase = 'window'; H.passed = [0, 1, 2, 3]; return hResolve(from); }
   if (H.phase === 'turn' && H.cur === i) { if (H.hands[i].length + H.exposed[i].reduce((a, g) => a + g.t.length, 0) === 14) hT = setTimeout(() => hAI(i), 600); }
   if (H.phase === 'window') { const humans = [0, 1, 2, 3].filter(q => q !== H.last.p && H.seats[q].kind === 'human'); if (humans.every(q => H.passed.includes(q))) hResolve(H.last.p); }
@@ -7544,8 +7576,8 @@ function hAct0settle(i) { const r = H.res; const { lines, total } = scoreLines(r
 function startNetGame() {
   const ps = peersHere().slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0));
   const mine = ps.find(p => p.sameTab), others = ps.filter(p => !p.sameTab && p.peer !== (mine && mine.peer)).slice(0, 3);
-  const seats = [{ kind: 'human', name: myName || '房主', peer: mine ? mine.peer : null }];
-  others.forEach(p => seats.push({ kind: 'human', name: ((p.presence && p.presence.name) || '玩家').slice(0, 12), peer: p.peer }));
+  const seats = [{ kind: 'human', name: myName || '房主', peer: mine ? mine.peer : null, pid: myPid }];
+  others.filter(p => !(p.presence && p.presence.pid === myPid)).forEach(p => seats.push({ kind: 'human', name: ((p.presence && p.presence.name) || '玩家').slice(0, 12), peer: p.peer, pid: (p.presence && p.presence.pid) || null }));
   while (seats.length < 4) seats.push({ kind: 'ai', name: '電腦' + seats.length });
   amHost = true; me = 0; V = null; hideModal(); hostStart(seats, true);
 }
