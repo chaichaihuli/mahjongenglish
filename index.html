@@ -6315,14 +6315,17 @@ zoo|1|n
 zoom|6|nv
 </script>
 <script>
-// Fallback live rooms for copies of the game hosted outside Claude: star network over PeerJS (WebRTC).
+// Live rooms for copies of the game hosted outside Claude, relayed through a public MQTT broker
+// (no direct browser-to-browser links, so restrictive mobile / school networks still work).
 // Same surface the game uses from Claude's room capability: join(name) -> { emit, on, presence, peers, onPeers, leave }.
-const PeerRoom = (() => {
-  const PREFIX = 'zimu-mahjong-v1-';
+const MqttRoom = (() => {
+  const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+  const ROOT = 'zimu-mahjong/v2/';
+  const STALE = 60000, BEAT = 15000;
   let libP = null;
   const loadLib = () => libP || (libP = new Promise((ok, no) => {
-    if (window.Peer) return ok();
-    const urls = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+    if (window.mqtt) return ok();
+    const urls = ['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js'];
     let i = 0;
     const next = () => {
       if (i >= urls.length) { libP = null; return no(new Error('無法載入連線工具，請檢查網路')); }
@@ -6330,88 +6333,91 @@ const PeerRoom = (() => {
     };
     next();
   }));
-  async function join(name, opt = {}) {
-    await loadLib();
-    const hubId = PREFIX + name;
-    const handlers = {}, peerFns = [], conns = new Map();
-    let peers = new Map(), myPres = Object.freeze({}), isHub = false, hubConn = null, cached = Object.freeze([]), last = new Map();
-    const peerObj = await new Promise((ok, no) => {
-      if (opt.create) {
-        const p = new Peer(hubId);
-        p.on('open', () => { isHub = true; ok(p); });
-        p.on('error', e => no(new Error(e && e.type === 'unavailable-id' ? '這個房號正在使用，請重新建立' : '連線失敗：' + (e && e.type || e))));
-      } else {
-        const p = new Peer();
-        p.on('open', () => ok(p));
-        p.on('error', e => no(new Error('連線失敗：' + (e && e.type || e))));
-      }
+  const rid = () => Math.random().toString(36).slice(2, 10);
+  function connect(url, clientId, will) {
+    return new Promise((ok, no) => {
+      let done = false;
+      const c = window.mqtt.connect(url, { clientId, clean: true, keepalive: 20, connectTimeout: 8000, reconnectPeriod: 2000, will });
+      const t = setTimeout(() => { if (!done) { done = true; try { c.end(true); } catch (e) {} no(new Error('timeout')); } }, 9000);
+      c.once('connect', () => { if (!done) { done = true; clearTimeout(t); ok(c); } });
+      c.once('error', e => { if (!done) { done = true; clearTimeout(t); try { c.end(true); } catch (x) {} no(e); } });
     });
-    const myId = peerObj.id;
-    const snapshot = () => Object.freeze([...peers.values()].map(p => Object.freeze({ peer: p.peer, presence: p.presence, kind: 'viewer', isMe: p.peer === myId, sameTab: p.peer === myId, guest: false, by: null, updatedAt: p.updatedAt })));
+  }
+  async function tryBroker(url, name, create) {
+    const myId = 'zm' + rid();
+    const base = ROOT + name + '/', presTopic = base + 'p/' + myId, msgTopic = base + 'm';
+    const c = await connect(url, myId, { topic: presTopic, payload: '', qos: 1, retain: true });
+    const others = new Map(), handlers = {}, peerFns = [];
+    let myPres = Object.freeze({}), cached = Object.freeze([]), last = new Map(), alive = true;
+    const snapshot = () => {
+      const now = Date.now(), list = [{ peer: myId, presence: myPres, isMe: true, updatedAt: now }];
+      for (const [id, o] of others) if (now - o.seen < STALE) list.push({ peer: id, presence: o.presence, isMe: false, updatedAt: o.updatedAt });
+      return Object.freeze(list.map(p => Object.freeze({ peer: p.peer, presence: p.presence, kind: 'viewer', isMe: p.isMe, sameTab: p.isMe, guest: false, by: null, updatedAt: p.updatedAt })));
+    };
     const notify = () => {
       const now = snapshot();
       const joined = now.filter(p => !last.has(p.peer));
       const left = [...last.values()].filter(p => !now.some(q => q.peer === p.peer));
       const updated = now.filter(p => last.has(p.peer) && last.get(p.peer).presence !== p.presence);
       last = new Map(now.map(p => [p.peer, p])); cached = now;
-      peerFns.forEach(f => { try { f({ peers: now, joined, left, updated }); } catch (e) { console.error(e); } });
+      if (joined.length || left.length || updated.length) peerFns.forEach(f => { try { f({ peers: now, joined, left, updated }); } catch (e) { console.error(e); } });
     };
-    const deliver = (topic, data, from) => (handlers[topic] || []).forEach(f => {
-      try { f({ topic, data, peer: from, isMe: from === myId, sameTab: from === myId, kind: 'viewer', guest: false, by: null }); } catch (e) { console.error(e); }
+    c.on('message', (topic, buf) => {
+      if (!alive) return;
+      const txt = buf ? buf.toString() : '';
+      if (topic.startsWith(base + 'p/')) {
+        const id = topic.slice((base + 'p/').length); if (id === myId) return;
+        if (!txt) { if (others.delete(id)) notify(); return; }
+        try {
+          const o = JSON.parse(txt), ts = +o.ts || 0;
+          if (Date.now() - ts > STALE) { others.delete(id); notify(); return; }
+          const prev = others.get(id);
+          const same = prev && JSON.stringify(prev.raw) === JSON.stringify(o.p);
+          others.set(id, { presence: same ? prev.presence : Object.freeze(Object.assign({}, o.p)), raw: o.p, seen: Date.now(), updatedAt: same ? prev.updatedAt : Date.now() });
+          notify();
+        } catch (e) {}
+        return;
+      }
+      if (topic === msgTopic) {
+        try {
+          const m = JSON.parse(txt); if (!m || m.f === myId || typeof m.t !== 'string') return;
+          (handlers[m.t] || []).forEach(f => { try { f({ topic: m.t, data: m.d, peer: m.f, isMe: false, sameTab: false, kind: 'viewer', guest: false, by: null }); } catch (e) { console.error(e); } });
+        } catch (e) {}
+      }
     });
-    const sendPeers = () => { const list = [...peers.values()].map(p => ({ peer: p.peer, presence: p.presence })); for (const c of conns.values()) if (c.open) c.send({ type: 'peers', list }); };
-    peers.set(myId, { peer: myId, presence: myPres, updatedAt: Date.now() });
-    if (isHub) {
-      peerObj.on('connection', c => {
-        c.on('open', () => { conns.set(c.peer, c); peers.set(c.peer, { peer: c.peer, presence: Object.freeze({}), updatedAt: Date.now() }); notify(); sendPeers(); });
-        c.on('data', m => {
-          if (!m || typeof m !== 'object') return;
-          if (m.type === 'pres') { peers.set(c.peer, { peer: c.peer, presence: Object.freeze(Object.assign({}, m.presence)), updatedAt: Date.now() }); notify(); sendPeers(); }
-          if (m.type === 'msg' && typeof m.topic === 'string') {
-            deliver(m.topic, m.data, c.peer);
-            for (const [id, o] of conns) if (id !== c.peer && o.open) o.send({ type: 'msg', topic: m.topic, data: m.data, from: c.peer });
-          }
-        });
-        c.on('close', () => { conns.delete(c.peer); peers.delete(c.peer); notify(); sendPeers(); });
-      });
-    } else {
-      hubConn = peerObj.connect(hubId, { reliable: true });
-      await new Promise((ok, no) => {
-        const t = setTimeout(() => no(new Error('找不到這個房間，確認房號是否正確')), 12000);
-        hubConn.on('open', () => { clearTimeout(t); ok(); });
-        peerObj.on('error', e => { clearTimeout(t); no(new Error(e && e.type === 'peer-unavailable' ? '找不到這個房間，確認房號是否正確' : '連線失敗：' + (e && e.type || e))); });
-      });
-      hubConn.on('data', m => {
-        if (!m || typeof m !== 'object') return;
-        if (m.type === 'peers' && Array.isArray(m.list)) {
-          const np = new Map();
-          for (const x of m.list) if (x && x.peer !== myId) np.set(x.peer, { peer: x.peer, presence: Object.freeze(Object.assign({}, x.presence)), updatedAt: Date.now() });
-          np.set(myId, peers.get(myId)); peers = np; notify();
-        }
-        if (m.type === 'msg' && typeof m.topic === 'string') deliver(m.topic, m.data, m.from || hubId);
-      });
-      hubConn.on('close', () => { peers = new Map([[myId, peers.get(myId)]]); notify(); });
-    }
-    notify();
+    await new Promise((ok, no) => c.subscribe([base + 'p/+', msgTopic], { qos: 1 }, e => e ? no(e) : ok()));
+    // retained presences arrive right after subscribing
+    await new Promise(r => setTimeout(r, 1800));
+    const present = [...others.values()].length;
+    if (create && present) { alive = false; c.end(true); throw new Error('這個房號正在使用，請重新建立'); }
+    if (!create && !present) { alive = false; c.end(true); return null; }
+    const pubPres = () => { if (alive) c.publish(presTopic, JSON.stringify({ p: myPres, ts: Date.now() }), { qos: 1, retain: true }); };
+    const beat = setInterval(() => { pubPres(); notify(); }, BEAT);
+    pubPres(); notify();
     return {
       name,
-      emit: async (topic, data) => {
-        if (isHub) { for (const o of conns.values()) if (o.open) o.send({ type: 'msg', topic, data, from: myId }); }
-        else if (hubConn && hubConn.open) hubConn.send({ type: 'msg', topic, data });
-      },
+      emit: async (topic, data) => { if (alive) c.publish(msgTopic, JSON.stringify({ f: myId, t: topic, d: data }), { qos: 0 }); },
       on: (topic, fn) => { (handlers[topic] = handlers[topic] || []).push(fn); return () => { handlers[topic] = handlers[topic].filter(f => f !== fn); }; },
-      presence: async patch => {
-        myPres = Object.freeze(Object.assign({}, myPres, patch));
-        peers.set(myId, { peer: myId, presence: myPres, updatedAt: Date.now() }); notify();
-        if (isHub) sendPeers(); else if (hubConn && hubConn.open) hubConn.send({ type: 'pres', presence: myPres });
-      },
+      presence: async patch => { myPres = Object.freeze(Object.assign({}, myPres, patch)); pubPres(); notify(); },
       peers: () => cached,
       onPeers: fn => { peerFns.push(fn); setTimeout(() => fn({ peers: cached, joined: cached, left: [], updated: [] }), 0); return () => {}; },
-      connected: () => isHub || !!(hubConn && hubConn.open),
-      leave: async () => { try { peerObj.destroy(); } catch (e) {} }
+      connected: () => alive && c.connected,
+      leave: async () => { if (!alive) return; alive = false; clearInterval(beat); c.publish(presTopic, '', { qos: 1, retain: true }, () => c.end()); setTimeout(() => { try { c.end(true); } catch (e) {} }, 1500); }
     };
   }
-  return { join, kind: 'peer' };
+  async function join(name, opt = {}) {
+    await loadLib();
+    let lastErr = null;
+    for (const url of BROKERS) {
+      try {
+        const r = await tryBroker(url, name, !!opt.create);
+        if (r) return r;
+      } catch (e) { lastErr = e; if (e && /正在使用/.test(e.message)) throw e; }
+    }
+    if (!opt.create) throw new Error(lastErr ? '連不上中繼伺服器，請檢查網路' : '找不到這個房間，確認房號是否正確，或請房主重新建立');
+    throw new Error('連不上中繼伺服器，請檢查網路');
+  }
+  return { join, kind: 'relay' };
 })();
 
 </script>
@@ -6748,7 +6754,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261203.2134';
+const APP_VERSION = '20261203.2148';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -7478,7 +7484,7 @@ async function pdfText(file, prog) {
 let room = null, R = null, net = null, roomState = 'loading';
 (async () => {
   const inClaude = !!(window.claude && typeof window.claude.use === 'function');
-  try { room = inClaude ? await window.claude.use('room') : PeerRoom; } catch (e) { room = null; }
+  try { room = inClaude ? await window.claude.use('room') : MqttRoom; } catch (e) { room = null; }
   roomState = room ? 'ok' : 'none';
   if ($('#mbody').dataset.kind === 'panel:net') panel('net');
 })();
@@ -7500,12 +7506,12 @@ let joining = false;
 function lobbyHTML() {
   if (roomState === 'loading') return '<h2>真人對戰</h2><p>連線中…</p>';
   if (!room) return `<h2>真人對戰</h2><p>這個畫面沒辦法連線對戰。對戰需要在 Claude 裡打開這個頁面，而且每個人都要被分享成「協作者」以上的權限（只能檢視的人或公開連結無法加入）。</p>`;
-  const peerMode = room.kind === 'peer';
+  const peerMode = room.kind === 'relay';
   const nick = `<label class="fld"><span>你的暱稱</span><input id="nick" maxlength="12" value="${esc(myName)}" placeholder="例如：小明"></label>`;
   if (!net) return `<h2>真人對戰</h2>${nick}
     <div class="acts"><button class="btn pri" data-act="mk">建立房間</button></div>
     <p class="note">或輸入朋友給你的房號：</p><div class="fld"><input id="code" maxlength="6" placeholder="房號" autocapitalize="off"><button class="btn" data-act="jn">加入</button></div>
-    <p class="note">2–4 人都能開，空位由電腦補上。${peerMode ? '朋友打開同一個網址就能加入。連線是瀏覽器之間直接連（PeerJS），少數公司或學校網路可能擋住，換成手機網路通常就能連。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
+    <p class="note">2–4 人都能開，空位由電腦補上。${peerMode ? '朋友打開同一個網址就能加入。連線經過免費的公開中繼伺服器（MQTT）轉送，各種網路都能連；房號就是密碼，不要公開貼出來。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
   const ps = peersHere(), hostP = ps.find(p => p.presence && p.presence.host);
   const nPlayers = Math.min(4, ps.filter(sameVer).length);
   const list = ps.slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0)).map(p => `<li>${esc((p.presence && p.presence.name) || '玩家')}${p.sameTab ? '（你）' : ''}${p === hostP ? ' · 房主' : ''}${sameVer(p) ? '' : ' <b class="badm">版本不同，請他重新整理頁面</b>'}</li>`).join('');
