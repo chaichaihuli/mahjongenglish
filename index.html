@@ -108,6 +108,7 @@ font:800 calc(var(--w)*.62)/1 "Playfair Display",serif;color:var(--ink);margin-b
 .rest{display:inline-flex;gap:3px;margin-left:6px}
 footer{font-size:12px;color:var(--mute);text-align:center;margin:14px 4px 0;line-height:1.6}
 #status{margin-top:10px;font-size:14px;min-height:1.4em;text-align:center}#status .ok{color:#b9f5c9;font-weight:700}#status .warn{color:#ffd08a;font-weight:700}
+#upd{background:#f0c64a;color:#2a1d00;border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}#upd[hidden]{display:none}#upd .btn{min-height:36px}
 .chip{font:700 12px system-ui,sans-serif;color:#ffe7a3;margin-top:2px}
 .dl{font-style:normal;font:900 11px "Noto Serif TC",serif;background:var(--red);color:#fff;border-radius:4px;padding:1px 4px;margin-left:4px}
 .xw{flex-wrap:wrap}.xw small{flex-basis:100%;font:600 11px "Noto Serif TC",serif;color:#6b5a2e;display:flex;align-items:center;gap:2px;margin-top:2px}
@@ -145,6 +146,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,monospace;border-radius:10px;bord
 <div class="wrap">
 <header><h1>字母麻將<small>學測英文版：把手牌全部拼成單字就胡</small></h1>
 <nav><button class="btn" data-panel="net">對戰</button><button class="btn" data-panel="look">查字</button><button class="btn" data-panel="book">錯題本</button><button class="btn" data-panel="rules">規則</button><button class="btn" data-panel="dict">詞庫</button><button class="btn" data-panel="set">設定</button></nav></header>
+<div id="upd" hidden>有新版本了。<button class="btn pri" data-act="reload">重新整理</button></div>
 <main class="table">
 <div id="opps"></div>
 <div id="info"></div>
@@ -6746,6 +6748,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
+const APP_VERSION = '20261203.2134';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -7037,7 +7040,7 @@ function snap() {
   return { v: ++H.seq, g: H.deal, r: H.round, d: H.dealer, sc: H.scores, wl: Math.max(0, H.wall.length - RESERVE), rv: H.rivers.map(enc), h: H.hands.map(enc),
     ex: H.exposed.map(g => g.map(x => ({ w: x.w, t: enc(x.t), f: x.f, c: x.c }))), mn: H.mlen, log: H.log.slice(-6), cur: H.cur, ph: H.phase, last: H.last, cl: H.claim, cd: !!H.claimDone,
     msg: H.msg, res: H.res, seats: H.seats.map(s => ({ n: s.name, k: s.kind, p: s.peer || null })), ack: H.ack, pa: H.passed,
-    dl: H.deadline ? Math.max(0, H.deadline - Date.now()) : 0, ml: H.ml, rej: H.rej, sh: H.shows };
+    dl: H.deadline ? Math.max(0, H.deadline - Date.now()) : 0, ml: H.ml, rej: H.rej, sh: H.shows, ver: APP_VERSION };
 }
 function arrangeAI(p) {
   const c = LM.countsOf(H.hands[p]), g = [];
@@ -7321,7 +7324,7 @@ const seatName = p => {
   return s.k === 'human' ? `${rel}·${s.n}` : (net ? `${rel}·電腦` : rel);
 };
 function render() {
-  if (!V || me < 0) { $('#msg').textContent = V ? '你在觀戰。' : '載入中…'; return; }
+  if (!V || me < 0) { $('#msg').textContent = V ? '你在觀戰：這一場的四個位置都是真人玩家，下一場房主重新開局時再加入。' : '載入中…'; return; }
   const rk = ranks(V.sc);
   const opp = [3, 2, 1].map(k => {
     const p = (me + k) % 4;
@@ -7504,8 +7507,8 @@ function lobbyHTML() {
     <p class="note">或輸入朋友給你的房號：</p><div class="fld"><input id="code" maxlength="6" placeholder="房號" autocapitalize="off"><button class="btn" data-act="jn">加入</button></div>
     <p class="note">2–4 人都能開，空位由電腦補上。${peerMode ? '朋友打開同一個網址就能加入。連線是瀏覽器之間直接連（PeerJS），少數公司或學校網路可能擋住，換成手機網路通常就能連。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
   const ps = peersHere(), hostP = ps.find(p => p.presence && p.presence.host);
-  const nPlayers = Math.min(4, ps.length);
-  const list = ps.slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0)).map(p => `<li>${esc((p.presence && p.presence.name) || '玩家')}${p.sameTab ? '（你）' : ''}${p === hostP ? ' · 房主' : ''}</li>`).join('');
+  const nPlayers = Math.min(4, ps.filter(sameVer).length);
+  const list = ps.slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0)).map(p => `<li>${esc((p.presence && p.presence.name) || '玩家')}${p.sameTab ? '（你）' : ''}${p === hostP ? ' · 房主' : ''}${sameVer(p) ? '' : ' <b class="badm">版本不同，請他重新整理頁面</b>'}</li>`).join('');
   const started = amHost ? !!(H && H.net) : !!V;
   return `<h2>房間 ${esc(net.code)}</h2>${nick}<p class="sub">把房號 <b>${esc(net.code)}</b> 給朋友。</p><ul class="pl">${list || '<li>等待中…</li>'}</ul>
     <div class="acts">${net.role === 'host' && !started ? `<button class="btn pri" data-act="go">開始對局（${nPlayers} 人＋${4 - nPlayers} 電腦）</button>` : ''}${net.role === 'client' && !started ? '<span class="note">等房主開始…</span>' : ''}<button class="btn" data-act="leave">離開房間</button></div>`;
@@ -7519,11 +7522,11 @@ async function openRoom(code, role) {
     R = await room.join('lm-' + code, { create: role === 'host' });
     const myPeer = (R.peers().find(p => p.sameTab) || {}).peer || null;
     net = { code, role, myPeer, hostPeer: null };
-    R.presence({ name: myName || '玩家', host: role === 'host', t: Date.now(), pid: myPid }).catch(() => {});
+    R.presence({ name: myName || '玩家', host: role === 'host', t: Date.now(), pid: myPid, v: APP_VERSION }).catch(() => {});
     R.onPeers(ch => {
       if (!net.myPeer) net.myPeer = (R.peers().find(p => p.sameTab) || {}).peer || null;
       if (net.role === 'host' && H && H.net) {
-        rebindSeats();
+        rebindSeats(); seatLateJoiners();
         ch.left.forEach(p => { const i = H.seats.findIndex(s => s.peer === p.peer); if (i > 0) seatToAI(i); });
         if (ch.joined.length || ch.updated.length) netSend('st', snap());
       }
@@ -7542,6 +7545,7 @@ async function openRoom(code, role) {
         if (!m.data || m.isMe) return;
         if (!net.hostPeer) { const hp = R.peers().find(p => p.peer === m.peer); if (!hp || !(hp.presence && hp.presence.host)) return; net.hostPeer = m.peer; }
         if (m.peer !== net.hostPeer) return;
+        if (m.data.ver !== APP_VERSION) { versionMismatch(m.data.ver); return; }
         if (amHost) { amHost = false; clearTimeout(hT); clearInterval(hBeat); H = null; V = null; }
         if ($('#mbody').dataset.kind === 'panel:net') hideModal();
         onSnap(m.data);
@@ -7573,9 +7577,41 @@ function seatToAI(i) {
   pub();
 }
 function hAct0settle(i) { const r = H.res; const { lines, total } = scoreLines(r.words, r.words.map(() => true), r); Object.assign(r, { pending: false, lines, total, ...pay(i, r.from, total) }); }
+const sameVer = p => p.sameTab || (p.presence && p.presence.v === APP_VERSION);
+// someone who arrives after the game started takes over a computer seat (not one held for a disconnected player)
+function seatLateJoiners() {
+  for (const p of peersHere()) {
+    if (p.sameTab || !sameVer(p) || !p.presence || !p.presence.pid) continue;
+    if (H.seats.some(s => s.pid === p.presence.pid || s.peer === p.peer)) continue;
+    const i = H.seats.findIndex((s, k) => k > 0 && s.kind === 'ai' && !s.human);
+    if (i < 0) continue;
+    const s = H.seats[i], old = s.name;
+    Object.assign(s, { kind: 'human', name: (p.presence.name || '玩家').slice(0, 12), peer: p.peer, pid: p.presence.pid });
+    H.aiDict[i] = null; H.ack[i] = 0;
+    H.msg = `${s.name}加入了，接手${old}的牌。`;
+    if (H.phase === 'claim' && H.claim && H.claim.by === i) { /* computers never hold a claim */ }
+    pub();
+  }
+}
+let verShown = false;
+function versionMismatch(hostVer) {
+  if (verShown) return; verShown = true;
+  showModal(`<h2>版本不一樣</h2><p>你的遊戲版本和房主不同，沒辦法一起玩。請兩邊都重新整理頁面，拿到最新版再加入。</p>
+    <p class="note">電腦：按 Ctrl＋F5。手機：關掉分頁重新打開，或在網址列重新整理。</p>
+    <p class="note">你的版本 ${esc(APP_VERSION)}；房主 ${esc(hostVer || '舊版')}</p>
+    <div class="acts"><button class="btn pri" data-act="reload">重新整理</button><button class="btn" data-act="leave">離開房間</button></div>`, 'ver');
+}
+async function checkUpdate() {
+  try {
+    const t = await (await fetch('index.html?check=' + Date.now(), { cache: 'no-store' })).text();
+    const m = t.match(/const APP_VERSION = '([^']+)'/);
+    if (m && m[1] !== APP_VERSION && m[1] !== '__VER__') $('#upd').hidden = false;
+  } catch (e) {}
+}
+setTimeout(checkUpdate, 4000);
 function startNetGame() {
   const ps = peersHere().slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0));
-  const mine = ps.find(p => p.sameTab), others = ps.filter(p => !p.sameTab && p.peer !== (mine && mine.peer)).slice(0, 3);
+  const mine = ps.find(p => p.sameTab), others = ps.filter(p => !p.sameTab && p.peer !== (mine && mine.peer) && sameVer(p)).slice(0, 3);
   const seats = [{ kind: 'human', name: myName || '房主', peer: mine ? mine.peer : null, pid: myPid }];
   others.filter(p => !(p.presence && p.presence.pid === myPid)).forEach(p => seats.push({ kind: 'human', name: ((p.presence && p.presence.name) || '玩家').slice(0, 12), peer: p.peer, pid: (p.presence && p.presence.pid) || null }));
   while (seats.length < 4) seats.push({ kind: 'ai', name: '電腦' + seats.length });
@@ -7591,7 +7627,7 @@ document.addEventListener('click', e => {
   if (b.dataset.c) return tapComp(+b.dataset.c);
   if (b.dataset.g != null && b.classList.contains('grp')) return wordCard(L.groups[+b.dataset.g].word, +b.dataset.g);
   if (b.dataset.w) return wordCard(b.dataset.w, null);
-  if (b.dataset.panel) return panel(b.dataset.panel);
+  if (b.dataset.panel) { if (b.dataset.panel === 'net') checkUpdate(); return panel(b.dataset.panel); }
   if (b.dataset.set) { const k = b.dataset.set; cfg[k] = (k === 'diff' || k === 'match') ? b.dataset.v : +b.dataset.v; store.set('lm_cfg', cfg); if (k === 'minLen') D.minLen = cfg.minLen; return panel('set'); }
   const a = b.dataset.act;
   if (a === 'group') makeGroup(); else if (a === 'discard') myDiscard(); else if (a === 'win') tryWin();
@@ -7603,6 +7639,7 @@ document.addEventListener('click', e => {
   else if (a === 'unstick') { ungroup(L.groups.length - 1); toast('拆開了最後一個字。點一張牌就能打出', 3000); }
   else if (a === 'next') { hideModal(); hNext(); }
   else if (a === 'close') hideModal();
+  else if (a === 'reload') location.reload();
   else if (a === 'clearbook') { mistakes = {}; store.set('lm_mistakes', mistakes); panel('book'); }
   else if (a === 'imp-merge') importWords('merge'); else if (a === 'imp-replace') importWords('replace');
   else if (a === 'imp-reset') { try { localStorage.removeItem('lm_dict'); } catch (x) {} loadDict(); toast('已恢復官方詞表'); panel('dict'); }
