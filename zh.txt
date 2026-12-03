@@ -1,0 +1,6147 @@
+abandon|v.放棄；拋棄；遺棄
+abbreviate|v.縮寫；簡化
+abide|v.忍受；遵守（abide by）
+ability|n.能力；才能
+able|adj.能夠的；有能力的
+abnormal|adj.反常的；異常的
+aboard|adv.在（船、飛機、車）上
+abolish|v.廢除；廢止
+aboriginal|adj.原住民的；土著的 n.原住民
+abortion|n.墮胎；流產
+abound|v.大量存在；充滿
+about|prep.關於 adv.大約；到處
+above|prep.在…之上；超過 adv.在上面
+abroad|adv.在國外；到國外
+abrupt|adj.突然的；唐突的
+absence|n.缺席；不在；缺乏
+absent|adj.缺席的；不在的 v.使缺席
+absolute|adj.絕對的；完全的
+absorb|v.吸收；使專注
+abstract|adj.抽象的 n.摘要
+abstraction|n.抽象；抽象概念
+absurd|adj.荒謬的；可笑的
+abundance|n.豐富；充裕
+abundant|adj.豐富的；充足的
+abuse|n.濫用；虐待 v.濫用；虐待；辱罵
+academic|adj.學術的；學業的
+academy|n.學院；專科學校
+accelerate|v.加速；促進
+accent|n.口音；重音
+accept|v.接受；認可
+acceptable|adj.可接受的
+acceptance|n.接受；認可
+access|n.通道；使用權 v.存取；進入
+accessible|adj.可到達的；可取得的；易懂的
+accessory|n.配件；飾品；從犯 adj.附屬的
+accident|n.意外；事故；偶然
+accidental|adj.意外的；偶然的
+acclaim|v.稱讚；喝采 n.讚揚
+accommodate|v.容納；提供住宿；適應
+accommodation|n.住宿；膳宿；適應
+accompany|v.陪伴；伴隨；伴奏
+accord|n.一致；協議 v.一致；給予
+accordance|n.一致；依照（in accordance with）
+accordingly|adv.因此；相應地
+account|n.帳戶；描述；說明 v.解釋；占（account for）
+accountable|adj.應負責的；可說明的
+accountant|n.會計師
+accounting|n.會計；會計學
+accumulate|v.累積；積聚
+accumulation|n.累積；堆積
+accuracy|n.準確；精確
+accurate|adj.準確的；精確的
+accusation|n.指控；控告
+accuse|v.指控；指責
+accustom|v.使習慣
+ache|n.疼痛 v.疼痛；渴望
+acid|n.酸 adj.酸的；尖酸的
+acne|n.青春痘；粉刺
+acquaint|v.使認識；使熟悉
+acquaintance|n.熟人；認識；了解
+acquire|v.獲得；學到
+acquisition|n.獲得；習得；收購
+acre|n.英畝
+across|prep.穿過；在…對面 adv.橫越
+act|n.行為；法案；（戲劇）幕 v.行動；表演；扮演
+action|n.行動；動作；作用
+active|adj.活躍的；積極的；主動的
+activist|n.激進分子；社運人士
+activity|n.活動；活躍
+actor|n.男演員；演員
+actress|n.女演員
+actual|adj.實際的；真實的
+acute|adj.嚴重的；急性的；敏銳的
+adapt|v.適應；改編；調整
+adaptation|n.適應；改編（作品）
+add|v.增加；加上；補充說
+addict|n.上癮者；迷 v.使上癮
+addiction|n.上癮；沉迷
+addition|n.增加；加法；附加物
+additional|adj.額外的；附加的
+address|n.地址；演說 v.演說；處理；稱呼
+adequate|adj.足夠的；適當的
+administer|v.管理；執行；給予（藥）
+administrate|v.管理；行政
+administration|n.管理；行政；政府
+administrative|adj.管理的；行政的
+administrator|n.管理者；行政人員
+admirable|adj.令人欽佩的
+admiral|n.海軍上將
+admiration|n.欽佩；讚賞
+admire|v.欽佩；讚賞；欣賞
+admission|n.准許進入；入場費；承認
+admit|v.承認；准許進入
+adolescence|n.青春期
+adolescent|n.青少年 adj.青春期的
+adopt|v.採用；收養
+adore|v.非常喜愛；敬愛
+adult|n.成人 adj.成年的
+advance|n.前進；進步 v.前進；促進；提前
+advanced|adj.先進的；高等的
+advantage|n.優點；優勢；利益
+adventure|n.冒險；奇遇
+adverse|adj.不利的；有害的
+advice|n.建議；忠告
+advise|v.建議；勸告
+adviser|n.顧問；指導老師
+advisor|n.顧問；指導老師
+advisory|adj.顧問的；諮詢的
+advocate|v.提倡；擁護 n.擁護者；辯護者
+aesthetic|adj.美學的；審美的
+affair|n.事件；事務；（婚外）戀情
+affect|v.影響；感動；假裝
+affection|n.喜愛；感情
+affectionate|adj.充滿深情的；慈愛的
+affiliate|n.分支機構；附屬機構
+affirm|v.斷言；肯定；證實
+afford|v.負擔得起；提供
+afraid|adj.害怕的；恐怕
+after|prep.在…之後 conj.在…之後
+afternoon|n.下午
+afterward|adv.之後；後來
+afterwards|adv.之後；後來
+again|adv.再一次；又
+against|prep.反對；靠著；對抗
+age|n.年齡；時代 v.變老
+agency|n.代理處；機構；仲介
+agenda|n.議程；待辦事項
+agent|n.代理人；經紀人；特務
+aggression|n.侵略；攻擊性
+aggressive|adj.有侵略性的；積極進取的
+ago|adv.以前
+agony|n.極度痛苦
+agreeable|adj.令人愉快的；欣然同意的
+agricultural|adj.農業的
+agriculture|n.農業
+ahead|adv.在前面；提前
+aid|n.幫助；援助 v.幫助
+aim|n.目標；瞄準 v.瞄準；以…為目標
+air|n.空氣；天空；神態
+aircraft|n.飛機；航空器
+airline|n.航空公司
+airplane|n.飛機
+plane|n.飛機；平面
+airport|n.機場
+airtight|adj.密閉的；無懈可擊的
+airway|n.航線；呼吸道
+aisle|n.走道
+alarm|n.警報；鬧鐘；驚慌 v.使驚慌
+album|n.相簿；專輯
+alcohol|n.酒精；酒
+alcoholic|adj.含酒精的 n.酗酒者
+alert|adj.警覺的 n.警報 v.提醒；警告
+algebra|n.代數
+alien|n.外星人；外國人 adj.外國的；陌生的
+alienate|v.使疏遠；離間
+align|v.使成一直線；使結盟
+alike|adj.相像的 adv.同樣地
+alive|adj.活著的；有活力的
+all|adj.全部的 adv.完全 pron.全部
+allege|v.宣稱；指控（未經證實）
+allergic|adj.過敏的
+allergy|n.過敏；反感
+alley|n.巷子；小巷
+alliance|n.聯盟；同盟
+alligator|n.短吻鱷
+allocate|v.分配；撥出
+allow|v.允許；讓
+allowance|n.零用錢；津貼；限額
+ally|n.盟友；同盟國 v.結盟
+almond|n.杏仁
+almost|adv.幾乎；差不多
+alone|adj.單獨的 adv.獨自地
+along|prep.沿著 adv.一起；向前
+alongside|prep.在旁邊；與…一起
+aloud|adv.出聲地；大聲地
+alphabet|n.字母表；字母系統
+already|adv.已經
+also|adv.也；而且
+alter|v.改變；修改
+alternate|adj.交替的；輪流的 v.交替 n.替代者
+alternative|n.替代方案；選擇 adj.替代的
+although|conj.雖然；儘管
+altitude|n.海拔；高度
+altogether|adv.完全地；總共
+aluminum|n.鋁
+always|adv.總是；永遠
+amateur|n.業餘愛好者 adj.業餘的
+ambassador|n.大使；使節
+ambiguity|n.模稜兩可；含糊不清
+ambiguous|adj.模稜兩可的；含糊的
+ambition|n.抱負；野心
+ambitious|adj.有抱負的；有野心的
+ambulance|n.救護車
+amend|v.修訂；修正
+amid|prep.在…之中
+amidst|prep.在…之中
+among|prep.在…之中；在…之間
+amount|n.數量；金額 v.總計；等於
+ample|adj.充足的；寬敞的
+amplify|v.放大；擴大；增強
+analogy|n.類比；類推
+analysis|n.分析
+analyst|n.分析師
+analytical|adj.分析的；善於分析的
+analyze|v.分析
+ancestor|n.祖先；原型
+anchor|n.錨；主播 v.停泊；主持
+ancient|adj.古代的；古老的
+and|conj.和；而且
+angel|n.天使
+anger|n.憤怒
+angle|n.角度；觀點
+angry|adj.生氣的
+animal|n.動物
+animate|v.使有生氣；製作動畫 adj.有生命的
+ankle|n.腳踝
+anniversary|n.週年紀念
+annoy|v.使煩惱；惹惱
+annoyance|n.惱怒；令人煩惱的事
+annual|adj.每年的；年度的
+anonymous|adj.匿名的
+another|adj.另一個；再一個
+answer|n.答案；回答 v.回答；回應
+ant|n.螞蟻
+anthem|n.頌歌；國歌
+antibiotic|n.抗生素 adj.抗生的
+anticipate|v.預期；期待
+anticipation|n.預期；期待
+antique|n.古董 adj.古董的；古老的
+antonym|n.反義字
+anxiety|n.焦慮；渴望
+anxious|adj.焦慮的；渴望的
+any|adj.任何的；一些 adv.絲毫
+anybody|pron.任何人
+anyone|pron.任何人
+anyhow|adv.無論如何；總之
+anything|pron.任何事物
+anytime|adv.任何時候
+anyway|adv.無論如何；總之
+anywhere|adv.任何地方
+anyplace|adv.任何地方
+apart|adv.分開；相隔
+apartment|n.公寓
+ape|n.猿
+apologize|v.道歉
+apology|n.道歉
+apparent|adj.明顯的；表面上的
+appeal|n.呼籲；吸引力；上訴 v.呼籲；吸引；上訴
+appear|v.出現；似乎
+appearance|n.出現；外表
+appetite|n.食慾；慾望
+applaud|v.鼓掌；稱讚
+applause|n.鼓掌；喝采
+apple|n.蘋果
+appliance|n.家電；器具
+applicable|adj.適用的
+applicant|n.申請人
+application|n.申請；應用；申請書；應用程式
+apply|v.申請；應用；塗抹
+appreciate|v.欣賞；感激；理解；增值
+appreciation|n.欣賞；感激；增值
+apprentice|n.學徒
+approach|n.方法；接近 v.接近；處理
+appropriate|adj.適當的
+approval|n.贊成；批准
+approve|v.贊成；批准
+approximate|adj.大約的 v.接近
+apron|n.圍裙
+apt|adj.傾向於的；恰當的；聰明的
+aquarium|n.水族館；魚缸
+arch|n.拱門；拱形 v.拱起
+archaeology|n.考古學
+architect|n.建築師
+architecture|n.建築；建築學
+archive|n.檔案；檔案室
+area|n.地區；面積；領域
+arena|n.競技場；舞台；領域
+arise|v.出現；發生
+arithmetic|n.算術 adj.算術的
+arm|n.手臂 v.武裝
+armed|adj.武裝的
+arms|n.武器
+army|n.軍隊；陸軍
+around|prep.在…周圍 adv.大約；到處
+arouse|v.喚起；激起
+array|n.陣列；一系列
+arrest|n.逮捕 v.逮捕；吸引（注意）
+arrival|n.到達；到達者
+arrive|v.到達；達成
+arrogant|adj.傲慢的；自大的
+arrow|n.箭；箭頭
+art|n.藝術；美術；技術
+article|n.文章；物品；冠詞
+articulate|adj.口齒清晰的 v.清楚表達
+artificial|adj.人工的；人造的；假的
+artist|n.藝術家
+artistic|adj.藝術的；有藝術天分的
+ascend|v.上升；登上
+ash|n.灰；灰燼
+ashamed|adj.羞恥的；慚愧的
+aside|adv.在旁邊；撇開
+ask|v.問；要求；邀請
+asleep|adj.睡著的
+aspect|n.方面；觀點
+aspire|v.渴望；立志
+aspirin|n.阿斯匹靈
+ass|n.驢子；笨蛋
+assassinate|v.暗殺
+assault|n.攻擊；襲擊 v.攻擊
+assemble|v.集合；組裝
+assembly|n.集會；議會；組裝
+assert|v.斷言；主張；維護
+asset|n.資產；有價值的人或物
+assist|v.協助；幫助
+assistance|n.協助；援助
+assistant|n.助理；助手
+associate|v.聯想；交往 n.夥伴；同事 adj.副的
+association|n.協會；聯想；關聯
+assume|v.假定；承擔；呈現
+assumption|n.假定；假設；承擔
+assurance|n.保證；把握；保險
+assure|v.向…保證；確保
+asthma|n.氣喘
+astray|adv.迷路地；誤入歧途 adj.迷路的
+astronaut|n.太空人
+astronomer|n.天文學家
+astronomy|n.天文學
+athlete|n.運動員
+athletic|adj.運動的；強健的
+athletics|n.田徑運動；體育運動
+atmosphere|n.大氣；氣氛
+atom|n.原子
+atomic|adj.原子的；核子的
+attack|n.攻擊；（疾病）發作 v.攻擊
+attempt|n.嘗試；企圖 v.嘗試；企圖
+attend|v.參加；出席；照料
+attendance|n.出席；出席人數
+attendant|n.服務員；侍者
+attention|n.注意；專心
+attic|n.閣樓
+attitude|n.態度；看法
+attorney|n.律師
+attract|v.吸引
+attraction|n.吸引力；景點
+attractive|adj.有吸引力的；迷人的
+attribute|v.歸因於 n.特質；屬性
+auction|n.拍賣 v.拍賣
+audience|n.觀眾；聽眾
+audio|adj.聲音的；音訊的
+audit|n.審計；查帳
+auditorium|n.禮堂；觀眾席
+aunt|n.阿姨；姑姑；嬸嬸
+authentic|adj.真正的；道地的
+author|n.作者 v.撰寫
+authority|n.權威；權力；當局
+authorize|v.授權；批准
+autobiography|n.自傳
+autograph|n.親筆簽名 v.簽名
+automatic|adj.自動的
+automobile|n.汽車
+auto|n.汽車
+autonomy|n.自主；自治
+available|adj.可用的；可取得的；有空的
+avenue|n.大道；途徑
+average|n.平均 adj.平均的；一般的 v.平均為
+avert|v.避免；轉移（目光）
+aviation|n.航空
+avoid|v.避免；躲避
+await|v.等待
+awake|adj.醒著的 v.醒來；喚醒
+awaken|v.喚醒；喚起
+award|n.獎；獎品 v.頒發
+aware|adj.知道的；察覺的
+away|adv.離開；遠離
+awe|n.敬畏 v.使敬畏
+awesome|adj.令人敬畏的；很棒的
+awful|adj.可怕的；糟糕的
+awhile|adv.片刻；一會兒
+awkward|adj.笨拙的；尷尬的
+baby|n.嬰兒
+bachelor|n.單身漢；學士
+back|n.背；後面 v.支持；倒退 adj.後面的 adv.回來
+backbone|n.脊椎；骨幹；骨氣
+background|n.背景
+backpack|n.背包 v.背包旅行
+backward|adv.向後地；倒著
+backwards|adv.向後地；倒著
+backyard|n.後院
+bacon|n.培根
+bacteria|n.細菌
+bad|adj.壞的；不好的；嚴重的
+badge|n.徽章；識別證
+badly|adv.嚴重地；很差地；非常
+badminton|n.羽毛球
+bag|n.袋子；包包
+baggage|n.行李
+bait|n.誘餌 v.誘惑
+bake|v.烘烤
+bakery|n.麵包店
+balance|n.平衡；餘額 v.使平衡
+balcony|n.陽台
+bald|adj.禿頭的
+ball|n.球；舞會 v.捏成球
+ballet|n.芭蕾舞
+balloon|n.氣球
+ballot|n.選票；投票 v.投票
+bamboo|n.竹子
+ban|n.禁令 v.禁止
+banana|n.香蕉
+band|n.樂團；帶子；一群
+bandage|n.繃帶 v.用繃帶包紮
+bang|n.砰的一聲 v.猛擊；砰地關上 adv.正好
+bank|n.銀行；河岸 v.存款
+banker|n.銀行家
+bankrupt|adj.破產的 n.破產者 v.使破產
+banner|n.旗幟；橫幅
+banquet|n.宴會 v.宴請
+bar|n.酒吧；條；棒 v.阻擋；禁止
+barbarian|n.野蠻人 adj.野蠻的
+barbecue|n.烤肉 v.烤肉
+barber|n.理髮師
+bare|adj.赤裸的；空的 v.露出
+barely|adv.幾乎沒有；僅僅
+bargain|n.便宜貨；交易 v.討價還價
+bark|n.狗吠聲；樹皮 v.吠叫
+barn|n.穀倉
+barrel|n.桶
+barren|adj.貧瘠的；不孕的
+barrier|n.障礙；屏障
+base|n.基礎；基地 v.以…為基礎
+baseball|n.棒球
+basement|n.地下室
+basic|adj.基本的
+basics|n.基本原理
+basin|n.盆；盆地
+basis|n.基礎；根據
+basket|n.籃子
+basketball|n.籃球
+bass|n.低音；貝斯；鱸魚 adj.低音的
+bat|n.球棒；蝙蝠 v.擊球
+batch|n.一批
+bath|n.洗澡；浴缸
+bathe|v.洗澡；沐浴
+bathroom|n.浴室；廁所
+batter|n.打擊手；麵糊 v.連續猛擊
+battery|n.電池
+battle|n.戰役；戰鬥 v.作戰；奮鬥
+bay|n.海灣
+beach|n.海灘 v.使擱淺
+bead|n.珠子；水珠
+beam|n.光線；橫樑 v.照耀；微笑
+bean|n.豆子
+bear|n.熊 v.忍受；承擔；生（子）
+beard|n.鬍鬚
+beast|n.野獸
+beat|n.節拍；心跳 v.打敗；敲打
+beautiful|adj.美麗的
+beautify|v.美化
+beauty|n.美；美人
+because|conj.因為
+become|v.變成；適合
+bed|n.床；河床
+bedroom|n.臥室
+bee|n.蜜蜂
+beef|n.牛肉
+beep|n.嗶聲 v.發出嗶聲
+beer|n.啤酒
+beetle|n.甲蟲
+before|prep.在…之前 adv.以前
+beforehand|adv.事先
+beg|v.乞求；請求
+beggar|n.乞丐
+begin|v.開始
+beginner|n.初學者
+behalf|n.代表（on behalf of）
+behave|v.表現；守規矩
+behavior|n.行為；舉止
+behind|prep.在…後面 adv.在後面；落後
+being|n.存在；生物
+belief|n.信念；信仰
+believe|v.相信；認為
+bell|n.鈴；鐘
+belong|v.屬於
+belongings|n.財物；所有物
+beloved|adj.心愛的 n.心愛的人
+below|prep.在…之下 adv.在下面
+belt|n.腰帶；地帶 v.繫上
+bench|n.長凳
+bend|n.彎道 v.彎曲；屈服
+beneath|prep.在…之下
+beneficial|adj.有益的
+benefit|n.利益；好處；福利 v.有益於；受益
+berry|n.莓果
+beside|prep.在…旁邊
+besides|adv.此外 prep.除…之外
+best|adj.最好的 adv.最好地 n.最好的人事物
+bet|n.賭注 v.打賭
+betray|v.背叛；洩漏
+better|adj.較好的 adv.更好地 v.改善 n.較佳者
+between|prep.在…之間
+beverage|n.飲料
+beware|v.小心；當心
+beyond|prep.超過；在…那邊
+bias|n.偏見；偏好 v.使有偏見
+bicycle|n.腳踏車
+bike|n.腳踏車；機車
+bid|n.出價；投標；努力 v.出價；投標
+big|adj.大的；重要的
+bilateral|adj.雙邊的
+bill|n.帳單；法案；鈔票；鳥嘴 v.寄帳單
+billion|n.十億
+bin|n.箱子；垃圾桶
+bind|v.綁；約束
+biography|n.傳記
+biological|adj.生物的；生物學的
+biology|n.生物學
+bird|n.鳥
+birth|n.出生；誕生
+biscuit|n.餅乾
+bit|n.一點點；位元
+bite|n.咬；一口 v.咬；叮
+bitter|adj.苦的；痛苦的；怨恨的
+bizarre|adj.奇怪的；怪誕的
+black|adj.黑色的 n.黑色
+blackboard|n.黑板
+blade|n.刀片；葉片
+blame|n.責備 v.責怪；歸咎
+blank|adj.空白的；茫然的 n.空白
+blanket|n.毯子 v.覆蓋
+blast|n.爆炸；一陣強風 v.炸開
+blaze|n.火焰；大火 v.熊熊燃燒
+bleach|n.漂白劑 v.漂白
+bleed|v.流血
+blend|n.混合物 v.混合；調和
+bless|v.祝福；保佑
+blessing|n.祝福；恩賜
+blind|adj.瞎的；盲目的 v.使失明
+blink|n.眨眼 v.眨眼；閃爍
+block|n.街區；塊 v.阻擋；封鎖
+blond|adj.金髮的 n.金髮的人
+blonde|adj.金髮的 n.金髮女子
+blood|n.血；血統
+bloody|adj.流血的；血腥的
+bloom|n.花；開花期 v.開花
+blossom|n.花 v.開花；發展
+blot|n.污漬 v.弄髒；吸乾
+blouse|n.女用襯衫
+blow|v.吹；（風）颳；吹熄 n.打擊
+blue|adj.藍色的；憂鬱的 n.藍色
+blunt|adj.鈍的；直率的 v.使變鈍
+blur|n.模糊的東西 v.使模糊
+blush|n.臉紅 v.臉紅
+board|n.木板；董事會 v.登上（車、船、機）
+boast|n.自誇 v.自誇；擁有
+boat|n.船
+bodily|adj.身體的 adv.整個地
+body|n.身體；主體；屍體
+bodyguard|n.保鏢
+boil|n.沸騰 v.煮沸；沸騰
+bold|adj.大膽的；粗體的
+bolt|n.門閂；閃電 v.閂上；逃跑
+bomb|n.炸彈 v.轟炸
+bond|n.聯繫；債券；束縛 v.建立關係
+bone|n.骨頭
+bonus|n.獎金；紅利
+book|n.書 v.預訂
+bookcase|n.書櫃
+booklet|n.小冊子
+bookstore|n.書店
+boom|n.繁榮；隆隆聲 v.繁榮；發出隆隆聲
+boost|n.提升 v.提高；促進
+boot|n.靴子 v.開機；踢
+booth|n.攤位；亭
+border|n.邊界；邊緣 v.接壤
+bore|n.令人厭煩的人事物 v.使厭煩；鑽孔
+bored|adj.感到無聊的
+boredom|n.無聊；厭倦
+boring|adj.無聊的
+born|adj.出生的；天生的
+borrow|v.借（入）
+bosom|n.胸懷；內心
+boss|n.老闆；上司 v.指使
+both|adj.兩者都 adv.兩者皆
+bother|n.麻煩 v.打擾；煩惱
+bottle|n.瓶子 v.裝瓶
+bottom|n.底部 adj.底部的 v.觸底
+boulevard|n.林蔭大道
+bounce|n.彈跳 v.彈起；反彈
+bound|n.界限；跳躍 v.跳躍；限制 adj.必定的
+boundary|n.邊界；界限
+bow|n.鞠躬；弓；蝴蝶結 v.鞠躬
+bowl|n.碗
+bowling|n.保齡球
+box|n.盒子；箱子 v.拳擊；裝箱
+boxer|n.拳擊手
+boxing|n.拳擊
+boy|n.男孩
+boycott|n.聯合抵制 v.抵制
+brace|n.支架；牙套 v.使做好準備
+bracelet|n.手鐲
+brain|n.腦；頭腦；智囊
+brake|n.煞車 v.煞車
+branch|n.樹枝；分店；分支 v.分岔
+brand|n.品牌；商標
+brass|n.黃銅；銅管樂器 adj.黃銅的
+brassiere|n.胸罩
+bra|n.胸罩
+brave|adj.勇敢的
+bravery|n.勇敢
+bread|n.麵包
+breadth|n.寬度；廣度
+break|n.休息；中斷 v.打破；違反；中斷
+breakdown|n.故障；崩潰；細目
+breakfast|n.早餐 v.吃早餐
+breakthrough|n.突破
+breakup|n.分手；解體
+breast|n.胸部；乳房
+breath|n.呼吸；氣息
+breathe|v.呼吸
+breed|n.品種 v.繁殖；飼養；造成
+breeze|n.微風 v.輕鬆通過
+bribe|n.賄賂 v.賄賂
+brick|n.磚塊
+bride|n.新娘
+bridegroom|n.新郎
+groom|n.新郎；馬伕
+bridge|n.橋；橋樑 v.架橋；彌合
+brief|adj.簡短的 n.摘要 v.簡要說明
+briefcase|n.公事包
+bright|adj.明亮的；聰明的 adv.明亮地
+brilliant|adj.燦爛的；傑出的；聰明的
+bring|v.帶來；導致
+brink|n.邊緣
+broad|adj.寬的；廣泛的
+broadcast|n.廣播；播送 v.廣播；播出
+broaden|v.拓寬；擴大
+brochure|n.小冊子；手冊
+broil|v.烤；炙
+broke|adj.破產的；沒錢的
+bronze|n.青銅；銅牌 adj.青銅的
+brook|n.小溪
+broom|n.掃帚
+broth|n.高湯；肉湯
+brother|n.兄弟
+brotherhood|n.兄弟關係；手足情誼
+brown|adj.棕色的 n.棕色 v.變成褐色
+browse|n.瀏覽 v.瀏覽；隨意翻閱
+bruise|n.瘀傷 v.使瘀傷
+brunch|n.早午餐
+brush|n.刷子 v.刷
+brutal|adj.殘忍的；嚴酷的
+bubble|n.泡泡 v.起泡
+bucket|n.水桶
+bud|n.芽；花蕾 v.發芽
+budget|n.預算 v.編預算
+buffalo|n.水牛
+buffet|n.自助餐
+bug|n.蟲子；程式錯誤 v.竊聽；煩擾
+build|v.建造；建立
+building|n.建築物
+bulb|n.燈泡；球莖
+bulk|n.大量；大部分
+bulky|adj.龐大的；笨重的
+bull|n.公牛
+bullet|n.子彈
+bulletin|n.公告；新聞快報
+bully|n.霸凌者 v.霸凌；欺負
+bump|n.碰撞；腫塊 v.碰撞
+bun|n.小圓麵包
+bunch|n.一串；一束；一群
+bundle|n.捆；包
+burden|n.負擔 v.使負擔
+bureau|n.局；處；辦事處
+bureaucracy|n.官僚體系；官僚作風
+bureaucrat|n.官僚
+burglar|n.竊賊；夜賊
+burial|n.埋葬；葬禮
+burn|n.燒傷 v.燃燒；燒傷
+burst|n.爆發；突然一陣 v.爆炸；突然發生
+bury|v.埋葬；埋藏
+bus|n.公車
+bush|n.灌木叢
+business|n.生意；商業；事情
+businessman|n.商人
+busy|adj.忙碌的；繁忙的
+but|conj.但是 prep.除了
+butcher|n.屠夫；肉販 v.屠殺
+butter|n.奶油 v.塗奶油
+butterfly|n.蝴蝶
+button|n.鈕扣；按鈕 v.扣上
+buy|n.購買；便宜貨 v.買；相信
+buzz|n.嗡嗡聲 v.發出嗡嗡聲
+bypass|n.旁道；繞道 v.繞過
+cabbage|n.高麗菜
+cabin|n.小屋；船艙
+cabinet|n.櫥櫃；內閣
+cable|n.電纜；有線電視 v.發電報
+cafe|n.咖啡館
+cafeteria|n.自助餐廳
+caffeine|n.咖啡因
+accomplish|v.完成；達成
+accomplishment|n.成就；完成
+achieve|v.達成；實現；獲得
+achievement|n.成就；達成
+acknowledge|v.承認；致謝；確認收到
+acknowledgement|n.承認；致謝
+adjust|v.調整；適應
+adjustment|n.調整；適應
+advertise|v.登廣告；宣傳
+advertisement|n.廣告
+agree|v.同意；一致；適合
+agreement|n.協議；同意；一致
+amaze|v.使驚訝
+amazement|n.驚訝
+amuse|v.逗樂；使開心
+amusement|n.娛樂；樂趣
+announce|v.宣布；通知
+announcement|n.宣布；公告
+appoint|v.任命；指定
+appointment|n.約會；預約；任命
+argue|v.爭論；主張
+argument|n.爭論；論點
+arrange|v.安排；整理；編曲
+arrangement|n.安排；排列；編曲
+assess|v.評估；評價
+assessment|n.評估；評價
+assign|v.分配；指派
+assignment|n.作業；任務；分配
+astonish|v.使震驚；使驚訝
+astonishment|n.驚訝
+attach|v.附上；貼上；使依戀
+attachment|n.附件；依戀；附屬物
+attain|v.達到；獲得
+attainment|n.成就；達到
+cage|n.籠子 v.關進籠子
+cake|n.蛋糕
+calcium|n.鈣
+calculate|v.計算；估計
+calculation|n.計算；估計
+calculator|n.計算機
+calendar|n.日曆；行事曆
+call|n.電話；呼叫 v.打電話；叫；稱呼
+calligraphy|n.書法
+calorie|n.卡路里
+camel|n.駱駝
+camera|n.相機；攝影機
+camp|n.營地；陣營 v.露營
+campaign|n.活動；競選 v.從事活動；競選
+campus|n.校園
+can|aux.能夠；可以 n.罐頭 v.裝罐
+canal|n.運河
+cancel|v.取消
+cancer|n.癌症
+candidate|n.候選人；應試者
+candle|n.蠟燭
+cane|n.手杖；藤；甘蔗莖
+canoe|n.獨木舟 v.划獨木舟
+canvas|n.帆布；油畫布
+canyon|n.峽谷
+cap|n.帽子；蓋子 v.覆蓋；限制
+capability|n.能力；性能
+capable|adj.有能力的；能夠的
+capacity|n.容量；能力；身分
+cape|n.斗篷；岬角
+capital|n.首都；資本；大寫字母 adj.主要的；大寫的
+capitalism|n.資本主義
+capitalist|n.資本家；資本主義者
+capsule|n.膠囊；太空艙
+captain|n.船長；機長；隊長
+caption|n.標題；圖片說明；字幕 v.加說明
+captive|n.俘虜 adj.被俘的
+captivity|n.囚禁；拘留
+capture|n.捕獲 v.捕捉；俘虜；吸引
+car|n.汽車；車廂
+carbon|n.碳
+card|n.卡片；紙牌
+cardboard|n.紙板
+cardinal|adj.基本的；主要的 n.樞機主教
+care|n.照顧；小心 v.在乎；關心
+career|n.職業；生涯
+carefree|adj.無憂無慮的
+careful|adj.小心的；仔細的
+caretaker|n.看管人；照顧者
+cargo|n.貨物
+carnival|n.嘉年華會
+carpenter|n.木匠
+carpet|n.地毯 v.鋪地毯
+carriage|n.馬車；車廂
+carrier|n.運送者；運輸公司；帶原者
+carrot|n.胡蘿蔔
+carry|v.攜帶；搬運；運送
+cart|n.手推車 v.用車運
+carton|n.紙盒；紙箱
+cartoon|n.卡通；漫畫 v.畫漫畫
+carve|v.雕刻；切（肉）
+case|n.案例；情況；盒子 v.裝箱
+cash|n.現金 v.兌現
+cashier|n.收銀員
+casino|n.賭場
+cast|n.演員陣容；石膏 v.投擲；分派角色；鑄造
+castle|n.城堡
+casual|adj.非正式的；隨便的；偶然的
+casualty|n.傷亡者；受害者
+cat|n.貓
+catalogue|n.目錄 v.編目
+catastrophe|n.大災難
+catch|n.捕獲；接球 v.接住；趕上；染上
+category|n.類別；範疇
+cater|v.提供餐飲；迎合
+caterpillar|n.毛毛蟲
+cathedral|n.大教堂
+cattle|n.牛（總稱）
+cause|n.原因；目標；理想 v.導致；引起
+caution|n.小心；警告 v.警告
+cautious|adj.謹慎的
+cave|n.洞穴 v.塌陷
+cavity|n.蛀牙；洞；腔
+cease|n.停止 v.停止；終止
+ceiling|n.天花板；上限
+celebrate|v.慶祝；讚揚
+celebration|n.慶祝；慶典
+celebrity|n.名人；名聲
+celery|n.芹菜
+cell|n.細胞；小囚房；電池
+cellphone|n.手機
+cellular|adj.細胞的；蜂巢式（行動電話）的
+celsius|n.攝氏
+cement|n.水泥 v.鞏固
+cemetery|n.墓地
+census|n.人口普查
+cent|n.分（貨幣）
+center|n.中心
+centimeter|n.公分
+central|adj.中心的；主要的
+century|n.世紀
+ceramic|adj.陶瓷的 n.陶瓷
+cereal|n.穀片；穀物
+ceremony|n.典禮；儀式
+certain|adj.確定的；某些
+certainty|n.確定；必然的事
+certificate|n.證書；執照 v.發證書
+certify|v.證明；認證
+chain|n.鏈子；連鎖店 v.用鏈子拴住
+chair|n.椅子；主席
+chairperson|n.主席
+chairman|n.主席；董事長
+chairwoman|n.女主席
+chalk|n.粉筆 v.用粉筆寫
+challenge|n.挑戰 v.挑戰；質疑
+chamber|n.房間；議院；腔室
+champagne|n.香檳
+champion|n.冠軍；擁護者
+championship|n.錦標賽；冠軍
+chance|n.機會；可能性；偶然 v.碰巧
+change|n.改變；零錢 v.改變；更換
+channel|n.頻道；海峽；管道 v.引導
+chant|n.吟誦；口號 v.吟誦；反覆呼喊
+chaos|n.混亂
+chapel|n.小教堂
+chapter|n.章；篇章
+character|n.性格；角色；字元
+characteristic|n.特徵；特性 adj.特有的
+characterize|v.描述…的特性；以…為特徵
+charge|n.費用；指控；負責 v.收費；控告；充電
+charitable|adj.慈善的；寬容的
+charity|n.慈善；慈善團體
+charm|n.魅力；護身符 v.使著迷
+chart|n.圖表
+chase|n.追逐 v.追趕；追求
+chat|n.聊天 v.聊天
+cheap|adj.便宜的；低劣的 adv.便宜地
+cheat|n.騙子；作弊 v.欺騙；作弊
+check|n.檢查；支票；帳單 v.檢查；核對
+checkup|n.健康檢查
+cheek|n.臉頰
+cheer|n.歡呼 v.歡呼；鼓勵
+cheerful|adj.快樂的；令人愉快的
+cheese|n.起司
+chef|n.主廚
+chemical|n.化學物質 adj.化學的
+chemist|n.化學家；藥劑師
+chemistry|n.化學；（人際）化學反應
+cherish|v.珍惜；懷有
+cherry|n.櫻桃 adj.櫻桃色的
+chess|n.西洋棋
+chest|n.胸部；箱子
+chestnut|n.栗子 adj.栗色的
+chew|n.咀嚼 v.咀嚼
+chicken|n.雞；雞肉；膽小鬼
+chief|n.首領 adj.主要的；首席的
+child|n.小孩；孩子
+childhood|n.童年
+childish|adj.幼稚的；孩子氣的
+chili|n.辣椒
+chill|n.寒冷；寒意 v.使冷 adj.寒冷的
+chilly|adj.寒冷的；冷淡的
+chimney|n.煙囪
+chimpanzee|n.黑猩猩
+chin|n.下巴
+china|n.瓷器
+chip|n.碎片；洋芋片；晶片 v.削；碎裂
+chirp|n.啾啾聲 v.吱喳叫
+chocolate|n.巧克力
+choice|n.選擇 adj.上等的
+choir|n.唱詩班；合唱團
+choke|n.窒息 v.使窒息；哽住
+cholesterol|n.膽固醇
+choose|v.選擇
+chop|n.排骨 v.砍；剁
+chopstick|n.筷子
+chopsticks|n.筷子（一雙）
+chord|n.和弦；弦
+chore|n.雜事；家事
+chorus|n.合唱團；副歌
+chronic|adj.慢性的；長期的
+chubby|adj.圓胖的
+chunk|n.大塊；相當大的量
+church|n.教堂
+cigar|n.雪茄
+cigarette|n.香菸
+cinema|n.電影院；電影
+circle|n.圓圈；圈子 v.圈起；環繞
+circuit|n.電路；環行；巡迴
+circular|adj.圓形的；循環的
+circulate|v.循環；流傳
+circulation|n.循環；發行量；流通
+circumstance|n.情況；環境
+circus|n.馬戲團
+cite|v.引用；舉出
+citizen|n.公民；市民
+citizenship|n.公民身分
+city|n.城市
+civic|adj.市民的；公民的
+civil|adj.公民的；民用的；有禮貌的
+civilian|n.平民 adj.平民的
+civilization|n.文明
+civilize|v.使文明；教化
+claim|n.聲明；要求 v.聲稱；索取；奪走（生命）
+clam|n.蛤蜊
+clap|n.拍手 v.拍手；鼓掌
+clarify|v.澄清；闡明
+clarity|n.清楚；清晰
+clash|n.衝突；碰撞聲 v.衝突；不協調
+clasp|n.扣環；緊握 v.緊握；扣住
+class|n.班級；課；階級 v.分類
+classic|n.經典作品 adj.經典的；典型的
+classical|adj.古典的；傳統的
+classification|n.分類
+classify|v.分類；列為機密
+classmate|n.同班同學
+clause|n.子句；條款
+claw|n.爪 v.用爪抓
+clay|n.黏土
+clean|adj.乾淨的 v.清潔 adv.完全地
+cleaner|n.清潔工；清潔劑
+clear|adj.清楚的；晴朗的 v.清除；澄清 adv.清楚地
+clearance|n.清除；許可；出清
+clerk|n.店員；職員
+clever|adj.聰明的；靈巧的
+click|n.喀噠聲；點擊 v.點擊；發出喀噠聲
+client|n.客戶；委託人
+cliff|n.懸崖
+climate|n.氣候；風氣
+climax|n.高潮 v.達到高潮
+climb|n.攀登 v.攀爬；上升
+cling|v.緊抓；依附
+clinic|n.診所
+clinical|adj.臨床的；冷靜客觀的
+clip|n.夾子；片段 v.夾住；剪
+clock|n.時鐘
+clockwise|adj.順時針的 adv.順時針方向
+clone|n.複製品；複製人 v.複製
+close|adj.接近的；親密的 v.關閉 adv.接近地 n.結束
+closet|n.衣櫥；壁櫥
+closure|n.關閉；結束
+cloth|n.布料
+clothe|v.給…穿衣
+clothes|n.衣服
+clothing|n.衣物（總稱）
+cloud|n.雲
+cloudy|adj.多雲的；混濁的
+clown|n.小丑 v.搞笑
+club|n.俱樂部；社團；棍棒 v.用棍棒打
+clue|n.線索；提示
+clumsy|adj.笨拙的
+cluster|n.群；串 v.群集
+coach|n.教練；長途巴士 v.訓練；指導
+coal|n.煤
+coalition|n.聯盟；聯合
+coarse|adj.粗糙的；粗俗的
+coast|n.海岸
+coastline|n.海岸線
+coat|n.外套；塗層 v.塗上
+cocaine|n.古柯鹼
+cock|n.公雞
+cockroach|n.蟑螂
+roach|n.蟑螂
+cocktail|n.雞尾酒
+cocoa|n.可可
+coconut|n.椰子
+code|n.密碼；規範；代碼 v.編碼
+coffee|n.咖啡
+coffin|n.棺材
+cognitive|adj.認知的
+coherent|adj.連貫的；條理清楚的
+coin|n.硬幣 v.創造（新詞）
+coincidence|n.巧合；同時發生
+cola|n.可樂
+coke|n.可樂
+cold|adj.冷的；冷淡的 n.感冒；寒冷
+collaboration|n.合作；合著
+collapse|n.倒塌；崩潰 v.倒塌；崩潰
+collar|n.衣領；項圈
+colleague|n.同事
+collect|v.收集；募集；領取
+collection|n.收藏品；收集；募款
+collective|adj.集體的 n.集體
+collector|n.收藏家；收集者
+college|n.大學；學院
+collision|n.碰撞；衝突
+colloquial|adj.口語的
+colonial|adj.殖民地的 n.殖民地居民
+colony|n.殖民地；群體
+color|n.顏色 v.上色；影響
+colorful|adj.色彩豐富的；多采多姿的
+column|n.圓柱；專欄；直行
+columnist|n.專欄作家
+comb|n.梳子 v.梳理；搜索
+combat|n.戰鬥 v.與…戰鬥；打擊
+combination|n.結合；組合
+combine|v.結合；聯合
+come|v.來；到達；變成
+comedian|n.喜劇演員；諧星
+comedy|n.喜劇
+comet|n.彗星
+comfort|n.舒適；安慰 v.安慰
+comfortable|adj.舒適的；自在的
+comic|adj.喜劇的；滑稽的 n.漫畫；喜劇演員
+comics|n.漫畫
+comma|n.逗號
+command|n.命令；掌握 v.命令；指揮；博得
+commander|n.指揮官
+comment|n.評論 v.評論
+commentary|n.評論；實況報導
+commentator|n.評論員；實況播報員
+commerce|n.商業；貿易
+commercial|adj.商業的 n.廣告
+commission|n.佣金；委員會；委託 v.委託
+commit|v.犯（罪）；承諾；投入
+commitment|n.承諾；投入
+committee|n.委員會
+commodity|n.商品；日用品
+common|adj.常見的；共同的 n.公有地
+commonplace|adj.平凡的 n.平常的事
+commonwealth|n.聯邦；共和國
+communicate|v.溝通；傳達
+communication|n.溝通；通訊
+communicative|adj.溝通的；健談的
+communism|n.共產主義
+communist|n.共產主義者 adj.共產主義的
+community|n.社區；社群；共同體
+commute|v.通勤
+commuter|n.通勤者
+compact|adj.緊密的；小巧的 n.粉盒；協定 v.壓緊
+companion|n.同伴；伴侶
+company|n.公司；陪伴；同伴
+comparable|adj.可比較的；比得上的
+comparative|adj.比較的；相對的
+compare|v.比較；比喻
+comparison|n.比較；比喻
+compass|n.羅盤；指南針；圓規
+compassion|n.同情；憐憫
+compassionate|adj.有同情心的
+compatible|adj.相容的；合得來的
+compel|v.強迫；迫使
+compensate|v.補償；彌補
+compensation|n.補償；賠償金
+compete|v.競爭；比賽
+competence|n.能力；勝任
+competent|adj.能幹的；勝任的
+competition|n.競爭；比賽
+competitive|adj.競爭的；有競爭力的
+competitor|n.競爭者；對手
+compile|v.編輯；彙編
+complain|v.抱怨；投訴
+complaint|n.抱怨；投訴
+complement|n.補充物 v.補足；與…相配
+complete|adj.完整的；完成的 v.完成
+complex|adj.複雜的 n.綜合設施；情結
+complexion|n.膚色；氣色
+complexity|n.複雜性
+compliance|n.遵守；順從
+complicate|v.使複雜
+complication|n.併發症；複雜情況
+compliment|n.讚美 v.讚美
+comply|v.遵守；服從
+component|n.成分；零件 adj.組成的
+compose|v.作曲；組成；使鎮靜
+composer|n.作曲家
+composition|n.作文；作品；組成
+compound|n.化合物；複合字 adj.複合的 v.混合；加劇
+comprehend|v.理解
+comprehension|n.理解力
+comprehensive|adj.全面的；綜合的
+comprise|v.包含；組成
+compromise|n.妥協 v.妥協；危及
+compulsory|adj.強制的；義務的
+compute|v.計算
+computer|n.電腦
+computerize|v.使電腦化
+comrade|n.同志；夥伴
+conceal|v.隱藏；隱瞞
+concede|v.承認；讓步
+conceive|v.構想；懷孕
+concentrate|v.專心；集中
+concentration|n.專心；集中；濃度
+concept|n.概念
+conception|n.概念；構想；受孕
+concern|n.關心；擔憂；事情 v.關心；與…有關
+concerning|prep.關於
+concert|n.音樂會；演唱會
+concession|n.讓步；特許權
+concise|adj.簡潔的
+conclude|v.推斷；結束；締結
+conclusion|n.結論；結尾
+concrete|adj.具體的；混凝土的 n.混凝土 v.鋪混凝土
+condemn|v.譴責；判刑
+condense|v.濃縮；凝結
+condition|n.情況；條件；狀態 v.制約；調節
+conduct|n.行為；處理 v.進行；指揮；傳導
+conductor|n.指揮；車掌；導體
+cone|n.圓錐；甜筒
+confederation|n.聯盟；邦聯
+conference|n.會議；研討會
+confess|v.承認；坦白；懺悔
+confession|n.坦白；供認；懺悔
+confidence|n.信心；自信；信任
+confident|adj.有信心的；自信的
+confidential|adj.機密的
+confine|v.限制；監禁
+confirm|v.確認；證實
+conflict|n.衝突；矛盾 v.衝突
+conform|v.遵守；符合
+confront|v.面對；對抗
+confrontation|n.對抗；衝突
+confuse|v.使困惑；混淆
+confusion|n.困惑；混亂
+congratulate|v.恭喜
+congratulation|n.祝賀
+congratulations|n.恭喜（感嘆）
+congress|n.國會；代表大會
+congressman|n.國會議員
+congresswoman|n.女國會議員
+connect|v.連接；聯想
+connection|n.連接；關聯；人脈
+conquer|v.征服；克服
+conquest|n.征服；戰利品
+conscience|n.良心
+conscientious|adj.認真的；盡責的
+conscious|adj.有意識的；察覺的
+consecutive|adj.連續的
+consensus|n.共識
+consent|n.同意 v.同意
+consequence|n.結果；後果；重要性
+consequent|adj.隨之發生的
+conservation|n.保護；保育；節約
+conservative|adj.保守的 n.保守派
+conserve|v.保存；節約 n.蜜餞
+consider|v.考慮；認為
+considerable|adj.相當大的；可觀的
+considerate|adj.體貼的
+consideration|n.考慮；體貼
+consist|v.由…組成；在於
+consistent|adj.一致的；始終如一的
+consolation|n.安慰
+console|n.控制台 v.安慰
+consonant|n.子音
+conspiracy|n.陰謀
+constant|adj.不斷的；固定的 n.常數
+constitute|v.構成；組成
+constitution|n.憲法；體質；構造
+constitutional|adj.憲法的；體質的 n.散步
+constraint|n.限制；約束
+construct|v.建造；構成
+construction|n.建造；建築物；結構
+constructive|adj.建設性的
+consult|v.諮詢；請教；查閱
+consultant|n.顧問
+consultation|n.諮詢；會診
+consume|v.消耗；消費；吃喝
+consumer|n.消費者
+consumption|n.消耗；消費
+contact|n.接觸；聯絡人 v.聯絡；接觸
+contagious|adj.傳染性的；易傳播的
+contain|v.包含；容納；抑制
+container|n.容器；貨櫃
+contaminate|v.污染；弄髒
+contemplate|v.沉思；考慮；凝視
+contemporary|adj.當代的；同時代的 n.同時代的人
+contempt|n.輕視；藐視
+contend|v.競爭；主張
+content|n.內容；目錄 adj.滿足的 v.使滿足
+contentment|n.滿足
+contention|n.爭論；論點
+contest|n.比賽；競爭 v.競爭；爭奪
+contestant|n.參賽者
+context|n.上下文；背景
+continent|n.大陸；洲
+continental|adj.大陸的；歐洲大陸的
+continual|adj.不斷的；頻繁的
+continue|v.繼續
+continuity|n.連續性；連貫性
+continuous|adj.連續的；不間斷的
+contract|n.合約 v.收縮；簽約；感染
+contractor|n.承包商
+contradict|v.反駁；與…矛盾
+contradiction|n.矛盾；反駁
+contrary|adj.相反的 n.相反
+contrast|n.對比；差異 v.對比；形成對比
+contribute|v.貢獻；捐助；投稿；導致
+contribution|n.貢獻；捐款；投稿
+control|n.控制；管制 v.控制；管理
+controller|n.控制器；管理者
+controversial|adj.有爭議的
+controversy|n.爭議；爭論
+convene|v.召集；集會
+convenience|n.方便；便利
+convenient|adj.方便的
+convention|n.大會；慣例；公約
+conventional|adj.傳統的；慣例的
+conversation|n.對話；談話
+converse|v.交談
+conversion|n.轉換；改變信仰
+convert|v.轉換；改變信仰
+convey|v.傳達；運送
+convict|n.囚犯 v.判…有罪
+conviction|n.定罪；信念
+convince|v.說服；使相信
+cook|n.廚師 v.烹調
+cooker|n.炊具；鍋
+cookie|n.餅乾
+cool|adj.涼爽的；冷靜的；酷的 v.使冷卻 n.涼爽
+cooperate|v.合作
+cooperation|n.合作
+cooperative|adj.合作的 n.合作社
+coordinate|v.協調 n.座標 adj.同等的
+cope|v.應付；處理
+copper|n.銅 adj.銅製的
+copy|n.副本；一本 v.複製；抄寫；模仿
+copyright|n.版權 v.取得版權
+coral|n.珊瑚 adj.珊瑚色的
+cord|n.繩子；電線
+core|n.核心；果核
+corn|n.玉米
+corner|n.角落；轉角
+corporate|adj.公司的；法人的
+corporation|n.公司；企業
+corpse|n.屍體
+correct|adj.正確的 v.改正
+correlation|n.相關；關聯
+correspond|v.符合；相當於；通信
+correspondence|n.通信；信件；相符
+correspondent|n.特派員；通信者
+corridor|n.走廊
+corrupt|adj.腐敗的 v.使腐敗
+corruption|n.貪污；腐敗
+cosmetic|adj.化妝用的；表面的
+cosmetics|n.化妝品
+cost|n.費用；代價 v.花費
+costly|adj.昂貴的；代價高的
+costume|n.服裝；戲服
+cottage|n.小屋；農舍
+cotton|n.棉花；棉布
+couch|n.長沙發 v.表達
+cough|n.咳嗽 v.咳嗽
+council|n.會議；議會；委員會
+counsel|n.忠告；律師 v.勸告；輔導
+counselor|n.輔導老師；顧問
+count|n.計算；總數 v.數；計算；有價值
+countable|adj.可數的
+counter|n.櫃台；計數器 v.反駁；對抗 adj.相反的 adv.相反地
+counterpart|n.相對應的人或物
+country|n.國家；鄉下
+countryside|n.鄉間；農村
+county|n.郡；縣
+couple|n.一對；夫婦；幾個 v.連接
+coupon|n.優惠券
+courage|n.勇氣
+courageous|adj.勇敢的
+course|n.課程；過程；路線；一道菜 v.流動
+court|n.法院；球場；宮廷
+courteous|adj.有禮貌的
+courtesy|n.禮貌；好意
+courtyard|n.庭院
+cousin|n.堂（表）兄弟姊妹
+cover|n.封面；遮蓋物 v.覆蓋；涵蓋；報導
+coverage|n.報導；涵蓋範圍；保險範圍
+cow|n.母牛；乳牛
+coward|n.膽小鬼
+cowardly|adj.膽小的
+cowboy|n.牛仔
+cozy|adj.舒適的；溫暖的
+crab|n.螃蟹
+crack|n.裂縫；爆裂聲 v.破裂；破解
+crackdown|n.鎮壓；取締
+cracker|n.薄脆餅乾；鞭炮
+cradle|n.搖籃；發源地 v.輕抱
+craft|n.工藝；手藝；船；飛機
+cram|v.塞滿；死記硬背
+cramp|n.抽筋 v.限制
+crane|n.鶴；起重機 v.伸長（脖子）
+crash|n.墜毀；撞擊；崩盤 v.撞擊；墜毀；當機
+crater|n.火山口；坑洞
+crawl|n.爬行 v.爬行；緩慢行進
+crayon|n.蠟筆
+crazy|adj.瘋狂的；著迷的
+cream|n.奶油；乳霜 adj.奶油色的
+create|v.創造；造成
+creation|n.創造；創作；作品
+creative|adj.有創意的
+creativity|n.創造力
+creator|n.創造者；造物主
+creature|n.生物；動物
+credibility|n.可信度
+credible|adj.可信的
+credit|n.信用；學分；讚揚 v.歸功於；相信
+creek|n.小溪
+creep|v.悄悄移動；爬行
+crew|n.全體船員；工作人員
+cricket|n.蟋蟀；板球
+crime|n.罪；犯罪
+criminal|n.罪犯 adj.犯罪的；刑事的
+cripple|n.跛子 v.使殘廢；使癱瘓
+crisis|n.危機
+crispy|adj.酥脆的
+criterion|n.標準；準則
+criteria|n.標準（複數）
+critic|n.評論家；批評者
+critical|adj.批判的；關鍵的；危急的
+criticism|n.批評；評論
+criticize|v.批評；評論
+crocodile|n.鱷魚
+crop|n.農作物；收成 v.修剪
+cross|n.十字架；交叉 v.穿越；交叉
+crossing|n.穿越處；交叉路口
+crow|n.烏鴉
+crowd|n.人群 v.擠滿；聚集
+crown|n.皇冠；王位 v.加冕
+crucial|adj.關鍵的；決定性的
+crude|adj.粗糙的；未加工的；粗魯的
+cruel|adj.殘忍的
+cruelty|n.殘忍；殘酷行為
+cruise|n.航遊 v.巡航；搭郵輪旅行
+crunchy|adj.酥脆的
+crush|n.迷戀；擁擠 v.壓碎；鎮壓
+crutch|n.拐杖；依靠
+cry|n.哭；叫喊 v.哭；喊叫
+crystal|n.水晶；結晶 adj.透明的
+cub|n.幼獸
+cube|n.立方體；立方 v.切丁
+cucumber|n.小黃瓜
+cue|n.提示；暗示 v.給提示
+cuisine|n.烹調；菜餚
+cultivate|v.耕種；培養
+cultural|adj.文化的
+culture|n.文化；培養
+cumulative|adj.累積的
+cunning|adj.狡猾的 n.狡猾
+cup|n.杯子；獎盃
+cupboard|n.櫥櫃
+curb|n.路緣；抑制 v.抑制
+cure|n.治療；療法 v.治癒；解決
+curfew|n.宵禁；門禁
+curiosity|n.好奇心
+curious|adj.好奇的；奇怪的
+curl|n.捲髮；捲曲 v.捲曲
+currency|n.貨幣；流通
+current|adj.目前的；通用的 n.水流；電流；潮流
+curriculum|n.課程
+curry|n.咖哩
+curse|n.詛咒；咒罵 v.詛咒；咒罵
+curtain|n.窗簾；布幕 v.用簾子遮
+curve|n.曲線；彎道 v.彎曲
+cushion|n.墊子；靠墊 v.緩和
+custody|n.監護權；拘留
+custom|n.習俗；習慣
+customary|adj.慣例的；習慣的
+customer|n.顧客
+customs|n.海關；關稅
+cut|n.切口；削減 v.切；剪；削減
+cute|adj.可愛的
+cycle|n.循環；週期；腳踏車 v.騎腳踏車；循環
+cynical|adj.憤世嫉俗的
+daily|adj.每日的 adv.每天 n.日報
+dairy|n.乳製品；酪農場
+dam|n.水壩 v.築壩
+damage|n.損害 v.損害；毀壞
+damp|adj.潮濕的 n.濕氣 v.弄濕
+dance|n.舞蹈；舞會 v.跳舞
+dancer|n.舞者
+danger|n.危險
+dangerous|adj.危險的
+dare|v.敢；挑戰
+dark|adj.黑暗的；深色的 n.黑暗
+darling|n.親愛的人 adj.可愛的
+dash|n.猛衝；破折號 v.猛衝；擊碎
+data|n.資料；數據
+database|n.資料庫
+date|n.日期；約會；棗子 v.約會；註明日期
+daughter|n.女兒
+dawn|n.黎明；開端 v.破曉；開始明白
+day|n.天；白天；時代
+dazzle|n.耀眼 v.使目眩；使驚嘆
+dead|adj.死的；無生氣的
+deadline|n.截止期限
+deadly|adj.致命的 adv.極度地
+deaf|adj.聾的
+deafen|v.使聾；震耳欲聾
+deal|n.交易；協議 v.處理；交易；發牌
+dealer|n.經銷商；發牌者
+dear|adj.親愛的；昂貴的 n.親愛的 adv.高價地
+death|n.死亡
+debate|n.辯論；爭論 v.辯論；考慮
+debris|n.碎片；殘骸
+debt|n.債務；欠款
+debut|n.首次登台；初次亮相
+decade|n.十年
+decay|n.腐爛；衰退 v.腐爛；衰退
+deceive|v.欺騙
+decent|adj.體面的；像樣的；正派的
+decide|v.決定
+decision|n.決定
+decisive|adj.果斷的；決定性的
+deck|n.甲板；一副（紙牌）
+declaration|n.宣言；聲明；申報
+declare|v.宣布；聲明；申報
+decline|n.下降；衰退 v.下降；婉拒
+decorate|v.裝飾
+decoration|n.裝飾；裝飾品
+decrease|n.減少 v.減少
+dedicate|v.奉獻；致力於；題獻
+dedication|n.奉獻；專注；題詞
+deduct|v.扣除；減去
+deed|n.行為；契據
+deem|v.認為；視為
+deep|adj.深的 adv.深地
+deepen|v.加深；深化
+deer|n.鹿
+default|n.預設；違約 v.違約；不履行
+defeat|n.失敗；擊敗 v.擊敗
+defect|n.缺點；瑕疵 v.叛逃
+defend|v.保衛；為…辯護
+defendant|n.被告
+defense|n.防禦；辯護
+defensible|adj.可防禦的；站得住腳的
+defensive|adj.防禦的；戒備的
+defiance|n.違抗；蔑視
+deficit|n.赤字；不足
+define|v.定義；界定
+definite|adj.明確的；肯定的
+definition|n.定義
+definitive|adj.決定性的；權威的
+defy|v.違抗；無視
+degree|n.程度；度數；學位
+delay|n.延遲 v.延遲；耽擱
+delegate|n.代表 v.委派；授權
+delegation|n.代表團；委派
+deliberate|adj.故意的；審慎的 v.仔細考慮
+delicate|adj.精緻的；脆弱的；微妙的
+delicious|adj.美味的
+delight|n.欣喜；樂事 v.使高興
+delightful|adj.令人愉快的
+deliver|v.遞送；發表；接生
+delivery|n.遞送；分娩；演講方式
+demand|n.要求；需求 v.要求
+democracy|n.民主；民主國家
+democrat|n.民主主義者；民主黨員
+democratic|adj.民主的
+demonstrate|v.示範；證明；示威
+demonstration|n.示範；證明；示威遊行
+denial|n.否認；拒絕
+dense|adj.密集的；濃密的
+density|n.密度
+dental|adj.牙齒的
+dentist|n.牙醫
+deny|v.否認；拒絕給予
+depart|v.出發；離開
+department|n.部門；系
+departure|n.出發；離開；背離
+depend|v.依靠；取決於；信賴
+dependent|adj.依賴的；取決於 n.受扶養者
+depict|v.描繪；描述
+deplete|v.耗盡；使枯竭
+deploy|v.部署；調度
+deposit|n.存款；押金；沉積物 v.存放；存款；沉積
+depress|v.使沮喪；使蕭條；壓下
+depression|n.沮喪；憂鬱症；不景氣；窪地
+deprive|v.剝奪；使喪失
+depth|n.深度；深處
+deputy|n.代理人；副手
+derive|v.源自；獲得
+descend|v.下降；遺傳；突然來到
+descent|n.下降；血統；斜坡
+describe|v.描述；形容
+description|n.描述；說明
+descriptive|adj.描述的；說明的
+desert|n.沙漠 v.拋棄；離棄
+deserve|v.應得；值得
+design|n.設計；圖案 v.設計；計畫
+designer|n.設計師
+desirable|adj.令人嚮往的；理想的
+desire|n.慾望；渴望 v.渴望；想要
+desk|n.書桌；服務台
+despair|n.絕望 v.絕望
+desperate|adj.絕望的；不顧一切的；極需的
+despise|v.鄙視；看不起
+despite|prep.儘管
+dessert|n.甜點
+destination|n.目的地
+destined|adj.注定的；預定前往的
+destiny|n.命運
+destroy|v.摧毀；破壞
+destruction|n.破壞；毀滅
+destructive|adj.破壞性的
+detach|v.分開；拆下
+detail|n.細節 v.詳述
+detain|v.拘留；耽擱
+detect|v.察覺；偵測
+detective|n.偵探 adj.偵探的
+detention|n.拘留；課後留校
+deter|v.阻止；嚇阻
+detergent|n.清潔劑；洗衣精
+determination|n.決心；決定
+determine|v.決定；查明；下定決心
+develop|v.發展；開發；沖洗（照片）
+development|n.發展；開發
+device|n.裝置；設備；手段
+devil|n.魔鬼
+devise|v.設計；想出
+devote|v.奉獻；致力於
+devotion|n.奉獻；熱愛
+devour|v.狼吞虎嚥；吞噬
+dew|n.露水
+diabetes|n.糖尿病
+diagnose|v.診斷
+diagnosis|n.診斷
+diagram|n.圖表；圖解 v.圖示
+dial|n.刻度盤；轉盤 v.撥號
+dialect|n.方言
+dialogue|n.對話
+diameter|n.直徑
+diamond|n.鑽石；菱形
+diaper|n.尿布
+diary|n.日記
+dictate|v.口述；命令；支配
+dictation|n.聽寫；口述
+dictator|n.獨裁者
+dictatorship|n.獨裁政權
+dictionary|n.字典
+die|v.死亡；枯萎
+diesel|n.柴油
+diet|n.飲食；節食 v.節食
+differ|v.不同；意見不合
+difference|n.差異；差額
+different|adj.不同的
+differentiate|v.區分；區別
+difficult|adj.困難的
+difficulty|n.困難
+dig|n.挖掘；嘲諷 v.挖
+digest|n.摘要 v.消化；領會
+digestion|n.消化
+digital|adj.數位的
+dignity|n.尊嚴；莊重
+dilemma|n.兩難；困境
+diligence|n.勤勉
+diligent|adj.勤勉的
+dim|adj.昏暗的；模糊的 v.變暗
+dime|n.一角硬幣
+dimension|n.尺寸；面向；維度
+diminish|v.減少；減弱
+dine|v.用餐
+dinner|n.晚餐
+dinosaur|n.恐龍
+dip|n.浸；下降 v.浸；下降
+diploma|n.畢業證書；文憑
+diplomacy|n.外交；手腕
+diplomat|n.外交官
+diplomatic|adj.外交的；有手腕的
+direct|adj.直接的 v.指導；導演；指向 adv.直接地
+direction|n.方向；指示；指導
+directive|n.指示；命令
+director|n.導演；主任；董事
+directory|n.名錄；目錄
+dirt|n.泥土；污垢
+dirty|adj.髒的 v.弄髒
+disability|n.殘疾；無能力
+disable|v.使殘廢；使失效
+disadvantage|n.缺點；不利 v.使處於不利
+disagree|v.不同意；不一致
+disagreement|n.意見不合；不一致
+disappear|v.消失
+disappoint|v.使失望
+disappointment|n.失望；令人失望的事
+disapprove|v.不贊成
+disaster|n.災難
+disastrous|adj.災難性的
+disbelief|n.不相信；懷疑
+discard|n.拋棄物 v.丟棄
+discharge|n.排放；出院；解雇 v.排出；准許出院；解雇
+disciple|n.門徒；信徒
+disciplinary|adj.紀律的；懲戒的
+discipline|n.紀律；學科；懲罰 v.訓練；懲罰
+disclose|v.揭露；公開
+disclosure|n.揭露；公開
+discomfort|n.不適 v.使不安
+disconnect|v.斷開；切斷
+discount|n.折扣 v.打折；不重視
+discourage|v.使氣餒；勸阻
+discouragement|n.氣餒；阻撓
+discourse|n.論述；談話
+discover|v.發現
+discovery|n.發現
+discreet|adj.謹慎的；低調的
+discriminate|v.歧視；區別
+discrimination|n.歧視；辨別
+discuss|v.討論
+discussion|n.討論
+disease|n.疾病
+disgrace|n.恥辱 v.使丟臉
+disguise|n.偽裝 v.假扮；掩飾
+disgust|n.厭惡；噁心 v.使厭惡
+dish|n.盤子；菜餚 v.盛菜
+dishonest|adj.不誠實的
+disk|n.磁碟；圓盤
+disc|n.光碟；圓盤
+dislike|n.不喜歡 v.不喜歡
+dismay|n.驚慌；沮喪 v.使驚慌
+dismiss|v.解散；解雇；不予理會
+disorder|n.混亂；失調 v.使混亂
+dispensable|adj.非必要的
+dispense|v.分配；配藥
+display|n.展示；陳列 v.展示；陳列
+disposable|adj.拋棄式的 n.用完即丟的物品
+disposal|n.處理；丟棄
+dispose|v.處理；丟棄（dispose of）
+dispute|n.爭論；糾紛 v.爭論；質疑
+disrupt|v.擾亂；打斷
+dissent|n.異議
+dissolve|v.溶解；解散
+distance|n.距離
+distant|adj.遠的；疏遠的
+distinct|adj.不同的；明顯的
+distinction|n.區別；卓越
+distinctive|adj.獨特的；有特色的
+distinguish|v.區別；辨別；使傑出
+distinguished|adj.傑出的；著名的
+distract|v.使分心
+distraction|n.分心；使人分心的事
+distress|n.痛苦；困境 v.使痛苦
+distribute|v.分配；分發；分布
+distribution|n.分配；分布；配送
+district|n.地區；區
+disturb|v.打擾；擾亂
+disturbance|n.打擾；騷動
+ditch|n.溝渠 v.拋棄
+dive|n.潛水；跳水 v.潛水；跳水
+diverse|adj.多樣的；不同的
+diversify|v.使多樣化
+diversion|n.轉移；消遣；改道
+diversity|n.多樣性
+divert|v.轉移；使改道
+divide|n.分歧 v.分；劃分；除
+dividend|n.股息；紅利
+divine|adj.神聖的；神的
+division|n.分割；部門；除法
+divorce|n.離婚 v.離婚
+dizzy|adj.頭暈的
+dock|n.碼頭 v.停靠
+doctor|n.醫生；博士
+doc|n.醫生；博士（口語）
+doctrine|n.教義；主義
+document|n.文件 v.記錄
+documentary|n.紀錄片 adj.紀錄的；文件的
+dodge|n.躲避 v.閃避；迴避
+dog|n.狗
+doll|n.洋娃娃
+dollar|n.元（美元）
+dolphin|n.海豚
+domain|n.領域；網域
+dome|n.圓頂 v.覆以圓頂
+domestic|adj.國內的；家庭的；馴養的
+dominant|adj.占優勢的；主要的
+dominate|v.支配；控制；俯瞰
+donate|v.捐贈
+donation|n.捐款；捐贈
+donkey|n.驢子
+donor|n.捐贈者
+doom|n.厄運；毀滅 v.注定
+door|n.門
+doorway|n.門口
+dormitory|n.宿舍
+dorm|n.宿舍
+dose|n.劑量 v.給藥
+dot|n.點 v.點綴；散布
+double|adj.兩倍的；雙人的 n.兩倍 v.加倍 adv.雙倍地
+doubt|n.懷疑 v.懷疑
+doubtful|adj.懷疑的；不確定的
+dough|n.麵糰
+doughnut|n.甜甜圈
+dove|n.鴿子
+down|adv.向下 prep.沿著 adj.沮喪的 n.羽絨
+download|v.下載
+downstairs|adv.在樓下 adj.樓下的 n.樓下
+downtown|n.市中心 adj.市中心的 adv.在市中心
+downward|adj.向下的
+downwards|adv.向下地
+doze|n.打瞌睡 v.打瞌睡
+dozen|n.一打；十二個
+draft|n.草稿；徵兵；匯票 v.起草；徵召
+drag|n.累贅 v.拖；拉
+dragon|n.龍
+dragonfly|n.蜻蜓
+drain|n.排水管；消耗 v.排水；耗盡
+drama|n.戲劇；戲劇性事件
+dramatic|adj.戲劇的；戲劇性的；巨大的
+drastic|adj.激烈的；徹底的
+draught|n.氣流；通風
+draw|n.抽獎；平手 v.畫；拉；吸引；抽出
+drawer|n.抽屜
+drawing|n.繪畫；圖畫
+dread|n.恐懼 v.懼怕
+dreadful|adj.可怕的；糟透的
+dream|n.夢；夢想 v.做夢；夢想
+dress|n.洋裝；服裝 v.穿衣；打扮
+dresser|n.梳妝台；衣櫃
+dressing|n.調味醬；敷料
+drift|n.漂流 v.漂流；漂泊
+drill|n.鑽頭；演習；練習 v.鑽孔；操練
+drink|n.飲料 v.喝；喝酒
+drip|n.滴 v.滴下
+drive|n.車程；駕駛；衝勁 v.開車；驅使
+driver|n.司機；驅動程式
+driveway|n.車道
+drop|n.滴；下降 v.掉落；放下；下降
+drought|n.乾旱
+drown|v.淹死；淹沒
+drowsy|adj.昏昏欲睡的
+drug|n.藥；毒品 v.下藥
+drugstore|n.藥局
+drum|n.鼓 v.打鼓；敲擊
+drunk|adj.喝醉的 n.醉漢
+dry|adj.乾的；乾燥的 v.弄乾
+dryer|n.烘乾機；吹風機
+dual|adj.雙重的
+dubious|adj.可疑的；半信半疑的
+duck|n.鴨子 v.迅速低頭閃避
+due|adj.到期的；預定的；由於 adv.正對著 n.應得之物
+dull|adj.無聊的；遲鈍的；鈍的 v.使遲鈍
+dumb|adj.啞的；愚蠢的
+dump|n.垃圾場 v.傾倒；拋棄
+dumpling|n.水餃；湯圓
+durable|adj.耐用的
+duration|n.持續期間
+during|prep.在…期間
+dusk|n.黃昏
+dust|n.灰塵 v.撢去灰塵
+dusty|adj.滿是灰塵的
+duty|n.責任；義務；稅
+dwarf|n.矮人 v.使相形見絀
+dwell|v.居住；細想（dwell on）
+dwelling|n.住處
+dye|n.染料 v.染色
+dynamic|adj.有活力的；動態的
+dynasty|n.王朝；朝代
+each|adj.每個 adv.各自地
+eager|adj.渴望的；熱切的
+eagle|n.老鷹
+ear|n.耳朵；聽力
+early|adj.早的 adv.早地
+earn|v.賺；贏得
+earnest|adj.認真的；誠摯的 n.認真
+earphone|n.耳機
+earring|n.耳環
+earrings|n.耳環（一副）
+earth|n.地球；土壤
+earthquake|n.地震
+ease|n.容易；舒適 v.減輕；緩和
+east|n.東方 adj.東方的 adv.向東
+eastern|adj.東方的；東部的
+easy|adj.容易的；輕鬆的
+eat|v.吃
+eccentric|adj.古怪的 n.怪人
+echo|n.回音；共鳴 v.發出回聲；附和
+eclipse|n.日蝕；月蝕 v.使黯然失色
+ecological|adj.生態的
+ecology|n.生態；生態學
+economic|adj.經濟的；經濟學的
+economical|adj.節約的；經濟實惠的
+economics|n.經濟學
+economist|n.經濟學家
+economy|n.經濟；節約
+ecosystem|n.生態系統
+edge|n.邊緣；優勢；刀口 v.側身移動；鑲邊
+edible|adj.可食用的
+edit|v.編輯；剪輯
+edition|n.版本；版次
+editor|n.編輯
+editorial|n.社論 adj.編輯的
+educate|v.教育
+education|n.教育
+educational|adj.教育的；有教育意義的
+effect|n.影響；效果；效力 v.實現；造成
+effective|adj.有效的；生效的
+efficiency|n.效率
+efficient|adj.有效率的
+effort|n.努力
+egg|n.蛋
+ego|n.自我；自尊心
+either|adj.兩者任一的 adv.也（用於否定）
+elaborate|adj.精心的；詳盡的 v.詳細說明
+elastic|adj.有彈性的 n.鬆緊帶
+elbow|n.手肘 v.用手肘推擠
+elder|adj.年長的 n.長輩；長老
+elderly|adj.年老的
+elect|v.選舉 adj.當選的
+election|n.選舉
+electric|adj.電的；令人激動的
+electrical|adj.電的；電學的
+electrician|n.電工
+electricity|n.電；電力
+electronic|adj.電子的
+electronics|n.電子學；電子產品
+elegant|adj.優雅的
+element|n.元素；要素
+elementary|adj.初級的；基本的
+elephant|n.大象
+elevate|v.提高；舉起
+elevator|n.電梯
+eligible|adj.有資格的；合適的
+eliminate|v.消除；淘汰
+eloquent|adj.雄辯的；有說服力的
+else|adv.其他；另外
+elsewhere|adv.在別處
+email|n.電子郵件 v.寄電子郵件
+embarrass|v.使尷尬
+embarrassment|n.尷尬；令人尷尬的事
+embassy|n.大使館
+embrace|n.擁抱 v.擁抱；欣然接受；包含
+emerge|v.浮現；出現
+emergency|n.緊急情況
+emigrant|n.移出者；移民
+emigrate|v.移居國外
+emigration|n.移居國外
+emission|n.排放；排放物
+emotion|n.情緒；情感
+emotional|adj.情緒的；情緒化的
+emperor|n.皇帝
+emphasis|n.強調；重點
+emphasize|v.強調
+empire|n.帝國
+employ|v.雇用；使用
+employment|n.雇用；就業
+employee|n.員工
+employer|n.雇主
+empty|adj.空的 v.倒空
+enable|v.使能夠
+enclose|v.圍住；附上
+encounter|n.相遇 v.遇到；遭遇
+encourage|v.鼓勵
+encouragement|n.鼓勵
+encyclopedia|n.百科全書
+end|n.結束；末端；目的 v.結束
+endanger|v.危及
+endeavor|n.努力 v.努力
+ending|n.結局；結尾
+endorse|v.贊同；背書；代言
+endorsement|n.贊同；背書；代言
+endowment|n.捐贈；天賦
+endurance|n.耐力；忍耐
+endure|v.忍受；持久
+enemy|n.敵人
+energetic|adj.精力充沛的
+energy|n.能量；精力
+enforce|v.執行；強制
+enforcement|n.執行；實施
+engage|v.從事；吸引；聘用；訂婚
+engagement|n.訂婚；約定；參與
+engine|n.引擎
+engineer|n.工程師
+engineering|n.工程；工程學
+enhance|v.提高；增強
+enhancement|n.提高；增強
+enjoy|v.享受；喜愛
+enjoyment|n.樂趣；享受
+enjoyable|adj.令人愉快的
+enlarge|v.放大；擴大
+enlargement|n.擴大；放大
+enlighten|v.啟發；開導
+enlightenment|n.啟發；啟蒙
+enormous|adj.巨大的
+enough|adj.足夠的 adv.足夠地 n.足夠
+enrich|v.使豐富；使富裕
+enrichment|n.豐富；充實
+enroll|v.註冊；入學
+enrollment|n.註冊；入學人數
+ensure|v.確保
+enter|v.進入；參加；輸入
+enterprise|n.企業；進取心
+entertain|v.娛樂；招待
+entertainment|n.娛樂；招待
+enthusiasm|n.熱情；熱忱
+enthusiastic|adj.熱情的；熱衷的
+entire|adj.全部的；整個的
+entitle|v.給予權利；給…命名
+entity|n.實體
+entrance|n.入口；進入；入學
+entrepreneur|n.企業家；創業者
+entry|n.進入；入口；條目；參賽作品
+envelope|n.信封
+envious|adj.羨慕的；嫉妒的
+environment|n.環境
+environmental|adj.環境的
+envision|v.想像；展望
+envy|n.羨慕；嫉妒 v.羨慕
+epidemic|n.流行病 adj.流行性的
+episode|n.一集；一段情節
+equal|adj.相等的；平等的 n.對手 v.等於
+equality|n.平等
+equalize|v.使相等
+equate|v.視為相等
+equation|n.方程式；等式
+equip|v.裝備；使具備
+equipment|n.設備
+equity|n.公平；股權
+equivalent|adj.相等的 n.相等物
+era|n.時代；紀元
+erase|v.擦掉；抹去
+eraser|n.橡皮擦
+erect|adj.直立的 v.豎立；建立
+errand|n.差事；跑腿
+error|n.錯誤
+erupt|v.爆發；噴發
+escalator|n.電扶梯
+escape|n.逃脫 v.逃脫；避開
+escort|n.護送者 v.護送
+especially|adv.特別；尤其
+essay|n.文章；論文
+essence|n.本質；精華
+essential|adj.必要的；本質的 n.要素
+establish|v.建立；確立
+establishment|n.建立；機構
+estate|n.地產；財產
+esteem|n.尊重 v.尊重；認為
+estimate|n.估計 v.估計
+eternal|adj.永恆的
+eternity|n.永恆
+ethic|n.倫理；道德規範
+ethics|n.倫理學；道德準則
+ethical|adj.倫理的；道德的
+ethnic|adj.種族的；民族的 n.少數民族成員
+evacuate|v.疏散；撤離
+evaluate|v.評估
+evaluation|n.評估
+eve|n.前夕
+even|adv.甚至 adj.平坦的；偶數的；平均的 v.使平坦
+evening|n.傍晚；晚上
+event|n.事件；活動；項目
+eventual|adj.最後的；最終的
+ever|adv.曾經；永遠
+evergreen|adj.常綠的 n.常綠植物
+every|adj.每個
+everyone|pron.每個人
+everybody|pron.每個人
+everything|pron.每件事；一切
+evidence|n.證據 v.證明
+evident|adj.明顯的
+evil|adj.邪惡的 n.邪惡
+evoke|v.喚起；引起
+evolution|n.演化；發展
+evolve|v.演化；發展
+exact|adj.精確的
+exaggerate|v.誇大
+exaggeration|n.誇大
+examination|n.考試；檢查
+exam|n.考試
+examine|v.檢查；審查；考試
+examinee|n.應試者
+examiner|n.主考官
+example|n.例子；榜樣
+exceed|v.超過
+excel|v.擅長；勝過
+excellence|n.卓越
+excellent|adj.優秀的；極好的
+except|prep.除了
+exception|n.例外
+exceptional|adj.例外的；傑出的
+excerpt|n.摘錄 v.摘錄
+excess|n.過量 adj.過量的
+excessive|adj.過度的
+exchange|n.交換；兌換 v.交換；兌換
+excite|v.使興奮；激起
+excitement|n.興奮
+excited|adj.感到興奮的
+exciting|adj.令人興奮的
+exclaim|v.驚叫；呼喊
+exclude|v.排除
+exclusion|n.排除
+exclusive|adj.獨有的；排外的
+excuse|n.藉口 v.原諒；辯解
+execute|v.執行；處決
+execution|n.執行；處決
+executive|n.主管；行政部門 adj.執行的
+exempt|adj.被免除的
+exercise|n.運動；練習 v.運動；運用
+exert|v.施加；運用；努力
+exhaust|n.廢氣 v.使筋疲力盡；耗盡
+exhibit|n.展示品 v.展示；顯露
+exhibition|n.展覽；展現
+exile|n.流放；流亡者 v.放逐
+exist|v.存在；生存
+existence|n.存在；生活
+exit|n.出口；退出 v.離開；退出
+exotic|adj.異國的；奇特的 n.外來物
+expand|v.擴大；擴張
+expansion|n.擴張；擴大
+expect|v.預期；期待
+expectation|n.期望；預期
+expedition|n.遠征；探險隊
+expenditure|n.支出；經費
+expense|n.費用；代價
+expensive|adj.昂貴的
+experience|n.經驗；經歷 v.經歷；體驗
+experiment|n.實驗 v.做實驗
+experimental|adj.實驗的
+expert|n.專家 adj.熟練的
+expertise|n.專業知識；專門技術
+expiration|n.到期；屆滿
+expire|v.到期；過期
+explain|v.解釋；說明
+explanation|n.解釋；說明
+explicit|adj.明確的；露骨的
+explode|v.爆炸；激增
+exploit|n.功績 v.剝削；開發；利用
+exploration|n.探索；探險
+explore|v.探索；探險
+explosion|n.爆炸；激增
+explosive|adj.爆炸性的 n.炸藥
+export|n.出口；輸出品 v.出口
+expose|v.暴露；揭露
+exposure|n.暴露；揭露；曝光
+express|n.快車；快遞 v.表達 adj.快速的；明確的 adv.用快遞
+expression|n.表達；表情；措辭
+expressive|adj.富表情的
+extend|v.延長；延伸；擴大
+extension|n.延長；擴大；分機
+extensive|adj.廣泛的；大量的
+extent|n.程度；範圍
+exterior|n.外部 adj.外部的
+external|adj.外部的 n.外表
+extinct|adj.絕種的；熄滅的
+extra|adj.額外的 adv.格外地 n.額外的事物；臨時演員
+extract|n.萃取物；摘錄 v.拔出；萃取
+extracurricular|adj.課外的
+extraordinary|adj.非凡的；特別的
+extreme|adj.極端的 n.極端
+eye|n.眼睛
+eyebrow|n.眉毛
+brow|n.眉毛；額頭
+eyelash|n.睫毛
+lash|n.睫毛；鞭打
+eyelid|n.眼皮
+eyesight|n.視力
+fable|n.寓言
+fabric|n.布料；結構
+fabulous|adj.極好的；驚人的
+face|n.臉；表面 v.面對
+facial|adj.臉部的
+facilitate|v.促進；使容易
+facility|n.設施；才能
+fact|n.事實
+faction|n.派系；黨派
+factor|n.因素
+factory|n.工廠
+faculty|n.全體教職員；能力
+fade|v.褪色；逐漸消失
+fahrenheit|n.華氏
+fail|n.不及格 v.失敗；不及格
+failure|n.失敗；失敗者；故障
+faint|adj.微弱的；頭暈的 n.昏厥 v.昏倒
+fair|adj.公平的；相當的；白皙的 n.市集；展覽會 adv.公平地
+fairly|adv.相當地；公平地
+fairy|n.仙女；小精靈 adj.仙女的
+faith|n.信心；信仰
+faithful|adj.忠實的；忠誠的
+fake|adj.假的 n.假貨 v.偽造；假裝
+fall|n.秋天；落下；瀑布 v.落下；跌倒；下降
+false|adj.錯誤的；假的
+falter|v.搖晃；動搖；結巴
+fame|n.名聲
+familiar|adj.熟悉的；常見的
+familiarity|n.熟悉
+family|n.家庭；家人
+famous|adj.有名的
+fan|n.粉絲；扇子；電扇 v.搧
+fancy|adj.花俏的；高級的 n.喜好；想像 v.想像；想要
+fantastic|adj.極好的；奇妙的
+fantasy|n.幻想；奇幻作品
+far|adj.遠的 adv.遠地；…得多
+fare|n.車資
+farewell|n.告別
+farm|n.農場 v.耕作
+farmer|n.農夫
+farther|adj.更遠的 adv.更遠地
+fascinate|v.使著迷
+fascination|n.著迷；魅力
+fashion|n.時尚；方式 v.製作
+fashionable|adj.流行的；時髦的
+fast|adj.快的；牢固的 adv.快地；牢固地
+fasten|v.扣緊；繫牢
+fat|adj.胖的 n.脂肪
+fatal|adj.致命的
+fate|n.命運
+father|n.父親
+fatigue|n.疲勞 v.使疲勞
+faucet|n.水龍頭
+fault|n.錯誤；過失；缺點 v.挑剔
+favor|n.恩惠；幫忙；支持 v.偏愛；支持
+favorable|adj.有利的；贊同的
+favorite|adj.最喜愛的 n.最喜愛的人事物
+fax|n.傳真 v.傳真
+fear|n.恐懼 v.害怕；擔心
+fearful|adj.害怕的；可怕的
+feasible|adj.可行的
+feast|n.盛宴；節日 v.盡情享用
+feather|n.羽毛
+feature|n.特色；特徵；專題 v.以…為特色；主演
+federal|adj.聯邦的
+fee|n.費用
+feeble|adj.虛弱的；無力的
+feed|n.飼料 v.餵食；提供
+feedback|n.回饋；意見
+feel|n.觸感 v.感覺；摸
+feeling|n.感覺；感情
+fellow|n.夥伴；傢伙；同伴
+female|adj.女性的；雌性的 n.女性；雌性
+feminine|adj.女性的；陰柔的 n.陰性
+fence|n.籬笆；圍欄
+ferry|n.渡輪 v.擺渡
+fertile|adj.肥沃的；能生育的
+fertility|n.肥沃；生育力
+fertilizer|n.肥料
+festival|n.節日；節慶
+fetch|n.拿取 v.去拿來；賣得
+fever|n.發燒；狂熱
+few|adj.很少的；幾個
+fiance|n.未婚夫（妻）
+fiber|n.纖維
+fiction|n.小說；虛構
+field|n.田野；領域；運動場
+fierce|adj.兇猛的；激烈的
+fight|n.打架；奮鬥 v.打架；奮鬥
+fighter|n.戰士；戰鬥機
+figure|n.數字；身材；人物；圖表 v.認為；計算出
+file|n.檔案；文件夾 v.歸檔；提出（申請）
+fill|n.充分 v.填滿；裝滿
+filter|n.過濾器 v.過濾
+fin|n.鰭
+final|adj.最後的 n.決賽；期末考
+finally|adv.最後；終於
+finance|n.財務；金融 v.資助
+financial|adj.財務的；金融的
+find|n.發現物 v.找到；發現；認為
+fine|adj.好的；細的 n.罰款 v.罰款 adv.很好
+finger|n.手指 v.用手指觸摸
+finish|n.結束；終點 v.完成；結束
+finite|adj.有限的
+fire|n.火；火災 v.開火；解雇
+firecracker|n.鞭炮
+fireman|n.消防員
+firewoman|n.女消防員
+fireplace|n.壁爐
+fireproof|adj.防火的
+firework|n.煙火
+firm|adj.堅定的；結實的 n.公司 v.使堅固 adv.堅定地
+first|adj.第一的 adv.首先 n.第一
+fiscal|adj.財政的；會計的
+fish|n.魚 v.釣魚
+fisherman|n.漁夫
+fishery|n.漁業；漁場
+fist|n.拳頭 v.握拳
+fit|adj.適合的；健康的 n.合身；發作 v.適合；合身；安裝 adv.適合地
+fix|n.困境；修理 v.修理；固定；安排
+flag|n.旗子
+flake|n.薄片 v.剝落
+flame|n.火焰 v.燃燒
+flash|n.閃光；一瞬間 v.閃爍；閃現
+flashlight|n.手電筒
+flat|adj.平的；洩氣的 n.公寓 adv.平坦地
+flatter|v.奉承；使顯得好看
+flavor|n.口味；風味 v.調味
+flaw|n.缺點；瑕疵 v.使有缺陷
+flea|n.跳蚤
+flee|v.逃離；逃走
+fleet|n.艦隊；車隊
+flesh|n.肉體；果肉
+flexibility|n.彈性；靈活性
+flexible|adj.有彈性的；靈活的
+flight|n.班機；飛行；逃跑
+flip|n.翻轉 v.翻轉；輕拋
+float|n.浮板 v.漂浮
+flock|n.群 v.聚集
+flood|n.洪水；大量 v.淹沒；湧入
+floor|n.地板；樓層 v.鋪地板；擊倒
+flour|n.麵粉
+flourish|n.誇張動作 v.繁榮；茂盛
+flow|n.流動 v.流動
+flower|n.花 v.開花
+flu|n.流行性感冒
+fluency|n.流利
+fluent|adj.流利的
+fluid|n.液體；流體 adj.流動的
+flunk|n.不及格 v.使不及格
+flush|n.臉紅 v.沖水；臉紅
+flute|n.長笛
+fly|n.蒼蠅 v.飛；搭飛機；放（風箏）
+foam|n.泡沫 v.起泡沫
+focus|n.焦點；重點 v.專注；聚焦
+foe|n.敵人；對手
+fog|n.霧 v.起霧
+foggy|adj.多霧的；模糊的
+fold|n.摺痕 v.摺疊
+folk|n.人們；民謠 adj.民間的
+folklore|n.民間傳說
+follow|v.跟隨；遵循；理解
+follower|n.追隨者；信徒
+following|adj.接下來的 n.追隨者
+fond|adj.喜愛的
+food|n.食物
+fool|n.傻瓜 v.愚弄
+foolish|adj.愚蠢的
+foot|n.腳；英尺 v.支付
+football|n.美式足球；足球
+for|prep.為了；給；持續
+forbid|v.禁止
+force|n.力量；武力；部隊 v.強迫
+forecast|n.預報；預測 v.預報；預測
+foreign|adj.外國的；陌生的
+foreigner|n.外國人
+forest|n.森林
+forever|adv.永遠
+forge|v.偽造；鍛造；建立
+forget|v.忘記
+forgive|v.原諒
+fork|n.叉子；岔路
+form|n.形式；表格；形狀 v.形成；組成
+formal|adj.正式的
+format|n.格式；版式 v.格式化
+formation|n.形成；隊形
+former|adj.以前的；前者的
+formidable|adj.令人敬畏的；難以對付的
+formula|n.公式；配方
+formulate|v.制定；構想
+forsake|v.拋棄；放棄
+fort|n.堡壘
+forth|adv.向前；向外
+forthcoming|adj.即將到來的
+fortify|v.強化；加強防禦
+fortunate|adj.幸運的
+fortune|n.財富；運氣
+forum|n.論壇
+forward|adv.向前 adj.向前的 v.轉寄
+forwards|adv.向前
+fossil|n.化石 adj.化石的
+foster|v.培養；收養 adj.寄養的
+foul|adj.惡臭的；犯規的 n.犯規 v.弄髒；犯規 adv.違規地
+found|v.創立；建立
+foundation|n.基礎；基金會；創立
+founder|n.創辦人
+fountain|n.噴泉；泉源
+fowl|n.家禽
+fox|n.狐狸
+fraction|n.小部分；分數
+fracture|n.骨折；裂縫 v.使骨折；破裂
+fragile|adj.易碎的；脆弱的
+fragment|n.碎片 v.使成碎片
+fragrance|n.香味；香水
+fragrant|adj.芳香的
+frame|n.框架；骨架 v.裝框；陷害
+framework|n.架構；框架
+franchise|n.加盟經營權；特許權
+frank|adj.坦白的；直率的
+frantic|adj.慌亂的；發狂的
+fraud|n.詐欺；騙子
+freak|n.怪人；狂熱者 v.使驚嚇
+free|adj.自由的；免費的；空閒的 v.釋放 adv.免費地
+freedom|n.自由
+freeway|n.高速公路
+freeze|n.結冰；凍結 v.結冰；凍結；僵住
+freezer|n.冷凍庫
+freight|n.貨物；貨運 v.運送
+frequency|n.頻率；頻繁
+frequent|adj.頻繁的 v.常去
+fresh|adj.新鮮的；新的
+freshman|n.大一（高一）新生
+friction|n.摩擦；不和
+friend|n.朋友
+friendly|adj.友善的
+friendship|n.友誼
+fries|n.薯條
+fright|n.驚嚇
+frighten|v.使驚嚇
+frog|n.青蛙
+from|prep.從；來自
+front|n.前面；正面 adj.前面的
+frontier|n.邊境；前沿
+frost|n.霜 v.結霜
+frown|n.皺眉 v.皺眉
+fruit|n.水果；成果
+frustrate|v.使挫折；阻撓
+frustration|n.挫折；沮喪
+fry|n.油炸食品 v.油炸
+fuel|n.燃料 v.加燃料；刺激
+fulfill|v.實現；履行；滿足
+fulfillment|n.實現；滿足感
+full|adj.滿的；完整的；吃飽的
+fume|n.煙霧 v.冒煙；發怒
+fun|n.樂趣；有趣的事
+function|n.功能；函數；儀式 v.運作
+functional|adj.功能的；實用的
+fund|n.基金；資金 v.資助
+fundamental|adj.基本的；根本的 n.基本原理
+funeral|n.葬禮
+funny|adj.好笑的；奇怪的
+fur|n.毛皮
+furious|adj.狂怒的；猛烈的
+furnish|v.布置傢俱；提供
+furniture|n.傢俱
+further|adj.進一步的 adv.更遠地；進一步 v.促進
+furthermore|adv.此外；而且
+fury|n.狂怒
+fuse|n.保險絲；導火線 v.熔合；結合
+fuss|n.大驚小怪 v.小題大作
+future|n.未來 adj.未來的
+gain|n.獲得；增加 v.獲得；增加
+galaxy|n.銀河；星系
+gallery|n.畫廊；美術館
+gallon|n.加侖
+gallop|n.疾馳 v.疾馳
+gamble|n.賭博；冒險 v.賭博；冒險
+game|n.遊戲；比賽
+gang|n.幫派；一夥 v.結夥
+gangster|n.歹徒；黑幫分子
+gap|n.缺口；差距
+garage|n.車庫；修車廠
+garbage|n.垃圾
+garden|n.花園 v.做園藝
+gardener|n.園丁
+garlic|n.大蒜
+garment|n.衣服
+gasoline|n.汽油
+gas|n.氣體；汽油；瓦斯
+gasp|n.喘氣 v.倒抽一口氣；喘氣
+gate|n.大門；登機門
+gather|v.聚集；收集；推測
+gathering|n.聚會；集會
+gauge|n.量表；計量器 v.測量；判斷
+gay|adj.同性戀的；快樂的 n.同性戀者
+gaze|n.凝視 v.凝視
+gear|n.齒輪；排檔；裝備 v.調整
+gender|n.性別
+gene|n.基因
+general|adj.一般的；全面的 n.將軍
+generate|v.產生；造成
+generation|n.世代；產生
+generator|n.發電機
+generosity|n.慷慨；寬大
+generous|adj.慷慨的；大方的
+genetic|adj.基因的；遺傳的
+genetics|n.遺傳學
+genius|n.天才；天賦
+genre|n.類型；體裁
+gentle|adj.溫柔的；溫和的
+gentleman|n.紳士；先生
+genuine|adj.真正的；真誠的
+geographical|adj.地理的
+geography|n.地理；地理學
+geometry|n.幾何學
+germ|n.細菌；病菌
+gesture|n.手勢；姿態 v.做手勢
+get|v.得到；變得；到達；理解
+ghost|n.鬼；幽靈
+giant|n.巨人；大企業 adj.巨大的
+gift|n.禮物；天賦
+gifted|adj.有天賦的
+gigantic|adj.巨大的
+giggle|n.咯咯笑 v.咯咯地笑
+ginger|n.薑
+giraffe|n.長頸鹿
+girl|n.女孩
+give|v.給；提供；舉辦
+glacier|n.冰河
+glad|adj.高興的
+glamorous|adj.富有魅力的；迷人的
+glamour|n.魅力
+glance|n.一瞥 v.瞥一眼
+glare|n.怒視；強光 v.怒視；發強光
+glass|n.玻璃；玻璃杯
+glasses|n.眼鏡
+gleam|n.微光 v.閃爍
+glide|n.滑行 v.滑行；滑翔
+glimpse|n.一瞥 v.瞥見
+glitter|n.閃爍 v.閃閃發光
+global|adj.全球的；整體的
+globe|n.地球；地球儀；球體
+gloom|n.陰暗；憂鬱 v.變陰暗
+gloomy|adj.陰暗的；憂鬱的
+glorious|adj.光榮的；壯麗的
+glory|n.榮耀；光榮
+glove|n.手套
+gloves|n.手套（一副）
+glow|n.光輝；紅暈 v.發光；發熱
+glue|n.膠水 v.黏貼
+goal|n.目標；球門；得分
+goalkeeper|n.守門員
+goat|n.山羊
+god|n.神；上帝
+goddess|n.女神
+gold|n.金；黃金 adj.金的
+golden|adj.金色的；黃金的；寶貴的
+golf|n.高爾夫球 v.打高爾夫
+good|adj.好的 n.好處；善 adv.好
+goodbye|n.再見；告別
+goods|n.商品；貨物
+goodwill|n.善意；商譽
+goose|n.鵝
+gorgeous|adj.非常漂亮的；華麗的
+gorilla|n.大猩猩
+gospel|n.福音；真理
+gossip|n.閒話；八卦 v.說閒話
+govern|v.統治；管理
+government|n.政府
+governor|n.州長；首長
+gown|n.長禮服；長袍
+grab|n.抓取 v.抓住；趕緊取得
+grace|n.優雅；恩典 v.使增光
+graceful|adj.優雅的
+gracious|adj.親切的；寬厚的
+grade|n.年級；成績；等級 v.評分；分級
+gradual|adj.逐漸的
+graduate|n.畢業生 v.畢業
+graduation|n.畢業；畢業典禮
+grain|n.穀物；顆粒
+gram|n.公克
+grammar|n.文法
+grammatical|adj.文法的
+grand|adj.宏偉的；盛大的
+grandfather|n.祖父；外祖父
+grandmother|n.祖母；外祖母
+grant|n.補助金 v.給予；准許；承認
+grape|n.葡萄
+grapefruit|n.葡萄柚
+graph|n.圖表 v.用圖表示
+graphic|adj.圖像的；生動的 n.圖形
+grasp|n.緊握；理解 v.抓牢；理解
+grass|n.草；草地
+grasshopper|n.蚱蜢
+grassy|adj.長滿草的
+grateful|adj.感激的
+gratitude|n.感激
+grave|n.墳墓 adj.嚴重的；嚴肅的
+gravity|n.重力；嚴重性
+gray|adj.灰色的 n.灰色 v.變灰
+graze|v.吃草；擦傷
+grease|n.油脂 v.塗油
+greasy|adj.油膩的
+great|adj.偉大的；很棒的；巨大的 n.偉人
+greed|n.貪婪
+greedy|adj.貪心的
+green|adj.綠色的；環保的；生手的 n.綠色 v.綠化
+greenhouse|n.溫室
+greet|v.問候；迎接
+greeting|n.問候；招呼
+greetings|n.問候語；賀詞
+grief|n.悲傷
+grieve|v.悲傷；哀悼
+grill|n.烤架 v.燒烤；盤問
+grim|adj.嚴肅的；嚴酷的；令人沮喪的
+grin|n.露齒笑 v.咧嘴笑
+grind|n.苦差事 v.磨碎；磨
+grip|n.緊握；控制 v.緊握；吸引
+groan|n.呻吟 v.呻吟；抱怨
+grocery|n.雜貨店；食品雜貨
+gross|adj.總的；噁心的；嚴重的 n.總額 v.總共賺得
+ground|n.地面；場地；理由 v.使停飛；禁足
+group|n.團體；組 v.分組
+grow|v.成長；種植；變得
+growl|n.咆哮 v.咆哮
+growth|n.成長；增長
+grumble|n.抱怨 v.抱怨；發牢騷
+guarantee|n.保證；保證書 v.保證
+guard|n.警衛；守衛 v.保衛；防範
+guardian|n.監護人；守護者
+guava|n.芭樂
+guess|n.猜測 v.猜
+guest|n.客人；來賓
+guidance|n.指導；輔導
+guide|n.導遊；指南 v.引導；指導
+guideline|n.指導方針；準則
+guilt|n.罪惡感；有罪
+guilty|adj.有罪的；內疚的
+guitar|n.吉他
+gulf|n.海灣；鴻溝
+gum|n.口香糖；牙齦
+gun|n.槍 v.開槍
+gut|n.腸；直覺；勇氣 v.取出內臟
+guy|n.傢伙；人
+gymnasium|n.體育館
+gym|n.體育館；健身房
+habit|n.習慣
+habitat|n.棲息地
+habitual|adj.習慣性的
+hacker|n.駭客
+hail|n.冰雹 v.招呼；歡呼；下冰雹
+hair|n.頭髮；毛髮
+haircut|n.理髮；髮型
+hairdresser|n.美髮師
+half|n.一半 adj.一半的 adv.一半地
+hall|n.大廳；會堂；走廊
+hallway|n.走廊；玄關
+halt|n.停止 v.停止
+ham|n.火腿
+hamburger|n.漢堡
+burger|n.漢堡
+hammer|n.鐵鎚 v.用鎚敲打
+hamper|v.阻礙；妨礙
+hand|n.手；幫助；指針 v.遞交
+handful|n.一把；少數
+handicap|n.殘障；障礙 v.妨礙
+handicraft|n.手工藝品
+handkerchief|n.手帕
+handle|n.把手 v.處理；觸摸
+handsome|adj.英俊的；可觀的
+handwriting|n.筆跡；書法
+handy|adj.方便的；手巧的；手邊的
+hang|v.掛；吊；吊死
+hanger|n.衣架
+happen|v.發生；碰巧
+happy|adj.快樂的
+harass|v.騷擾
+harassment|n.騷擾
+harbor|n.港口；避風港 v.藏匿；懷有
+hard|adj.困難的；硬的；努力的 adv.努力地；猛烈地
+harden|v.使變硬；使堅強
+hardly|adv.幾乎不
+hardship|n.艱難；困苦
+hardware|n.硬體；五金器具
+harm|n.傷害 v.傷害
+harmful|adj.有害的
+harmonica|n.口琴
+harmony|n.和諧；和聲
+harness|n.馬具；安全帶 v.利用；控制
+harsh|adj.嚴厲的；刺耳的；惡劣的
+harvest|n.收穫 v.收割
+haste|n.匆忙
+hasten|v.加速；趕快
+hasty|adj.匆忙的；草率的
+hat|n.帽子
+hatch|n.艙口 v.孵化；策劃
+hate|n.憎恨 v.討厭；憎恨
+hateful|adj.可恨的
+hatred|n.仇恨
+haul|n.拖運；收穫量 v.拖；拉
+haunt|n.常去的地方 v.鬧鬼；縈繞心頭
+have|v.有；吃；讓；必須（have to）
+hawk|n.老鷹；鷹派人士
+hay|n.乾草
+hazard|n.危險；危害 v.冒險提出
+him|pron.他（受格）
+his|pron.他的
+himself|pron.他自己
+head|n.頭；首長 v.前往；率領
+headache|n.頭痛；令人頭痛的事
+headline|n.標題；頭條 v.下標題
+headphone|n.耳機
+headphones|n.耳機（一副）
+headquarters|n.總部
+heal|v.治癒；癒合
+health|n.健康
+healthful|adj.有益健康的
+healthy|adj.健康的
+heap|n.一堆；許多 v.堆積
+hear|v.聽到；聽說
+heart|n.心；內心；中心
+hearty|adj.熱誠的；豐盛的
+heat|n.熱；暖氣 v.加熱
+heater|n.暖氣機
+heaven|n.天堂
+heavy|adj.重的；大量的；沉重的
+hedge|n.樹籬；防範 v.避險；閃爍其詞
+heel|n.腳跟；鞋跟 v.緊跟
+height|n.高度；身高；頂點
+heighten|v.提高；加強
+heir|n.繼承人
+helicopter|n.直升機
+hell|n.地獄
+hello|n.哈囉；問候
+helmet|n.安全帽；頭盔
+help|n.幫助 v.幫助；有助於
+helpful|adj.有幫助的
+hemisphere|n.半球
+hen|n.母雞
+hence|adv.因此；從此
+herb|n.藥草；香草
+herd|n.獸群 v.放牧；聚集
+here|adv.這裡 n.這裡
+heritage|n.遺產；傳統
+hero|n.英雄；男主角
+heroine|n.女英雄；女主角
+heroic|adj.英勇的 n.英勇行為
+heroin|n.海洛因
+hesitate|v.猶豫
+hesitation|n.猶豫
+heterosexual|adj.異性戀的 n.異性戀者
+hide|v.隱藏；躲藏 n.獸皮
+hierarchy|n.階級制度；等級
+high|adj.高的 adv.高地 n.高點
+highlight|n.最精彩的部分 v.強調；標示
+highly|adv.非常；高度地
+highway|n.公路
+hijack|n.劫持 v.劫持
+hike|n.健行；提高 v.健行；提高
+hill|n.小山；山坡
+hint|n.暗示；提示 v.暗示
+hip|n.臀部；髖部
+hippopotamus|n.河馬
+hippo|n.河馬
+hire|n.雇用 v.雇用；租用
+historian|n.歷史學家
+historic|adj.歷史上著名的
+historical|adj.歷史的；史學的
+history|n.歷史
+hit|n.打擊；暢銷作品 v.打；撞；達到
+hive|n.蜂窩
+hoarse|adj.嘶啞的
+hobby|n.嗜好
+hockey|n.曲棍球
+hold|n.握住；控制 v.握住；舉辦；容納；認為
+holder|n.持有人；容器
+hole|n.洞
+holiday|n.假日；節日
+hollow|adj.空心的；空洞的 n.坑洞 v.挖空
+holy|adj.神聖的
+home|n.家 v.回家 adj.家的；國內的 adv.在家
+homeland|n.祖國；家鄉
+homesick|adj.想家的
+hometown|n.家鄉
+homework|n.家庭作業
+homosexual|adj.同性戀的 n.同性戀者
+honest|adj.誠實的
+honesty|n.誠實
+honey|n.蜂蜜；親愛的
+honeymoon|n.蜜月 v.度蜜月
+honor|n.榮譽；尊敬 v.尊敬；給予榮譽
+honorable|adj.可敬的；光榮的
+honorary|adj.榮譽的；名譽的
+hook|n.鉤子 v.鉤住
+hop|n.跳躍 v.單腳跳
+hope|n.希望 v.希望
+hopeful|adj.抱有希望的
+horizon|n.地平線；眼界
+horizontal|adj.水平的 n.水平線
+hormone|n.荷爾蒙
+horn|n.角；喇叭
+horrible|adj.可怕的；糟透的
+horrify|v.使恐懼
+horror|n.恐怖；恐懼
+horse|n.馬
+hose|n.水管 v.用水管沖洗
+hospitable|adj.好客的
+hospital|n.醫院
+hospitality|n.好客；殷勤款待
+hospitalize|v.使住院
+host|n.主人；主持人；一大群 v.主辦；主持
+hostess|n.女主人；女主持人
+hostage|n.人質
+hostel|n.青年旅社；招待所
+hostile|adj.有敵意的；敵方的
+hostility|n.敵意；敵對
+hot|adj.熱的；辣的；熱門的
+hotel|n.旅館
+hour|n.小時
+hourly|adj.每小時的 adv.每小時
+house|n.房子；議院 v.收容；容納
+household|n.家庭；家眷
+housekeeper|n.管家
+housewife|n.家庭主婦
+housework|n.家事
+housing|n.住宅；住房供給
+hover|n.盤旋 v.盤旋；徘徊
+how|adv.如何；多麼
+however|adv.然而；無論如何
+howl|n.嚎叫 v.嚎叫
+hug|n.擁抱 v.擁抱
+huge|adj.巨大的
+hum|v.哼歌；嗡嗡叫
+human|n.人類 adj.人的；人性的
+humanity|n.人類；人性；人道
+humble|adj.謙虛的；卑微的
+humid|adj.潮濕的
+humidity|n.濕度
+humiliate|v.羞辱
+humor|n.幽默
+humorous|adj.幽默的
+hunch|n.直覺；預感 v.弓背
+hundred|n.百 adj.一百的
+hunger|n.飢餓；渴望
+hungry|adj.飢餓的；渴望的
+hunt|n.打獵；搜尋 v.打獵；搜尋
+hunter|n.獵人
+hurdle|n.跨欄；障礙 v.跨越
+hurricane|n.颶風
+hurry|n.匆忙 v.趕快
+hurt|n.傷害 v.傷害；疼痛
+husband|n.丈夫
+hush|n.寂靜 v.使安靜
+hut|n.小屋
+hybrid|n.混血；混種；油電車 adj.混合的
+hydrogen|n.氫
+hygiene|n.衛生
+hypocrite|n.偽君子
+hypothesis|n.假設
+mine|pron.我的（東西） n.礦；地雷
+myself|pron.我自己
+ice|n.冰
+iceberg|n.冰山
+icon|n.圖示；偶像
+icy|adj.結冰的；冰冷的
+idea|n.主意；想法
+ideal|adj.理想的 n.理想
+identical|adj.完全相同的
+identification|n.身分證明；識別；認同
+identify|v.辨認；認同
+identity|n.身分；認同
+ideology|n.意識形態
+idiom|n.慣用語；成語
+idiot|n.白癡
+idle|adj.閒置的；懶散的 v.閒混；空轉
+idol|n.偶像
+ignorance|n.無知
+ignorant|adj.無知的；不知道的
+ignore|v.忽視
+ill|adj.生病的；壞的 adv.壞地 n.病痛；壞事
+illuminate|v.照亮；闡明
+illusion|n.錯覺；幻想
+illustrate|v.說明；畫插圖
+illustration|n.插圖；說明；實例
+image|n.影像；形象
+imaginary|adj.想像的；虛構的
+imagination|n.想像力
+imaginative|adj.有想像力的
+imagine|v.想像
+imitate|v.模仿
+imitation|n.模仿；仿製品
+immediate|adj.立即的；直接的
+immense|adj.巨大的
+immigrant|n.（外來）移民
+immigrate|v.移入
+immigration|n.移入；入境管理
+imminent|adj.即將發生的
+immune|adj.免疫的；不受影響的
+impact|n.影響；衝擊 v.衝擊；影響
+imperative|adj.必要的；緊急的 n.必要的事；祈使語氣
+imperial|adj.帝國的；皇帝的
+implement|n.工具 v.實施；執行
+implication|n.含意；影響；牽連
+implicit|adj.含蓄的；暗示的
+imply|v.暗示；意味著
+import|n.進口；進口品 v.進口
+importance|n.重要性
+important|adj.重要的
+impose|v.強加；徵收
+imposing|adj.壯觀的；氣勢宏偉的
+impress|v.使印象深刻
+impression|n.印象
+impressive|adj.令人印象深刻的
+imprison|v.監禁
+imprisonment|n.監禁
+improve|v.改善；進步
+improvement|n.改善；進步
+impulse|n.衝動
+incentive|n.誘因；動機 adj.激勵的
+inch|n.英吋
+incident|n.事件
+incline|n.斜坡 v.傾向；傾斜
+include|v.包括
+including|prep.包括
+inclusive|adj.包括的；包容的
+income|n.收入
+incorporate|v.包含；合併；組成公司
+increase|n.增加 v.增加
+incredible|adj.難以置信的；驚人的
+incur|v.招致；遭受
+indeed|adv.的確；確實
+independence|n.獨立
+independent|adj.獨立的
+index|n.索引；指數 v.編索引
+indicate|v.指出；表示；顯示
+indication|n.跡象；指示
+indifference|n.冷漠；不關心
+indifferent|adj.冷漠的；不在乎的
+indigenous|adj.本土的；原住民的
+indignant|adj.憤慨的
+indispensable|adj.不可或缺的
+individual|n.個人 adj.個人的；個別的
+indoor|adj.室內的
+indoors|adv.在室內
+induce|v.誘使；引起
+indulge|v.沉溺；縱容
+industrial|adj.工業的
+industrialize|v.使工業化
+industry|n.工業；產業；勤勉
+inevitable|adj.不可避免的
+infant|n.嬰兒
+infect|v.感染
+infection|n.感染；傳染病
+infectious|adj.傳染性的
+infer|v.推論；推斷
+inferior|adj.較差的；下級的 n.部屬
+infinite|adj.無限的
+inflation|n.通貨膨脹；膨脹
+inflict|v.使遭受；施加
+influence|n.影響；影響力 v.影響
+influential|adj.有影響力的
+inform|v.通知；告知
+information|n.資訊；消息
+informative|adj.提供資訊的；有益的
+infrastructure|n.基礎建設
+ingredient|n.成分；原料
+inhabit|v.居住於
+inhabitant|n.居民
+inherent|adj.固有的；內在的
+inherit|v.繼承；遺傳
+initial|adj.最初的 n.首字母 v.簽姓名縮寫
+initiate|v.開始；發起；使入會 n.新加入者 adj.新加入的
+initiative|n.倡議；主動性 adj.初步的
+inject|v.注射；注入
+injection|n.注射
+injure|v.使受傷；損害
+injury|n.傷害；受傷
+injustice|n.不公正
+ink|n.墨水 v.簽署
+inland|adj.內陸的 adv.在內陸 n.內陸
+inn|n.小旅館
+inner|adj.內部的；內心的
+inning|n.（棒球）局
+innocence|n.無罪；天真
+innocent|adj.無罪的；天真的
+innovation|n.創新；新發明
+innovative|adj.創新的
+innumerable|adj.數不清的
+input|n.輸入；投入 v.輸入
+inquire|v.詢問；調查
+inquiry|n.詢問；調查
+insane|adj.瘋狂的；精神失常的
+insect|n.昆蟲
+insert|n.插入物 v.插入
+inside|n.內部 adj.內部的 adv.在裡面 prep.在…裡面
+insight|n.洞察力；見解
+insist|v.堅持；堅決主張
+insistence|n.堅持
+inspect|v.檢查；視察
+inspection|n.檢查；視察
+inspector|n.檢查員；督察
+inspiration|n.靈感；鼓舞
+inspire|v.激勵；啟發
+install|v.安裝；就任
+installation|n.安裝；設施
+instance|n.例子；實例
+instant|adj.立即的；即溶的 n.瞬間
+instead|adv.代替；反而
+instinct|n.本能；直覺
+instinctive|adj.本能的
+institute|n.協會；學院 v.設立；實行
+institution|n.機構；制度
+instruct|v.指示；教導
+instruction|n.指示；說明；教學
+instructor|n.講師；教練
+instrument|n.樂器；儀器；工具
+insult|n.侮辱 v.侮辱
+insurance|n.保險；保險費
+intact|adj.完整的；未受損的
+intake|n.攝取量；吸入
+integrate|v.整合；融入
+integration|n.整合；融合
+integrity|n.正直；完整
+intellect|n.智力；才智
+intellectual|adj.智力的；知識的 n.知識分子
+intelligence|n.智力；情報
+intelligent|adj.聰明的
+intend|v.打算；意圖
+intense|adj.強烈的；激烈的
+intensify|v.加強；加劇
+intensity|n.強度；強烈
+intensive|adj.密集的；加強的
+intent|n.意圖 adj.專注的；決意的
+intention|n.意圖；打算
+interact|v.互動；相互作用
+interaction|n.互動；交互作用
+interest|n.興趣；利息；利益 v.使感興趣
+interested|adj.感興趣的
+interesting|adj.有趣的
+interfere|v.干涉；妨礙
+interference|n.干涉；干擾
+interior|adj.內部的 n.內部；室內
+intermediate|adj.中級的；中間的 n.中間物 v.調解
+internal|adj.內部的；國內的
+international|adj.國際的
+internet|n.網際網路
+interpret|v.口譯；詮釋；理解
+interpretation|n.詮釋；口譯
+interpreter|n.口譯員
+interrupt|v.打斷；中斷
+interruption|n.打斷；中斷
+intersection|n.十字路口；交叉點
+interval|n.間隔；中場休息
+intervene|v.介入；干涉
+intervention|n.介入；干預
+interview|n.面試；訪問 v.面試；訪問
+intimacy|n.親密
+intimate|adj.親密的；私人的 n.密友
+intimidate|v.恐嚇；威脅
+into|prep.進入；變成
+intonation|n.語調
+intrigue|n.陰謀；魅力 v.引起興趣
+introduce|v.介紹；引進
+introduction|n.介紹；引進；導論
+intrude|v.侵入；打擾
+intruder|n.入侵者
+intuition|n.直覺
+invade|v.入侵；侵犯
+invaluable|adj.非常寶貴的
+invariably|adv.總是；不變地
+invasion|n.入侵；侵犯
+invent|v.發明；捏造
+invention|n.發明；發明物
+inventor|n.發明家
+inventory|n.存貨；清單 v.盤點
+invest|v.投資；投入
+investment|n.投資
+investigate|v.調查
+investigation|n.調查
+investigator|n.調查員
+invitation|n.邀請；請帖
+invite|v.邀請
+involve|v.涉及；包含；使參與
+involvement|n.參與；牽涉
+iron|n.鐵；熨斗 v.熨燙 adj.鐵的；堅強的
+ironic|adj.諷刺的
+irony|n.諷刺；反諷
+irritable|adj.易怒的
+irritate|v.激怒；刺激
+island|n.島
+isle|n.小島
+isolate|v.孤立；隔離
+isolation|n.孤立；隔離
+issue|n.議題；問題；（刊物）期 v.發行；發布
+its|pron.它的
+itself|pron.它自己
+itch|n.癢；渴望 v.發癢；渴望
+item|n.項目；物品
+ivory|n.象牙 adj.象牙的；象牙色的
+ivy|n.常春藤
+jacket|n.夾克；外套
+jade|n.玉
+jail|n.監獄 v.監禁
+jam|n.果醬；塞車；困境 v.塞滿；卡住
+janitor|n.管理員；工友
+jar|n.罐子；廣口瓶
+jasmine|n.茉莉花
+jaw|n.下巴；顎
+jazz|n.爵士樂
+jealous|adj.嫉妒的
+jealousy|n.嫉妒
+jeans|n.牛仔褲
+jeep|n.吉普車
+jelly|n.果凍
+jet|n.噴射機；噴射 v.噴射；搭噴射機
+jewel|n.寶石；珠寶
+jewelry|n.珠寶（總稱）
+jingle|n.叮噹聲；廣告歌 v.叮噹響
+job|n.工作
+jockey|n.騎師 v.爭奪
+jog|n.慢跑 v.慢跑
+join|n.連接處 v.加入；連接
+joint|n.關節；接合處 adj.共同的；聯合的
+joke|n.笑話 v.開玩笑
+jolly|adj.快活的 adv.非常 n.樂趣 v.哄
+journal|n.期刊；日誌
+journalism|n.新聞業；新聞學
+journalist|n.記者
+journey|n.旅程 v.旅行
+joy|n.喜悅
+joyful|adj.快樂的
+joyous|adj.快樂的
+judge|n.法官；裁判 v.判斷；審判；評審
+judgment|n.判斷；判決
+judgement|n.判斷；判決
+judicial|adj.司法的
+jug|n.水壺 v.用壺燉
+juice|n.果汁
+juicy|adj.多汁的；有趣的
+jump|n.跳躍 v.跳；跳躍
+junction|n.交叉點；匯合處
+jungle|n.叢林
+junior|adj.年少的；資淺的 n.晚輩；（高中、大學）三年級生
+junk|n.垃圾；廢物 v.丟棄
+jury|n.陪審團；評審團
+just|adv.只是；剛剛；正好 adj.公正的
+justice|n.正義；公平；司法
+justify|v.證明…有理；為…辯護
+juvenile|adj.青少年的；幼稚的 n.青少年
+kangaroo|n.袋鼠
+keen|adj.熱衷的；敏銳的
+keep|n.生活費 v.保持；保留；持續
+keeper|n.看守人；守門員
+ketchup|n.番茄醬
+kettle|n.水壺
+key|n.鑰匙；關鍵；答案 v.輸入 adj.關鍵的
+keyboard|n.鍵盤
+kick|n.踢；樂趣 v.踢
+kid|n.小孩 v.開玩笑
+kidnap|v.綁架
+kidney|n.腎臟
+kill|n.獵物 v.殺；消磨（時間）
+kilogram|n.公斤
+kilometer|n.公里
+kin|n.親戚；家族 adj.有親戚關係的
+kind|n.種類 adj.仁慈的；親切的
+kindergarten|n.幼稚園
+kindle|v.點燃；激起
+king|n.國王
+kingdom|n.王國；領域
+kiss|n.吻 v.親吻
+kit|n.工具組；套件
+kitchen|n.廚房
+kite|n.風箏
+knee|n.膝蓋 v.用膝蓋碰
+kneel|v.跪下
+knife|n.刀子 v.用刀刺
+knight|n.騎士
+knit|n.編織衣物 v.編織
+knob|n.把手；旋鈕
+knock|n.敲擊 v.敲；撞
+knot|n.結 v.打結
+know|v.知道；認識
+knowledge|n.知識
+knowledgeable|adj.知識淵博的
+koala|n.無尾熊
+label|n.標籤 v.貼標籤；把…歸類
+labor|n.勞動；勞工；分娩 v.勞動
+laboratory|n.實驗室
+lab|n.實驗室
+lace|n.蕾絲；鞋帶 v.繫帶子
+lack|n.缺乏 v.缺乏
+lad|n.少年；小伙子
+ladder|n.梯子
+lady|n.女士；淑女
+ladybug|n.瓢蟲
+lag|n.落後；延遲 v.落後
+lake|n.湖
+lamb|n.小羊；羊肉 v.產羔
+lamp|n.燈
+land|n.陸地；土地 v.降落；登陸；獲得
+landlady|n.女房東
+landlord|n.房東；地主
+landmark|n.地標；里程碑
+landscape|n.風景；景觀 v.美化景觀
+landslide|n.山崩；壓倒性勝利
+lane|n.小路；車道
+language|n.語言
+lantern|n.燈籠；提燈
+lap|n.膝上；一圈
+large|adj.大的；大量的
+largely|adv.主要地；大部分
+laser|n.雷射
+last|adj.最後的；上一個 adv.最後 v.持續 n.最後的人事物
+late|adj.遲的；晚的；已故的 adv.遲地；晚
+lately|adv.最近
+later|adv.後來；稍後
+latest|adj.最新的
+latitude|n.緯度
+latter|adj.後者的；後半的
+laugh|n.笑 v.笑
+laughter|n.笑聲
+launch|n.發射；推出 v.發射；發起；推出
+laundry|n.洗衣店；待洗衣物
+lavish|adj.奢華的；慷慨的
+law|n.法律；定律
+lawful|adj.合法的
+lawmaker|n.立法者
+lawn|n.草坪
+lawsuit|n.訴訟
+lawyer|n.律師
+lay|v.放置；下蛋；鋪設
+layer|n.層 v.分層堆放
+layman|n.外行人
+layout|n.版面設計；布局
+lazy|adj.懶惰的
+lead|n.領先；鉛；線索 v.帶領；導致；過（生活）
+leader|n.領導者
+leadership|n.領導；領導能力
+leaf|n.葉子
+league|n.聯盟；聯賽 v.結盟
+leak|n.漏洞；洩漏 v.漏；洩漏
+lean|v.傾斜；依靠 adj.瘦的；精實的
+leap|n.跳躍；躍進 v.跳躍
+learn|v.學習；得知
+learned|adj.博學的
+learning|n.學習；學問
+lease|n.租約
+least|adj.最少的 adv.最少地
+leather|n.皮革
+leave|n.休假；准許 v.離開；留下；讓…保持
+lecture|n.演講；說教 v.演講；訓誡
+lecturer|n.講師
+left|adj.左邊的 adv.向左 n.左邊
+leg|n.腿
+legacy|n.遺產；遺留物
+legal|adj.合法的；法律的
+legend|n.傳說；傳奇人物
+legendary|adj.傳奇的；著名的
+legislation|n.立法；法規
+legislative|adj.立法的
+legislator|n.立法委員
+legitimate|adj.合法的；正當的 v.使合法
+leisure|n.休閒；空閒
+leisurely|adj.悠閒的 adv.悠閒地
+lemon|n.檸檬
+lemonade|n.檸檬汁；檸檬汽水
+lend|v.借出；給予
+length|n.長度；期間
+lengthen|v.延長；加長
+lengthy|adj.冗長的；漫長的
+lens|n.鏡片；鏡頭
+leopard|n.豹
+lesbian|adj.女同性戀的 n.女同性戀者
+less|adj.較少的 adv.較少地
+lessen|v.減少；減輕
+lesson|n.課；教訓
+lest|conj.以免
+let|v.讓；允許；出租
+lethal|adj.致命的
+letter|n.信；字母
+lettuce|n.萵苣；生菜
+level|n.程度；水平；樓層 adj.水平的
+liability|n.責任；負債；累贅
+liable|adj.有責任的；易於…的
+liar|n.說謊者
+liberal|adj.開明的；自由主義的；大方的
+liberate|v.解放；釋放
+liberation|n.解放
+liberty|n.自由
+librarian|n.圖書館員
+library|n.圖書館
+license|n.執照；許可證 v.許可
+lick|n.舔 v.舔
+lid|n.蓋子；眼瞼
+lie|n.謊言 v.說謊；躺；位於
+lieutenant|n.中尉；副手
+life|n.生命；生活；一生
+lifeguard|n.救生員
+lifelong|adj.終身的
+lifetime|n.一生；終身
+lift|n.電梯；搭便車 v.舉起；解除
+light|n.光；燈 v.點燃；照亮 adj.輕的；明亮的；淺色的 adv.輕便地
+lighten|v.減輕；照亮
+lighthouse|n.燈塔
+lightning|n.閃電
+like|v.喜歡 prep.像 n.喜好
+likelihood|n.可能性
+likely|adj.可能的 adv.可能地
+likewise|adv.同樣地
+lily|n.百合花
+limb|n.四肢；大樹枝
+limit|n.限制；界限 v.限制
+limitation|n.限制；局限
+limp|n.跛行 v.跛行 adj.軟弱的
+line|n.線；排；台詞；路線 v.排隊；排成一行
+linen|n.亞麻布；床單類用品
+liner|n.郵輪；襯裡
+linger|v.逗留；徘徊；持續
+lining|n.襯裡；內層
+link|n.連結；關聯 v.連結
+lion|n.獅子
+lip|n.嘴唇
+lipstick|n.口紅
+liquid|n.液體 adj.液體的
+liquor|n.烈酒
+list|n.清單 v.列出
+listen|v.聽
+listener|n.聽眾；聽者
+liter|n.公升
+literacy|n.識字能力；素養
+literal|adj.字面上的
+literary|adj.文學的
+literate|adj.識字的；有學問的 n.識字的人
+literature|n.文學；文獻
+litter|n.垃圾；一窩（幼崽） v.亂丟垃圾
+little|adj.小的；少的 adv.很少 n.少許
+live|v.居住；活著 adj.活的；現場的
+lively|adj.活潑的；生動的
+liver|n.肝臟
+livestock|n.家畜
+lizard|n.蜥蜴
+load|n.負荷；裝載量 v.裝載
+loaf|n.一條（麵包）
+loan|n.貸款；借出 v.借出
+lobby|n.大廳；遊說團體 v.遊說
+lobster|n.龍蝦
+local|adj.當地的 n.當地人
+locate|v.找出位置；位於
+location|n.位置；地點
+lock|n.鎖 v.鎖上
+locker|n.置物櫃
+lodge|n.小屋；旅舍 v.寄宿；提出（申訴）
+lofty|adj.崇高的；高聳的
+log|n.原木；日誌 v.記錄；伐木
+logic|n.邏輯
+logical|adj.合邏輯的
+logo|n.商標；標誌
+lollipop|n.棒棒糖
+lone|adj.孤單的；單獨的
+lonely|adj.寂寞的
+lonesome|adj.寂寞的
+long|adj.長的 adv.長久地 v.渴望
+longevity|n.長壽
+longitude|n.經度
+look|n.看；外表 v.看；看起來
+loop|n.環；圈
+loose|adj.鬆的；寬鬆的
+loosen|v.鬆開；放鬆
+lord|n.君主；領主；上帝
+lose|v.失去；輸
+loser|n.失敗者；輸家
+loss|n.損失；失去；虧損
+lot|n.許多；籤；一塊地
+lotion|n.乳液
+lottery|n.樂透；彩券
+lotus|n.蓮花
+loud|adj.大聲的 adv.大聲地
+loudspeaker|n.擴音器；喇叭
+lounge|n.休息室；交誼廳 v.閒逛；懶洋洋地躺
+lousy|adj.差勁的；糟糕的
+love|n.愛 v.愛；喜愛
+lovely|adj.可愛的；美好的
+lover|n.情人；愛好者
+low|adj.低的 adv.低地 n.低點
+lower|v.降低；放下
+loyal|adj.忠誠的
+loyalty|n.忠誠
+luck|n.運氣
+lucky|adj.幸運的
+lucrative|adj.有利可圖的
+luggage|n.行李
+lullaby|n.搖籃曲
+lump|n.塊；腫塊 v.混為一談
+lunar|adj.月亮的；陰曆的
+lunch|n.午餐 v.吃午餐
+lung|n.肺
+lure|n.誘惑；誘餌 v.引誘
+lush|adj.茂盛的；豪華的
+luxurious|adj.奢華的
+luxury|n.奢侈；奢侈品
+machine|n.機器 v.用機器加工
+machinery|n.機械（總稱）
+mad|adj.瘋狂的；生氣的
+madam|n.女士；夫人
+magazine|n.雜誌
+magic|n.魔法；魔術 adj.魔法的
+magical|adj.魔法的；神奇的
+magician|n.魔術師
+magnet|n.磁鐵；有吸引力的人事物
+magnetic|adj.磁性的；有吸引力的
+magnificent|adj.壯麗的；極好的
+magnify|v.放大；誇大
+maid|n.女僕；侍女
+maiden|n.少女 adj.處女的；首次的
+mail|n.郵件 v.郵寄
+main|adj.主要的 n.總管道
+mainland|n.大陸；本土
+mainstream|n.主流
+maintain|v.維持；保養；主張
+maintenance|n.維護；保養；維持
+majestic|adj.雄偉的；莊嚴的
+majesty|n.威嚴；陛下
+major|adj.主要的；重大的 n.主修；少校 v.主修
+majority|n.大多數；多數
+make|v.製作；使得；賺
+makeup|n.化妝品；組成
+male|adj.男性的；雄性的 n.男性；雄性
+mall|n.購物中心
+mammal|n.哺乳動物
+man|n.男人；人類 v.操縱；配置人手
+manage|v.管理；設法做到
+management|n.管理；經營
+manager|n.經理
+mandate|n.授權；命令
+mango|n.芒果
+manifest|v.顯示；表明 adj.明顯的
+manipulate|v.操縱；操作
+mankind|n.人類
+humankind|n.人類
+manner|n.方式；態度；禮貌（manners）
+mansion|n.大廈；豪宅
+manual|adj.手工的；體力的 n.手冊
+manufacture|n.製造 v.製造
+manufacturer|n.製造商
+manuscript|n.手稿；原稿
+many|adj.許多的
+map|n.地圖 v.繪製地圖
+maple|n.楓樹
+mar|v.損毀；破壞
+marathon|n.馬拉松
+marble|n.大理石；彈珠
+march|n.行軍；遊行 v.行進；遊行
+margin|n.邊緣；頁邊空白；差額
+marginal|adj.邊緣的；少量的
+marine|adj.海洋的；海軍的 n.海軍陸戰隊員
+mark|n.記號；分數；痕跡 v.標記；評分
+marker|n.麥克筆；記號
+market|n.市場 v.行銷
+marriage|n.婚姻；婚禮
+married|adj.已婚的
+marry|v.結婚；嫁；娶
+martial|adj.軍事的；戰爭的
+marvel|n.奇蹟；令人驚奇的事 v.驚嘆
+marvelous|adj.令人驚嘆的；極好的
+masculine|adj.男性的；陽剛的 n.陽性
+mask|n.面具；口罩 v.掩飾
+mass|n.大量；團塊；質量；民眾
+massage|n.按摩 v.按摩
+massive|adj.巨大的；大量的
+master|n.主人；大師；碩士 v.精通；掌握
+masterpiece|n.傑作
+mastery|n.精通；掌握
+mat|n.墊子
+match|n.比賽；火柴；相配的人或物
+mate|n.夥伴；配偶 v.交配
+material|n.材料；資料
+mathematical|adj.數學的
+mathematics|n.數學
+math|n.數學
+matter|n.事情；物質；問題 v.要緊
+mattress|n.床墊
+mature|adj.成熟的
+maturity|n.成熟
+maximum|n.最大量 adj.最大的
+may|aux.可能；可以
+maybe|adv.也許
+mayor|n.市長
+meadow|n.草地；牧場
+meal|n.一餐
+mean|v.意思是；打算 adj.刻薄的；吝嗇的
+meaning|n.意義；意思
+meaningful|adj.有意義的
+means|n.方法；手段；財富
+meantime|n.其間 adv.同時
+meanwhile|n.其間 adv.同時；與此同時
+measurable|adj.可測量的；顯著的
+measure|v.測量；衡量
+measurement|n.測量；尺寸
+measures|n.措施；手段
+meat|n.肉
+mechanic|n.技工；機械工
+mechanical|adj.機械的；機械性的
+mechanism|n.機制；機械裝置
+medal|n.獎牌；勳章
+media|n.媒體
+mediate|v.調停；調解
+medical|adj.醫學的；醫療的
+medication|n.藥物；藥物治療
+medicine|n.藥；醫學
+medieval|adj.中世紀的
+meditate|v.冥想；沉思
+meditation|n.冥想；沉思
+medium|adj.中等的 n.媒介；手段
+meet|v.遇見；會面；滿足
+meeting|n.會議；會面
+melancholy|n.憂鬱 adj.憂鬱的
+melody|n.旋律
+melon|n.瓜；甜瓜
+melt|v.融化
+member|n.成員；會員
+membership|n.會員資格；全體會員
+memorable|adj.難忘的
+memorial|n.紀念物；紀念館 adj.紀念的
+memorize|v.記住；背誦
+memory|n.記憶；記憶力；回憶
+mend|v.修補；改善
+mental|adj.心理的；精神的；智力的
+mentality|n.心態；思維方式
+mention|n.提及 v.提到
+mentor|n.導師；良師益友
+menu|n.菜單；選單
+merchandise|n.商品 v.銷售
+merchant|n.商人
+mercy|n.仁慈；寬恕
+mere|adj.僅僅的；只不過的
+merge|v.合併；融合
+merit|n.優點；價值
+mermaid|n.美人魚
+merry|adj.快樂的
+mess|n.混亂；凌亂 v.弄亂（mess up）
+message|n.訊息；要旨
+messenger|n.信差；使者
+messy|adj.凌亂的；麻煩的
+metal|n.金屬 adj.金屬的
+metaphor|n.隱喻；象徵
+meter|n.公尺；計量器
+method|n.方法
+metropolitan|adj.大都市的 n.大都市居民
+microphone|n.麥克風
+mike|n.麥克風（口語）
+microscope|n.顯微鏡
+microwave|n.微波爐；微波 v.微波加熱
+middle|n.中間 adj.中間的
+midnight|n.午夜
+midst|n.中間；當中
+mighty|adj.強大的；巨大的
+migrant|n.移居者；候鳥 adj.遷徙的
+migration|n.遷移；移居
+mild|adj.溫和的；輕微的
+mile|n.英里
+milestone|n.里程碑
+military|adj.軍事的 n.軍隊
+milk|n.牛奶
+mill|n.磨坊；工廠 v.磨碎
+million|n.百萬
+millionaire|n.百萬富翁
+mimic|n.模仿者 v.模仿
+mind|n.心智；頭腦 v.介意；注意
+miner|n.礦工
+mineral|n.礦物；礦物質
+mingle|v.混合；交際
+miniature|n.縮小模型 adj.小型的
+minimal|adj.最小的；極少的
+minimize|v.使減到最少；輕視
+minimum|n.最小量 adj.最低的
+minister|n.部長；牧師
+ministry|n.（政府）部；神職
+minor|adj.次要的；較小的 n.副修；未成年人
+minority|n.少數；少數民族
+mint|n.薄荷；造幣廠
+minus|prep.減去 adj.負的 n.負號
+minute|n.分鐘；片刻
+miracle|n.奇蹟
+miraculous|adj.奇蹟般的
+mirror|n.鏡子 v.反映
+miscellaneous|adj.各式各樣的；雜項的
+mischief|n.淘氣；惡作劇
+mischievous|adj.淘氣的；有害的
+miserable|adj.悲慘的；痛苦的
+misery|n.痛苦；悲慘
+misfortune|n.不幸；厄運
+mislead|v.誤導
+miss|n.未擊中；小姐 v.錯過；想念
+missile|n.飛彈
+missing|adj.失蹤的；缺少的
+mission|n.任務；使命；代表團
+missionary|n.傳教士 adj.傳教的
+mist|n.霧 v.起霧
+mistake|n.錯誤 v.弄錯；誤認
+mistress|n.情婦；女主人
+misunderstand|v.誤解
+mix|n.混合 v.混合
+mixture|n.混合物
+moan|n.呻吟 v.呻吟；抱怨
+mob|n.暴民；群眾 v.圍住
+mobile|adj.可移動的；行動的
+mobilize|v.動員
+mock|adj.模擬的；假的 v.嘲笑 n.嘲弄
+mode|n.模式；方式
+model|n.模型；模特兒；典範 v.塑造；做模特兒
+moderate|adj.適度的；溫和的
+modern|adj.現代的
+modernization|n.現代化
+modernize|v.使現代化
+modest|adj.謙虛的；適度的
+modesty|n.謙虛
+modify|v.修改；修飾
+moist|adj.潮濕的
+moisture|n.濕氣；水分
+molecule|n.分子
+moment|n.片刻；時刻
+momentum|n.動力；衝力；動量
+monarch|n.君主
+monetary|adj.貨幣的；金融的
+money|n.錢
+monitor|n.螢幕；監視器；班長 v.監控
+monk|n.僧侶
+monkey|n.猴子
+monopoly|n.壟斷；專賣
+monotony|n.單調
+monster|n.怪物
+monstrous|adj.巨大的；駭人的
+month|n.月
+monthly|adj.每月的 adv.每月 n.月刊
+monument|n.紀念碑；遺跡
+mood|n.心情；氣氛
+moody|adj.喜怒無常的；憂鬱的
+moon|n.月亮
+mop|n.拖把 v.拖地
+moral|adj.道德的 n.寓意
+morale|n.士氣
+morality|n.道德
+more|adj.更多的 adv.更
+moreover|adv.此外
+morning|n.早上
+mortal|adj.終將一死的；致命的 n.凡人
+mortality|n.死亡率；必死性
+mortgage|n.抵押貸款；房貸
+mosquito|n.蚊子
+most|adj.最多的 adv.最
+mostly|adv.大多；主要地
+motel|n.汽車旅館
+moth|n.蛾
+mother|n.母親
+motherhood|n.母性；母親身分
+motion|n.運動；動作；提議
+motivate|v.激勵；促使
+motivation|n.動機；積極性
+motive|n.動機
+motor|n.馬達；引擎
+motorcycle|n.機車
+motto|n.座右銘；標語
+mound|n.土堆；投手丘 v.堆積
+mount|n.山 v.登上；安裝；增加
+mountain|n.山
+mountainous|adj.多山的
+mourn|v.哀悼；悲痛
+mournful|adj.悲傷的
+mouse|n.老鼠；滑鼠
+mouth|n.嘴巴；出入口 v.用嘴形表示
+move|v.移動；搬家；感動
+movement|n.運動；動作；移動
+movie|n.電影
+film|n.電影；底片；薄膜
+mow|v.割（草）
+mister|n.先生
+much|adj.許多的 adv.非常；很
+mud|n.泥巴
+muddy|adj.泥濘的
+mug|n.馬克杯
+mule|n.騾子
+multiple|adj.多重的；多樣的
+multiply|v.乘；增加；繁殖
+mumble|n.咕噥 v.含糊地說
+municipal|adj.市政的；市立的
+murder|n.謀殺 v.謀殺
+murderer|n.兇手
+murmur|n.低語；潺潺聲 v.低語；抱怨
+muscle|n.肌肉
+muscular|adj.肌肉的；強壯的
+muse|n.繆思；靈感來源
+museum|n.博物館
+mushroom|n.蘑菇 v.迅速增長
+music|n.音樂
+musical|adj.音樂的 n.音樂劇
+musician|n.音樂家
+must|aux.必須；一定 n.必需品
+mustache|n.八字鬍
+mustard|n.芥末
+mute|adj.啞的；沉默的 n.啞巴 v.使靜音
+mutual|adj.相互的；共同的
+mysterious|adj.神秘的
+mystery|n.謎；神秘
+myth|n.神話；迷思
+nag|n.嘮叨的人 v.嘮叨
+nail|n.釘子；指甲
+naive|adj.天真的；幼稚的
+naked|adj.赤裸的
+name|n.名字；名聲 v.命名；提名
+namely|adv.也就是說
+nap|n.小睡 v.打盹
+napkin|n.餐巾
+narrate|v.敘述；旁白
+narrative|n.敘述；故事 adj.敘事的
+narrator|n.敘述者；旁白
+narrow|adj.窄的；勉強的 v.使變窄
+nasty|adj.惡劣的；令人討厭的
+nation|n.國家；民族
+national|adj.國家的；全國的
+nationalism|n.民族主義
+nationality|n.國籍
+native|adj.本土的；天生的 n.本地人
+natural|adj.自然的；天生的
+nature|n.大自然；本性
+naughty|adj.頑皮的
+navigate|v.導航；航行
+navigation|n.航行；導航
+navy|n.海軍
+near|adj.近的 adv.接近 prep.在…附近 v.接近
+nearby|adj.附近的 adv.在附近
+nearly|adv.幾乎
+nearsighted|adj.近視的
+neat|adj.整潔的；靈巧的
+necessary|adj.必要的
+necessity|n.必需品；必要性
+neck|n.脖子
+necklace|n.項鍊
+necktie|n.領帶
+need|n.需要 v.需要
+needle|n.針
+needy|adj.貧困的
+negative|adj.負面的；否定的 n.否定；負片
+neglect|n.忽視 v.忽略；疏忽
+negotiate|v.談判；協商
+negotiation|n.談判；協商
+neighbor|n.鄰居
+neighborhood|n.社區；鄰近地區
+neither|adj.兩者都不 adv.也不
+nephew|n.姪子；外甥
+nerve|n.神經；勇氣
+nervous|adj.緊張的；神經的
+nest|n.巢 v.築巢
+net|n.網；網路 adj.淨的 v.淨賺；網住
+network|n.網路；網絡 v.建立人脈
+neutral|adj.中立的；中性的 n.中立者；空檔
+never|adv.從不
+nevertheless|adv.然而；儘管如此
+new|adj.新的
+news|n.新聞；消息
+newspaper|n.報紙
+next|adj.下一個的 adv.接著
+nice|adj.好的；友善的
+nickel|n.鎳；五分錢 v.鍍鎳
+nickname|n.綽號 v.取綽號
+niece|n.姪女；外甥女
+night|n.夜晚
+nightmare|n.惡夢
+nope|adv.不（口語）
+noble|adj.高貴的；貴族的 n.貴族
+nobody|pron.沒有人 n.小人物
+nod|n.點頭 v.點頭；打瞌睡
+noise|n.噪音
+noisy|adj.吵雜的
+nominate|v.提名；任命
+nomination|n.提名
+nominee|n.被提名人
+none|pron.沒有一個
+nonprofit|adj.非營利的
+nonsense|n.胡說；無意義的話
+noodle|n.麵條
+noon|n.中午
+nor|conj.也不
+norm|n.規範；標準
+normal|adj.正常的；標準的
+north|n.北方 adj.北方的 adv.向北
+northern|adj.北方的；北部的
+nose|n.鼻子
+nostril|n.鼻孔
+not|adv.不
+notable|adj.值得注意的；著名的 n.名人
+note|n.筆記；便條；音符 v.注意；記下
+notebook|n.筆記本；筆記型電腦
+nothing|pron.沒有東西 n.無關緊要的事
+notice|n.通知；注意 v.注意到
+noticeable|adj.顯著的；明顯的
+notify|v.通知
+notion|n.概念；想法
+notorious|adj.惡名昭彰的
+nourish|v.滋養；培育
+nourishment|n.營養；滋養
+novel|n.小說 adj.新奇的
+novelist|n.小說家
+novice|n.新手；初學者
+now|adv.現在 n.現在
+nowadays|adv.現今
+nowhere|adv.任何地方都不
+nuclear|adj.核子的；原子核的
+nucleus|n.核心；原子核；細胞核
+nude|adj.裸體的 n.裸體畫
+number|n.數字；號碼；數量 v.編號；總計
+numerous|adj.許多的
+nun|n.修女；尼姑
+nurse|n.護士 v.看護；餵奶
+nursery|n.托兒所；苗圃
+nurture|n.養育 v.培育；養育
+nut|n.堅果；螺帽
+nutrient|n.營養素 adj.營養的
+nutrition|n.營養
+nutritious|adj.有營養的
+okay|adj.好的；可以的 adv.好 n.同意 v.同意
+oak|n.橡樹
+oasis|n.綠洲
+oath|n.誓言；宣誓
+oatmeal|n.燕麥片；燕麥粥
+obedience|n.服從
+obedient|adj.服從的；聽話的
+obey|v.服從；遵守
+object|n.物體；目標；受詞 v.反對
+objection|n.反對；異議
+objective|n.目標 adj.客觀的
+obligation|n.義務；責任
+oblige|v.強迫；施恩於
+obscure|adj.模糊的；不出名的 v.使模糊；遮蔽
+observation|n.觀察；評論
+observe|v.觀察；遵守；評論
+observer|n.觀察者
+obsess|v.使著迷；困擾
+obstacle|n.障礙
+obstinate|adj.頑固的；固執的
+obtain|v.獲得
+obvious|adj.明顯的
+occasion|n.場合；時機
+occasional|adj.偶爾的
+occupation|n.職業；佔領
+occupy|v.佔用；佔領；使忙碌
+occur|v.發生；想到
+occurrence|n.發生；事件
+ocean|n.海洋
+octopus|n.章魚
+odd|adj.奇怪的；奇數的
+odds|n.可能性；機率
+odor|n.氣味
+off|adv.離開；關掉 prep.從…離開
+offend|v.冒犯；違反
+offense|n.冒犯；犯罪；進攻
+offensive|adj.冒犯的；攻擊性的
+offer|n.提議；報價 v.提供；提議
+offering|n.提供物；祭品
+office|n.辦公室；職位
+officer|n.官員；警官；軍官
+official|adj.官方的；正式的 n.官員
+offshore|adj.離岸的；境外的
+offspring|n.子孫；後代
+often|adv.常常
+oil|n.油；石油 v.上油
+old|adj.老的；舊的
+olive|n.橄欖 adj.橄欖色的
+omit|v.省略；遺漏
+once|adv.一次；曾經 n.一次 conj.一旦
+ongoing|adj.進行中的
+onion|n.洋蔥
+online|adj.線上的 adv.在線上
+only|adj.唯一的 adv.只
+onto|prep.到…上面
+open|adj.開著的；開放的 v.打開
+opera|n.歌劇
+operate|v.運作；操作；動手術
+operation|n.運作；手術；行動
+operational|adj.運作的；可使用的
+operative|adj.運作中的；有效的
+operator|n.操作員；接線生
+opinion|n.意見；看法
+opponent|n.對手；反對者
+opportunity|n.機會
+oppose|v.反對
+opposite|adj.相反的；對面的 n.相反 prep.在…對面
+opposition|n.反對；反對黨
+oppress|v.壓迫；使煩惱
+oppression|n.壓迫
+opt|v.選擇
+optimism|n.樂觀
+optimistic|adj.樂觀的
+option|n.選擇；選項
+optional|adj.可選擇的；選修的
+oral|adj.口頭的；口腔的 n.口試
+orange|n.柳橙；橘色 adj.橘色的
+orbit|n.軌道 v.繞軌道運行
+orchard|n.果園
+orchestra|n.管弦樂團
+ordeal|n.嚴酷的考驗；折磨
+order|n.命令；順序；秩序；訂購 v.命令；訂購；點餐
+orderly|adj.整齊的；有秩序的 n.勤務員
+ordinary|adj.普通的；平凡的
+organ|n.器官；風琴
+organic|adj.有機的；器官的
+organism|n.生物；有機體
+organization|n.組織；機構
+organize|v.組織；安排
+organizer|n.組織者；籌辦人
+orient|n.東方 v.使適應；定位
+oriental|adj.東方的 n.東方人
+orientation|n.方向；新生訓練；取向
+origin|n.起源；出身
+original|adj.原始的；有創意的 n.原作
+originality|n.獨創性
+originate|v.起源；發源
+ornament|n.裝飾品 v.裝飾
+orphan|n.孤兒 v.使成孤兒
+orphanage|n.孤兒院
+orthodox|adj.正統的；東正教的
+other|adj.其他的
+otherwise|adv.否則；在其他方面
+ounce|n.盎司；少量
+out|adv.出去；外出 adj.外面的 v.揭露 n.出局
+outbreak|n.爆發
+outcome|n.結果
+outdoor|adj.戶外的
+outdoors|adv.在戶外
+outer|adj.外面的；外部的
+outfit|n.全套服裝；裝備 v.配備
+outgoing|adj.外向的；即將離職的
+outing|n.郊遊；遠足
+outlaw|n.逃犯；亡命之徒 v.宣布…為非法
+outlet|n.出口；插座；暢貨中心
+outline|n.大綱；輪廓 v.概述；描繪輪廓
+outlook|n.觀點；前景
+outnumber|v.數量上超過
+output|n.產量；輸出 v.輸出
+outrage|n.憤慨；暴行 v.激怒
+outrageous|adj.令人憤慨的；離譜的
+outright|adj.完全的；直率的 adv.完全地；當場
+outset|n.開始；開端
+outside|n.外面 adj.外面的 adv.在外面 prep.在…外面
+outsider|n.局外人
+outskirts|n.郊區；市郊
+outstanding|adj.傑出的；未解決的
+outward|adj.向外的；外表的
+outwards|adv.向外
+oval|adj.橢圓形的 n.橢圓形
+oven|n.烤箱
+over|prep.在…上方；超過 adv.結束
+overall|adj.全部的；整體的 adv.總體上 n.工作服
+overcoat|n.大衣
+overcome|v.克服；戰勝
+overdo|v.做得過度
+overflow|n.溢出 v.溢出；氾濫
+overhead|adj.頭頂上的；經常的 adv.在頭頂上 n.經常費用
+overhear|v.無意中聽到
+overlap|n.重疊 v.重疊
+overlook|v.俯瞰；忽略；寬恕
+overnight|adj.一夜之間的；過夜的 adv.一夜之間；整夜
+overseas|adj.海外的 adv.在海外
+oversee|v.監督
+overtake|v.超越；趕上；突然侵襲
+overthrow|v.推翻
+overturn|n.翻覆 v.推翻；翻轉
+overwhelm|v.壓倒；使不知所措
+overwork|n.過度工作 v.工作過度
+owe|v.欠；歸功於
+owl|n.貓頭鷹
+own|adj.自己的 v.擁有
+owner|n.擁有者；主人
+ownership|n.所有權
+oxygen|n.氧氣
+oyster|n.牡蠣；蚵仔
+ozone|n.臭氧
+pace|n.步調；速度 v.踱步
+pack|n.包；一群 v.打包；擠滿
+package|n.包裹；套裝
+packet|n.小包；小袋
+pad|n.墊子；便條紙 v.加墊子
+paddle|n.槳 v.划槳
+page|n.頁
+pain|n.疼痛；痛苦 v.使疼痛
+painful|adj.痛苦的；疼痛的
+paint|n.油漆；顏料 v.油漆；畫
+painter|n.畫家；油漆工
+painting|n.畫；繪畫
+pair|n.一雙；一對
+pajamas|n.睡衣
+pal|n.朋友；夥伴
+palace|n.宮殿
+pale|adj.蒼白的；淡色的
+palm|n.手掌；棕櫚樹
+pan|n.平底鍋
+pancake|n.鬆餅
+panda|n.貓熊
+panel|n.專題討論小組；面板；控制板
+panic|n.恐慌 v.驚慌
+pants|n.褲子
+papaya|n.木瓜
+paper|n.紙；報紙；報告 v.貼壁紙
+paperback|n.平裝書
+parachute|n.降落傘 v.跳傘
+parade|n.遊行 v.遊行；炫耀
+paradise|n.天堂；樂園
+paradox|n.矛盾；悖論
+paragraph|n.段落
+parallel|adj.平行的；相似的 n.相似處；緯線 v.與…平行
+paralyze|v.使癱瘓
+parcel|n.包裹 v.分配
+pardon|n.原諒；赦免 v.原諒；赦免
+parent|n.父親或母親
+parents|n.父母
+park|n.公園 v.停車
+parliament|n.國會；議會
+parrot|n.鸚鵡 v.鸚鵡學舌
+part|n.部分；角色；零件 v.分開
+partial|adj.部分的；偏袒的
+participant|n.參與者
+participate|v.參加
+participation|n.參與
+particle|n.微粒；粒子；助詞
+particular|adj.特別的；挑剔的
+partly|adv.部分地
+partner|n.夥伴；合夥人
+partnership|n.合夥關係；夥伴關係
+party|n.派對；政黨；一方 v.狂歡
+pass|n.通行證；傳球；山口 v.經過；通過；傳遞
+passage|n.通道；段落；通過
+passenger|n.乘客
+passion|n.熱情；激情
+passionate|adj.熱情的
+passive|adj.被動的；消極的
+passport|n.護照
+password|n.密碼
+past|n.過去 adj.過去的 prep.經過；超過
+pasta|n.義大利麵
+paste|n.糊；漿糊 v.黏貼
+pastime|n.消遣；娛樂
+pastry|n.酥皮點心
+pat|n.輕拍 v.輕拍
+patch|n.補丁；一小塊 v.修補
+patent|n.專利 v.取得專利 adj.專利的；明顯的
+path|n.小徑；路線
+pathetic|adj.可憐的；可悲的
+patience|n.耐心
+patient|n.病人 adj.有耐心的
+patriot|n.愛國者
+patriotic|adj.愛國的
+patrol|n.巡邏 v.巡邏
+patron|n.贊助者；顧客
+pattern|n.模式；圖案；典範 v.仿造
+pause|n.暫停 v.暫停
+pave|v.鋪（路）
+pavement|n.人行道；鋪過的路面
+paw|n.爪子 v.用爪抓
+pay|v.付錢；值得；給予（注意）
+payment|n.付款；報酬
+pea|n.豌豆
+peace|n.和平；平靜
+peaceful|adj.和平的；平靜的
+peach|n.桃子
+peacock|n.孔雀
+peak|n.山頂；高峰 v.達到高峰
+peanut|n.花生
+pear|n.梨子
+pearl|n.珍珠
+peasant|n.農夫；佃農
+pebble|n.小圓石
+peculiar|adj.奇特的；特有的
+pedal|n.踏板 v.踩踏板
+pedestrian|n.行人 adj.行人的；平淡的
+peek|n.偷看 v.偷看
+peel|n.果皮 v.剝皮
+peep|n.偷看 v.窺視
+peer|n.同儕 v.凝視
+pen|n.筆；圍欄 v.寫
+penalty|n.處罰；罰款；罰球
+pencil|n.鉛筆
+pending|adj.未決定的；待定的
+penetrate|v.穿透；滲透；看穿
+penguin|n.企鵝
+peninsula|n.半島
+penny|n.一分錢
+pension|n.退休金 v.發給退休金
+people|n.人們；民族 v.居住於
+pepper|n.胡椒；甜椒
+per|prep.每
+perceive|v.察覺；認為
+percent|n.百分之一
+percentage|n.百分比；比例
+perception|n.知覺；看法
+perch|n.棲木 v.棲息
+perfect|adj.完美的 v.使完美 n.完成式
+perfection|n.完美
+perform|v.表演；執行
+performance|n.表演；表現；性能
+performer|n.表演者
+perfume|n.香水；香味 v.使充滿香氣
+perhaps|adv.也許
+peril|n.危險 v.使有危險
+period|n.期間；時期；句號；月經
+perish|v.死亡；毀滅
+permanent|adj.永久的
+permissible|adj.可允許的
+permission|n.許可；准許
+permit|n.許可證 v.允許
+persevere|v.堅持不懈
+persist|v.堅持；持續
+persistence|n.堅持；持續
+persistent|adj.堅持不懈的；持續的
+person|n.人
+personal|adj.個人的；私人的
+personality|n.個性；名人
+personnel|n.全體人員；人事部門
+perspective|n.觀點；透視法 adj.透視的
+persuade|v.說服
+persuasion|n.說服
+persuasive|adj.有說服力的
+pessimism|n.悲觀
+pessimistic|adj.悲觀的
+pest|n.害蟲；討厭的人
+pet|n.寵物 v.撫摸；寵愛
+petition|n.請願書 v.請願
+petrol|n.汽油
+petroleum|n.石油
+petty|adj.瑣碎的；小心眼的
+pharmacist|n.藥劑師
+pharmacy|n.藥局；藥學
+phase|n.階段；方面 v.分階段實行
+phenomenon|n.現象
+philosopher|n.哲學家
+philosophical|adj.哲學的；達觀的
+philosophy|n.哲學；人生觀
+photograph|n.照片 v.拍照
+photo|n.照片 v.拍照
+photographer|n.攝影師
+photographic|adj.攝影的；照片的
+photography|n.攝影
+phrase|n.片語；措辭 v.用言語表達
+physical|adj.身體的；物理的；實體的
+physician|n.內科醫生；醫師
+physicist|n.物理學家
+physics|n.物理學
+pianist|n.鋼琴家
+piano|n.鋼琴
+pick|n.挑選 v.挑選；摘；撿起
+pickle|n.醃黃瓜；泡菜
+pickpocket|n.扒手
+pickup|n.小貨車；接送
+picnic|n.野餐 v.去野餐
+picture|n.圖片；照片 v.想像；描繪
+pie|n.派
+piece|n.片；件；一塊 v.拼湊
+pier|n.碼頭
+pig|n.豬 v.狼吞虎嚥
+pigeon|n.鴿子
+pile|n.一堆 v.堆積
+pilgrim|n.朝聖者
+pill|n.藥丸
+pillar|n.柱子；支柱
+pillow|n.枕頭
+pilot|n.飛行員 v.駕駛；試行
+pimple|n.青春痘
+pin|n.別針；大頭針 v.釘住；別住
+pinch|n.捏；一小撮 v.捏；夾痛
+pine|n.松樹
+pineapple|n.鳳梨
+pink|adj.粉紅色的 n.粉紅色
+pint|n.品脫
+pioneer|n.先驅；拓荒者 v.開創
+pipe|n.管子；煙斗 v.用管輸送
+pipeline|n.管線；輸送管
+pirate|n.海盜；盜版者 v.盜版
+pit|n.坑；凹處
+pitch|n.音高；投球；球場 v.投擲；搭（帳篷）
+pitcher|n.投手；水壺
+pity|n.憐憫；可惜的事 v.同情
+pizza|n.披薩
+place|n.地方；位置 v.放置
+placement|n.安置；分班；實習
+plague|n.瘟疫；災害 v.使困擾
+plain|adj.樸素的；清楚的 n.平原
+plan|n.計畫 v.計畫
+planet|n.行星
+plant|n.植物；工廠 v.種植
+plantation|n.大農場；種植園
+plastic|n.塑膠 adj.塑膠的；可塑的
+plate|n.盤子；板
+platform|n.月台；平台；講台
+play|n.戲劇；遊戲 v.玩；演奏；扮演
+player|n.選手；玩家；播放器
+playful|adj.愛玩的；開玩笑的
+playground|n.遊樂場；操場
+playwright|n.劇作家
+plea|n.懇求；抗辯
+plead|v.懇求；辯護
+pleasant|adj.令人愉快的
+please|v.使高興 adv.請
+pleasure|n.愉快；樂趣
+pledge|n.誓言；承諾 v.發誓；保證
+plentiful|adj.豐富的
+plenty|n.大量 adv.非常
+plot|n.情節；陰謀；小塊地 v.密謀；繪製
+plow|n.犁 v.耕
+plug|n.插頭；塞子 v.插上；塞住
+plum|n.李子；梅子
+plumber|n.水管工
+plunge|n.跳入；驟降 v.跳入；暴跌
+plural|adj.複數的 n.複數
+plus|prep.加 adj.正的；額外的 n.加號；優點
+pneumonia|n.肺炎
+pocket|n.口袋 v.把…裝入口袋
+poem|n.詩
+poet|n.詩人
+poetic|adj.詩的；詩意的
+poetry|n.詩（總稱）
+point|n.點；要點；分數 v.指
+poison|n.毒藥 v.下毒；毒害
+poisonous|adj.有毒的
+poke|n.戳 v.戳；刺
+polar|adj.極地的；正好相反的
+pole|n.竿；柱；極
+police|n.警察 v.維持治安
+policeman|n.警察
+cop|n.警察（口語）
+policy|n.政策；保險單
+polish|n.亮光劑；光澤 v.擦亮；潤飾
+polite|adj.有禮貌的
+political|adj.政治的
+politician|n.政治人物
+politics|n.政治；政治學
+poll|n.民意調查；投票 v.調查；得票
+pollute|v.污染
+pollution|n.污染
+pond|n.池塘
+ponder|v.仔細考慮
+pony|n.小馬
+pool|n.水池；游泳池；共同資金 v.集中資源
+poor|adj.窮的；差的；可憐的
+pop|n.流行音樂；砰的一聲 adj.流行的
+popcorn|n.爆米花
+popular|adj.受歡迎的；流行的；大眾的
+popularity|n.流行；受歡迎
+populate|v.居住於
+population|n.人口
+porcelain|n.瓷器
+porch|n.門廊
+pork|n.豬肉
+port|n.港口
+portable|adj.可攜帶的
+porter|n.行李員；搬運工
+portfolio|n.作品集；投資組合
+portion|n.部分；一份 v.分配
+portrait|n.肖像；描寫
+portray|v.描繪；扮演
+pose|n.姿勢 v.擺姿勢；造成（威脅）；提出
+position|n.位置；職位；立場 v.安置
+positive|adj.正面的；確定的；陽性的 n.正數
+possess|v.擁有；支配
+possession|n.擁有；財產
+possibility|n.可能性
+possible|adj.可能的
+post|n.郵件；職位；柱子；貼文 v.郵寄；張貼 adv.快速地
+postage|n.郵資
+postcard|n.明信片
+poster|n.海報
+postpone|v.延期
+postponement|n.延期
+posture|n.姿勢；態度 v.擺姿態
+pot|n.鍋；壺；盆 v.栽種
+potato|n.馬鈴薯
+potent|adj.強而有力的；有效的
+potential|n.潛力 adj.潛在的
+pottery|n.陶器
+poultry|n.家禽
+pound|n.磅；英鎊
+pour|v.倒；傾瀉；下大雨
+poverty|n.貧窮
+powder|n.粉 v.撒粉
+power|n.力量；權力；電力 v.提供動力
+powerful|adj.強大的；有力的
+practical|adj.實際的；實用的
+practice|n.練習；實踐；慣例 v.練習；執業
+practitioner|n.從業人員；開業醫生
+praise|n.讚美 v.讚美
+pray|v.祈禱；懇求
+prayer|n.祈禱；禱告文
+preach|v.傳教；說教
+precaution|n.預防措施
+precede|v.在…之前
+precedent|n.先例
+precious|adj.珍貴的
+precise|adj.精確的
+precision|n.精確
+predator|n.掠食者
+predecessor|n.前任；前輩
+predict|v.預測
+prediction|n.預測
+prefer|v.比較喜歡
+preference|n.偏好
+pregnancy|n.懷孕
+pregnant|adj.懷孕的
+prehistoric|adj.史前的
+prejudice|n.偏見 v.使有偏見
+preliminary|adj.初步的；預備的 n.預賽
+premature|adj.過早的；早產的
+premier|n.首相；總理 adj.首要的
+premiere|n.首映；首演
+premise|n.前提；（premises）房屋及土地
+premium|n.保險費；額外費用
+preparation|n.準備
+prepare|v.準備
+prescribe|v.開處方；規定
+prescription|n.處方；藥方
+presence|n.出席；存在；風度
+present|n.禮物；現在 adj.出席的；現在的 v.呈現；贈送；發表
+presentation|n.簡報；發表；贈送
+preservation|n.保存；保護
+preserve|v.保存；維護
+preside|v.主持
+presidency|n.總統職位；總統任期
+president|n.總統；校長；總裁
+presidential|adj.總統的
+press|n.新聞界；按壓 v.按；壓
+pressure|n.壓力 v.施壓
+prestige|n.聲望
+presumably|adv.大概；據推測
+presume|v.假定；推測
+pretend|v.假裝
+pretty|adj.漂亮的 adv.相當
+prevail|v.盛行；勝過
+prevent|v.預防；阻止
+prevention|n.預防
+preventive|adj.預防的 n.預防藥
+preview|n.預告；預習 v.預覽；預習
+previous|adj.先前的
+prey|n.獵物 v.捕食
+price|n.價格 v.定價
+priceless|adj.無價的
+pride|n.驕傲；自尊 v.以…自豪
+priest|n.神父；牧師
+primary|adj.主要的；初級的
+prime|adj.首要的；最好的 n.全盛期
+primitive|adj.原始的；簡陋的
+prince|n.王子
+princess|n.公主
+principal|n.校長；本金 adj.主要的
+principle|n.原則；原理
+print|n.印刷字體；版畫 v.印刷；列印
+printer|n.印表機；印刷業者
+prior|adj.先前的；優先的
+priority|n.優先事項；優先權
+prison|n.監獄
+prisoner|n.囚犯；俘虜
+privacy|n.隱私
+private|adj.私人的；私立的
+privatize|v.使民營化
+privilege|n.特權；榮幸 v.給予特權
+prize|n.獎品；獎賞 v.重視
+probable|adj.很可能的
+probably|adv.大概；很可能
+probe|n.調查；探測器
+problem|n.問題
+procedure|n.程序；步驟
+proceed|v.繼續進行；前進
+process|n.過程；程序 v.加工；處理
+procession|n.行列；遊行隊伍
+proclaim|v.宣布；聲明
+produce|n.農產品 v.生產；製作
+producer|n.製作人；生產者
+product|n.產品；成果
+production|n.生產；產量；作品
+productive|adj.多產的；有成效的
+productivity|n.生產力
+profession|n.職業；專業
+professional|adj.專業的；職業的 n.專業人士
+professor|n.教授
+proficiency|n.精通；熟練
+profile|n.輪廓；簡介 v.介紹
+profit|n.利潤；利益 v.獲利
+profitable|adj.有利可圖的
+profound|adj.深刻的；深遠的
+program|n.節目；計畫；程式 v.寫程式；規劃
+progress|n.進步；進展 v.進步；進展
+progressive|adj.進步的；漸進的 n.進步人士
+prohibit|v.禁止
+prohibition|n.禁止；禁令
+project|n.計畫；專案
+projection|n.投影；預測
+prolong|v.延長
+prominent|adj.傑出的；顯著的；突出的
+promise|n.承諾 v.承諾
+promising|adj.有前途的
+promote|v.促進；升遷；宣傳
+promotion|n.升遷；促銷；促進
+prompt|adj.迅速的；準時的 v.促使；提示 n.提示
+prone|adj.易於…的；俯臥的
+pronounce|v.發音；宣布
+pronunciation|n.發音
+proof|n.證據；證明
+propaganda|n.宣傳
+propel|v.推進；驅使
+proper|adj.適當的；正確的
+property|n.財產；房地產；特性
+prophet|n.先知；預言者
+proportion|n.比例；部分 v.使成比例
+proposal|n.提議；求婚
+propose|v.提議；求婚
+prose|n.散文
+prosecute|v.起訴；執行
+prosecution|n.起訴；檢方
+prospect|n.前景；可能性 v.勘探
+prospective|adj.未來的；預期的
+prosper|v.繁榮；成功
+prosperity|n.繁榮
+prosperous|adj.繁榮的
+protect|v.保護
+protection|n.保護
+protective|adj.保護的
+protein|n.蛋白質
+protest|n.抗議 v.抗議
+prototype|n.原型
+proud|adj.驕傲的；自豪的
+prove|v.證明；結果是
+proverb|n.諺語
+provide|v.提供
+province|n.省；領域
+provincial|adj.省的；鄉下的 n.鄉下人
+provision|n.供應；規定；（provisions）糧食
+provisional|adj.暫時的；臨時的
+provoke|v.激怒；引起
+psychiatry|n.精神病學
+psychic|adj.通靈的；心靈的
+psychological|adj.心理的；心理學的
+psychologist|n.心理學家
+psychology|n.心理學；心理
+psychotherapy|n.心理治療
+pub|n.酒吧
+public|adj.公共的；公開的 n.大眾
+publication|n.出版；出版品
+publicity|n.宣傳；名聲
+publicize|v.宣傳；公布
+publish|v.出版；發表
+publisher|n.出版商
+pudding|n.布丁
+puff|n.一陣（煙、氣） v.噴出；喘氣
+pull|n.拉力 v.拉
+pulse|n.脈搏 v.跳動
+pump|n.幫浦；抽水機 v.抽送
+pumpkin|n.南瓜
+punch|n.一拳；打洞器 v.用拳頭打；打孔
+punctual|adj.準時的
+punish|v.處罰
+punishment|n.處罰
+pupil|n.學生；瞳孔
+puppet|n.木偶；傀儡
+puppy|n.小狗
+purchase|n.購買；購買的物品 v.購買
+pure|adj.純粹的；純淨的
+purify|v.淨化
+purity|n.純淨；純粹
+purple|n.紫色 adj.紫色的
+purpose|n.目的；用途
+purse|n.錢包；手提包
+pursue|v.追求；追趕；從事
+pursuit|n.追求；追捕
+push|n.推 v.推；督促
+put|v.放；表達
+puzzle|n.謎；拼圖 v.使困惑
+pyramid|n.金字塔
+quake|n.地震 v.搖動；顫抖
+qualification|n.資格；條件
+qualify|v.使具資格；取得資格
+quality|n.品質；特質
+quantity|n.數量
+quarrel|n.爭吵 v.爭吵
+quarter|n.四分之一；一刻鐘；季度；地區
+queen|n.女王；皇后
+queer|adj.奇怪的；酷兒的
+quest|n.追求；探索
+question|n.問題 v.詢問；質疑
+questionnaire|n.問卷
+quick|adj.快的 adv.快地
+quiet|adj.安靜的 n.安靜 v.使安靜
+quilt|n.棉被 v.縫被子
+quit|v.停止；辭職；放棄
+quite|adv.相當；完全
+quiver|n.顫抖 v.顫抖
+quiz|n.小考；測驗
+quota|n.配額；限額
+quotation|n.引用；引文；報價
+quote|n.引文；報價 v.引用；報價
+rabbit|n.兔子
+race|n.賽跑；種族 v.比賽；疾走
+racial|adj.種族的
+racism|n.種族主義；種族歧視
+rack|n.架子 v.折磨
+radar|n.雷達
+radiant|adj.容光煥發的；輻射的 n.光源
+radiate|v.散發；放射 adj.放射狀的
+radiation|n.輻射；放射
+radical|adj.激進的；根本的 n.激進分子
+radio|n.收音機；廣播 v.用無線電傳送
+radioactive|adj.放射性的
+radish|n.蘿蔔
+radius|n.半徑；範圍
+rag|n.破布
+rage|n.憤怒；狂熱 v.發怒；肆虐
+ragged|adj.破爛的；參差不齊的
+raid|n.襲擊；突擊搜查 v.突襲
+rail|n.欄杆；鐵軌
+railroad|n.鐵路
+railway|n.鐵路
+rain|n.雨 v.下雨
+rainbow|n.彩虹
+raincoat|n.雨衣
+rainfall|n.降雨量
+rainy|adj.下雨的
+raise|n.加薪 v.舉起；提高；養育；籌募
+raisin|n.葡萄乾
+rally|n.集會；反彈 v.集合；重整
+ranch|n.大牧場 v.經營牧場
+random|adj.隨機的
+range|n.範圍；山脈 v.範圍在…之間
+rank|n.等級；階級 v.排名
+rap|n.饒舌音樂；敲擊聲
+rapid|adj.快速的
+rare|adj.稀少的；（肉）半熟的
+rash|adj.輕率的 n.疹子
+rat|n.老鼠
+rate|n.比率；速度；費用 v.評價；評估
+rather|adv.相當；寧可
+ratify|v.批准
+ratio|n.比率
+rational|adj.理性的；合理的
+rattle|n.嘎嘎聲；波浪鼓 v.發出嘎嘎聲；使不安
+raw|adj.生的；未加工的
+ray|n.光線；射線
+razor|n.剃刀
+reach|n.可及範圍 v.到達；伸手；聯絡
+react|v.反應；起作用
+reaction|n.反應
+read|v.讀；閱讀
+ready|adj.準備好的 v.使準備好
+real|adj.真的；真實的
+realism|n.現實主義；寫實主義
+realistic|adj.實際的；寫實的
+reality|n.現實；真實
+realization|n.領悟；實現
+realize|v.了解；實現
+really|adv.真地；非常
+realm|n.領域；王國
+reap|v.收割；獲得
+rear|n.後部 adj.後面的 v.養育
+reason|n.理由；理性 v.推理
+reasonable|adj.合理的；講理的
+reassure|v.使安心
+rebel|n.反叛者 v.反叛
+rebellion|n.叛亂；反抗
+recall|n.回想；召回 v.回想；召回
+receipt|n.收據
+receive|v.收到；接待
+receiver|n.聽筒；接收者
+recent|adj.最近的
+reception|n.接待；接待處；歡迎會；收訊
+recession|n.經濟衰退
+recipe|n.食譜；祕訣
+recipient|n.接受者 adj.接受的
+recite|v.背誦；朗誦
+reckless|adj.魯莽的
+reckon|v.認為；估計
+recognition|n.認出；承認；表彰
+recognize|v.認出；承認；表彰
+recommend|v.推薦；建議
+recommendation|n.推薦；建議
+reconcile|v.使和解；調和
+record|n.紀錄；唱片 v.記錄；錄製
+recorder|n.錄音機；直笛
+recover|v.恢復；康復；找回
+recovery|n.恢復；康復
+recreation|n.娛樂；消遣
+recreational|adj.娛樂的
+recruit|n.新成員；新兵 v.招募
+rectangle|n.長方形
+recycle|v.回收；再利用
+red|adj.紅色的 n.紅色
+reduce|v.減少；降低
+reduction|n.減少；降低
+redundancy|n.多餘；裁員
+reef|n.礁
+refer|v.提到；參考；把…歸因於
+referee|n.裁判 v.擔任裁判
+reference|n.參考；提及；推薦人
+referendum|n.公投
+refine|v.精煉；改進
+refinement|n.精煉；改進；優雅
+reflect|v.反射；反映；反省
+reflection|n.倒影；反映；反省
+reflective|adj.反射的；深思的
+reform|n.改革 v.改革；改過
+refresh|v.使恢復精神；更新
+refreshment|n.恢復精神；提神物
+refreshments|n.茶點；點心
+refrigerator|n.冰箱
+fridge|n.冰箱（口語）
+refuge|n.避難；避難所
+refugee|n.難民
+refund|n.退款 v.退款
+refusal|n.拒絕
+refuse|v.拒絕
+refute|v.反駁；駁斥
+regard|n.關心；尊重；問候 v.把…視為；注視
+regarding|prep.關於
+regardless|adv.不管；不顧 adj.不注意的
+regime|n.政權；政體
+region|n.地區；區域
+regional|adj.地區的
+register|n.登記簿；收銀機 v.登記；註冊
+registration|n.登記；註冊
+regret|n.後悔 v.後悔；遺憾
+regular|adj.規律的；定期的；一般的 n.常客
+regulate|v.管理；調節
+regulation|n.規定；管理
+rehabilitate|v.使康復；使恢復名譽
+rehearsal|n.排練；預演
+rehearse|v.排練
+reign|n.統治時期 v.統治；支配
+reinforce|v.加強；強化
+reject|v.拒絕；駁回
+rejection|n.拒絕
+rejoice|v.欣喜；歡欣
+relate|v.有關；敘述；產生共鳴
+relation|n.關係；親戚
+relationship|n.關係
+relative|n.親戚 adj.相對的；相關的
+relax|v.放鬆
+relaxation|n.放鬆；消遣
+relay|n.接力賽 v.轉播；傳達
+release|n.釋放；發行 v.釋放；發行；發布
+relentless|adj.無情的；不間斷的
+relevant|adj.有關的；切題的
+reliable|adj.可靠的
+reliance|n.依賴；信賴
+reliant|adj.依賴的
+relic|n.遺物；遺跡
+relief|n.減輕；寬慰；救濟
+relieve|v.減輕；使寬慰；接替
+religion|n.宗教
+religious|adj.宗教的；虔誠的
+reluctant|adj.不情願的
+rely|v.依靠；信賴
+remain|v.保持；剩下；留下
+remainder|n.剩餘部分；餘數
+remark|n.評論；言論 v.評論；說
+remarkable|adj.非凡的；值得注意的
+remedy|n.治療法；補救 v.補救；治療
+remember|v.記得
+remind|v.提醒；使想起
+reminder|n.提醒的人或物
+reminiscent|adj.使人想起的
+remote|adj.遙遠的；偏僻的；遠端的
+removal|n.移除；搬遷
+remove|v.移除；脫掉
+render|v.使成為；給予；表演
+renew|v.更新；續約；重新開始
+renowned|adj.有名的
+rent|n.租金 v.租用；出租
+rental|n.租金；出租
+repair|n.修理 v.修理
+repay|v.償還；報答
+repeat|v.重複
+repetition|n.重複
+replace|v.取代；放回
+replacement|n.取代；替代品
+reply|n.回答 v.回答
+report|n.報告；報導 v.報導；報告
+reporter|n.記者
+represent|v.代表；象徵；描繪
+representation|n.代表；表現
+representative|n.代表 adj.有代表性的
+reproduce|v.複製；繁殖
+reptile|n.爬蟲類 adj.爬蟲類的
+republic|n.共和國
+republican|adj.共和國的；共和黨的 n.共和黨員
+reputation|n.名聲
+request|n.請求 v.請求
+require|v.需要；要求
+requirement|n.必要條件；要求
+rescue|n.救援 v.救援
+research|n.研究 v.研究
+researcher|n.研究員
+resemblance|n.相似
+resemble|v.像；類似
+resent|v.憎恨；不滿
+resentment|n.憎恨；不滿
+reservation|n.預訂；保留；保留區
+reserve|n.儲備；保護區 v.預訂；保留
+reservoir|n.水庫；蓄水池
+reside|v.居住
+residence|n.住所；居住
+resident|n.居民 adj.居住的；常駐的
+residential|adj.住宅的
+resign|v.辭職
+resignation|n.辭職；順從
+resist|v.抵抗；忍住
+resistance|n.抵抗；抵抗力
+resistant|adj.抵抗的；有抵抗力的
+resolution|n.決心；決議；解決；解析度
+resolve|n.決心 v.解決；決定
+resort|n.度假勝地；手段 v.訴諸
+resource|n.資源
+respect|n.尊敬；方面 v.尊敬
+respectable|adj.可敬的；體面的
+respectful|adj.恭敬的
+respective|adj.各自的
+respond|v.回應；反應
+respondent|n.應答者；受訪者
+response|n.回應；反應
+responsibility|n.責任
+responsible|adj.負責的；應負責任的
+rest|n.休息；其餘 v.休息；倚靠
+restaurant|n.餐廳
+restoration|n.恢復；修復
+restore|v.恢復；修復
+restrain|v.抑制；限制
+restraint|n.克制；限制
+restrict|v.限制
+restriction|n.限制
+restroom|n.洗手間
+result|n.結果 v.導致；起因於
+resume|n.履歷 v.恢復；繼續
+retail|n.零售 v.零售 adj.零售的 adv.以零售方式
+retain|v.保留；保持
+retire|v.退休
+retirement|n.退休
+retort|n.反駁 v.反駁
+retreat|n.撤退；隱居處 v.撤退
+retrieve|v.取回；找回
+return|n.返回；歸還；收益 v.返回；歸還
+reunion|n.團聚；重聚
+reveal|v.揭露；顯示
+revelation|n.揭露；啟示
+revenge|n.報仇 v.報仇
+revenue|n.收入；稅收
+reverse|n.相反；背面 v.逆轉；倒車 adj.相反的
+review|n.複習；評論；檢討 v.複習；評論；檢討
+revise|v.修訂；修改
+revision|n.修訂；修改
+revival|n.復甦；重新上演
+revive|v.使復甦；恢復
+revolt|n.叛亂 v.反叛
+revolution|n.革命；旋轉
+revolutionary|adj.革命的；創新的 n.革命者
+revolve|v.旋轉；以…為中心
+reward|n.獎賞；報酬 v.獎賞
+rhetoric|n.修辭；言辭
+rhyme|n.韻；押韻 v.押韻
+rhythm|n.節奏；韻律
+rib|n.肋骨
+ribbon|n.緞帶
+rice|n.米；飯
+rich|adj.富有的；豐富的
+riches|n.財富
+rid|v.擺脫（get rid of） adj.擺脫了的
+riddle|n.謎語
+ride|n.乘坐 v.騎；乘坐
+ridge|n.山脊；隆起 v.使成脊狀
+ridiculous|adj.荒謬的；可笑的
+rifle|n.步槍 v.搜尋
+right|adj.右邊的；正確的 n.權利；右邊 adv.正好；向右
+rigid|adj.僵硬的；嚴格的
+rigorous|adj.嚴格的；嚴謹的
+rim|n.邊緣 v.環繞
+ring|n.戒指；鈴聲；環 v.響；打電話
+riot|n.暴動 v.暴動
+rip|n.裂口 v.撕裂
+ripe|adj.成熟的
+ripple|n.漣漪 v.起漣漪
+rise|n.上升；增加 v.上升；起身；升起
+risk|n.風險 v.冒險
+risky|adj.有風險的
+ritual|n.儀式；慣例 adj.儀式的
+rival|n.對手 v.比得上 adj.競爭的
+rivalry|n.競爭；對立
+river|n.河流
+road|n.道路
+roam|n.漫步 v.漫遊；閒逛
+roar|n.吼叫 v.吼叫
+roast|n.烤肉 v.烘烤 adj.烤過的
+rob|v.搶劫
+robber|n.強盜
+robbery|n.搶劫
+robe|n.長袍；浴袍
+robot|n.機器人
+robust|adj.強健的；堅固的
+rock|n.岩石；搖滾樂 v.搖動
+rocket|n.火箭
+rocky|adj.多岩石的；不穩的
+rod|n.桿；棒
+role|n.角色；作用
+roll|n.捲；名冊 v.滾動；捲
+romance|n.戀愛；浪漫；愛情故事
+romantic|adj.浪漫的 n.浪漫的人
+roof|n.屋頂 v.蓋屋頂
+room|n.房間；空間 v.居住
+rooster|n.公雞
+root|n.根；根源
+rope|n.繩子
+rose|n.玫瑰
+rot|n.腐爛 v.腐爛
+rotate|v.旋轉；輪流
+rotation|n.旋轉；輪流
+rotten|adj.腐爛的；糟透的
+rough|adj.粗糙的；粗略的；艱難的 n.草圖 adv.粗暴地
+roughly|adv.大約；粗略地
+round|adj.圓的 n.一輪；回合 v.繞過 adv.環繞 prep.圍繞
+route|n.路線 v.按路線發送
+routine|n.例行公事；慣例 adj.例行的
+row|n.排；列；划船 v.划船
+royal|adj.皇家的
+royalty|n.皇室；版稅
+rub|n.摩擦 v.摩擦；擦
+rubber|n.橡膠；橡皮擦
+rubbish|n.垃圾；廢話
+rude|adj.無禮的；粗魯的
+rug|n.小地毯
+rugged|adj.崎嶇的；粗獷的；堅固的
+ruin|n.毀滅；廢墟 v.毀壞
+rule|n.規則；統治 v.統治；裁定
+ruler|n.統治者；尺
+rumor|n.謠言 v.謠傳
+run|v.跑；經營；運轉；競選
+runner|n.跑者
+rural|adj.鄉村的
+rush|n.匆忙；熱潮 v.衝；催促
+rust|n.鐵鏽 v.生鏽
+rusty|adj.生鏽的；生疏的
+ruthless|adj.無情的；殘忍的
+sack|n.大袋子；解雇
+sacred|adj.神聖的
+sacrifice|n.犧牲；祭品 v.犧牲
+sad|adj.難過的
+saddle|n.馬鞍；坐墊 v.使負擔
+safe|adj.安全的 n.保險箱
+safety|n.安全
+sail|n.帆 v.航行
+sailor|n.水手
+saint|n.聖人 v.封為聖徒
+sake|n.緣故；目的（for the sake of）
+salad|n.沙拉
+salary|n.薪水
+sale|n.販賣；拍賣；特價
+salesperson|n.銷售員
+salesman|n.推銷員
+saleswoman|n.女推銷員
+salmon|n.鮭魚 adj.鮭肉色的
+salon|n.美容院；沙龍
+salt|n.鹽 v.加鹽 adj.鹹的
+salty|adj.鹹的
+salute|n.敬禮 v.敬禮；致敬
+salvage|v.搶救；挽救
+same|adj.相同的 adv.同樣地
+sample|n.樣品；樣本 v.品嘗；抽樣
+sand|n.沙 v.用砂紙磨
+sandal|n.涼鞋
+sandwich|n.三明治 v.夾在中間
+sanitation|n.衛生；衛生設施
+satellite|n.衛星
+satisfaction|n.滿意；滿足
+satisfactory|adj.令人滿意的
+satisfy|v.使滿意；滿足
+sauce|n.醬汁
+saucer|n.茶碟
+sausage|n.香腸
+savage|adj.野蠻的；兇猛的 n.野蠻人 v.猛烈抨擊
+save|v.拯救；節省；儲存
+saving|n.節省
+savings|n.存款；儲蓄
+saw|n.鋸子 v.鋸
+say|v.說
+scale|n.規模；比例；刻度
+scales|n.秤；天平
+scan|n.掃描 v.掃描；瀏覽
+scandal|n.醜聞
+scar|n.傷疤 v.留下傷疤
+scarce|adj.缺乏的；稀少的
+scarcely|adv.幾乎不；僅僅
+scare|n.驚嚇 v.使驚嚇
+scared|adj.害怕的
+scarf|n.圍巾
+scary|adj.可怕的
+scatter|n.散布 v.撒；分散
+scenario|n.情境；劇本；可能的情況
+scene|n.場景；景色；現場
+scenery|n.風景
+scenic|adj.風景優美的
+scent|n.氣味；香味 v.嗅出
+schedule|n.時間表；行程 v.安排
+scheme|n.計畫；詭計 v.策劃；密謀
+scholar|n.學者
+scholarship|n.獎學金；學識
+school|n.學校；學派 v.教育
+science|n.科學
+scientific|adj.科學的
+scientist|n.科學家
+scissors|n.剪刀
+scold|n.愛罵人的人 v.責罵
+scoop|n.杓子；獨家新聞 v.舀
+scooter|n.速克達機車；滑板車
+scope|n.範圍；視野
+score|n.分數；樂譜；二十 v.得分
+scorn|n.輕蔑 v.藐視
+scout|n.童子軍；偵察員；球探 v.偵察；物色
+scramble|n.爭奪 v.攀爬；爭奪；炒（蛋）
+scrap|n.碎片；廢料 v.廢棄
+scrape|n.擦傷；困境 v.刮；擦
+scratch|n.抓痕 v.抓；搔；刮
+scream|n.尖叫 v.尖叫
+screen|n.螢幕；屏風
+screw|n.螺絲 v.用螺絲固定；擰
+screwdriver|n.螺絲起子
+script|n.劇本；字跡 v.寫劇本
+scroll|n.卷軸 v.捲動
+scrub|n.擦洗 v.擦洗
+scrutiny|n.仔細審查
+sculptor|n.雕刻家
+sculpture|n.雕像；雕塑 v.雕刻
+sea|n.海
+seafood|n.海鮮
+seagull|n.海鷗
+gull|n.海鷗
+seal|n.海豹；印章；封條 v.密封；蓋章
+search|n.搜尋 v.搜尋；搜查
+season|n.季節 v.調味
+seat|n.座位 v.使坐下；容納
+second|adj.第二的 n.秒；第二 adv.其次
+secondary|adj.次要的；中等（學校）的
+secret|n.秘密 adj.秘密的
+secretary|n.秘書；部長
+section|n.部分；區域；部門
+sector|n.部門；領域
+secure|adj.安全的；穩固的 v.獲得；使安全
+security|n.安全；保全
+seduce|v.引誘；誘惑
+see|v.看見；明白；見面
+seed|n.種子
+seek|v.尋找；尋求
+seem|v.似乎
+seesaw|n.蹺蹺板
+segment|n.部分；片段 v.分割
+seize|v.抓住；奪取
+seldom|adv.很少
+select|v.挑選 adj.精選的
+selection|n.選擇；精選品
+selective|adj.精挑細選的；選擇性的
+self|n.自己；自我
+selfish|adj.自私的
+sell|v.賣
+semester|n.學期
+seminar|n.研討會
+senator|n.參議員
+send|v.寄送；派遣
+senior|adj.年長的；資深的 n.長者；（高中、大學）四年級生
+sensation|n.感覺；轟動
+sense|n.感覺；意義；判斷力 v.感覺到
+sensible|adj.明智的；合理的
+sensitive|adj.敏感的；靈敏的
+sensitivity|n.敏感；靈敏度
+sensor|n.感應器
+sentence|n.句子；判決 v.宣判
+sentiment|n.情感；觀點
+sentimental|adj.多愁善感的；感傷的
+separate|adj.分開的 v.分開
+separation|n.分離；分居
+sequence|n.順序；連續 v.排序
+serene|adj.寧靜的；安詳的
+sergeant|n.中士；警佐
+serial|adj.連續的；連載的
+series|n.系列；影集
+serious|adj.嚴肅的；嚴重的；認真的
+sermon|n.佈道；說教
+servant|n.僕人
+serve|v.服務；供應；任職；發球
+server|n.服務生；伺服器
+service|n.服務；兵役；禮拜
+serving|n.一份（食物）
+session|n.會議；一段時間；開庭期
+set|n.一組；一套 v.放置；設定；（太陽）落下
+setback|n.挫折
+setting|n.背景；環境；設定
+settle|v.解決；定居；安頓
+settlement|n.解決；和解；定居地
+settler|n.移居者
+several|adj.幾個的
+severe|adj.嚴重的；嚴厲的
+sew|v.縫
+sex|n.性；性別
+sexual|adj.性的
+sexy|adj.性感的
+shabby|adj.破舊的；卑鄙的
+shade|n.陰涼處；色調 v.遮蔽
+shadow|n.影子；陰影 v.跟蹤
+shady|adj.陰涼的；可疑的
+shake|n.搖動；奶昔 v.搖動；握手；發抖
+shall|aux.將；應該
+shallow|adj.淺的；膚淺的
+shame|n.羞恥；可惜的事 v.使羞愧
+shameful|adj.可恥的
+shampoo|n.洗髮精 v.洗頭
+shape|n.形狀；狀況
+share|n.一份；股份 v.分享；分擔
+shareholder|n.股東
+shark|n.鯊魚
+sharp|adj.銳利的；急劇的；敏銳的 adv.準時地
+sharpen|v.削尖；使敏銳
+shatter|v.粉碎；破滅
+shave|n.刮鬍子 v.刮鬍子
+shaver|n.電動刮鬍刀
+she|pron.她
+her|pron.她的；她（受格）
+hers|pron.她的（東西）
+herself|pron.她自己
+shed|n.棚子 v.流（淚）；脫落；散發
+sheep|n.綿羊
+sheer|adj.完全的；陡峭的；透明的 adv.完全地
+sheet|n.床單；一張（紙）
+shelf|n.架子
+shell|n.殼；貝殼
+shelter|n.庇護所；避難處 v.庇護
+shepherd|n.牧羊人
+sheriff|n.警長
+shield|n.盾牌；保護物 v.保護
+shift|n.轉變；輪班 v.轉移；改變
+shine|n.光澤 v.發光；照耀；擦亮
+shiny|adj.閃亮的
+ship|n.船 v.運送
+shirt|n.襯衫
+shiver|n.顫抖 v.發抖
+shock|n.震驚；衝擊 v.使震驚
+shoe|n.鞋子
+shoes|n.鞋子（一雙）
+shoot|n.嫩芽；拍攝 v.射擊；拍攝；投籃
+shop|n.商店 v.購物
+shopkeeper|n.店主
+shore|n.海岸；岸
+short|adj.短的；矮的；不足的
+shortage|n.短缺
+shortcoming|n.缺點
+shorten|v.縮短
+shortly|adv.不久；立刻
+shorts|n.短褲
+shortsighted|adj.近視的；短視的
+shot|n.射擊；投籃；照片；注射
+shoulder|n.肩膀
+shout|n.呼喊 v.大叫
+shove|n.推擠 v.猛推
+shovel|n.鏟子 v.鏟
+show|n.表演；展覽 v.展示；顯示；帶領
+shower|n.淋浴；陣雨 v.淋浴；大量給予
+shred|n.碎片 v.切碎；撕碎
+shriek|n.尖叫 v.尖叫
+shrimp|n.蝦子
+shrink|v.縮小；退縮
+shrub|n.灌木
+shrug|n.聳肩 v.聳肩
+shuffle|v.洗牌；拖著腳走
+shut|v.關上 adj.關閉的
+shutter|n.百葉窗；快門 v.關上百葉窗
+shuttle|n.接駁車；太空梭 v.往返運送
+shy|adj.害羞的
+sibling|n.兄弟姊妹
+sick|adj.生病的；厭倦的
+side|n.邊；側面；一方
+sidewalk|n.人行道
+siege|n.圍攻
+sigh|n.嘆氣 v.嘆氣
+sight|n.視力；景象；名勝 v.看見
+sightseeing|n.觀光
+sign|n.標誌；跡象；手勢 v.簽名
+signal|n.信號 v.發信號
+signature|n.簽名 adj.招牌的；代表性的
+significance|n.重要性；意義
+significant|adj.重要的；顯著的
+silence|n.沉默；寂靜 v.使安靜
+silent|adj.沉默的；安靜的
+silk|n.絲；絲綢
+silly|adj.愚蠢的
+silver|n.銀 adj.銀色的
+similar|adj.相似的
+similarity|n.相似之處
+simple|adj.簡單的；樸素的
+simplicity|n.簡單；樸素
+simplify|v.簡化
+simply|adv.簡單地；僅僅；簡直
+simultaneous|adj.同時的
+sin|n.罪；罪惡 v.犯罪
+since|prep.自從 conj.自從；既然 adv.從那時起
+sincere|adj.真誠的
+sincerity|n.真誠
+sing|v.唱歌
+singer|n.歌手
+single|adj.單一的；單身的 n.單人房；單曲 v.挑選出
+singular|adj.單數的；獨特的 n.單數
+sink|n.水槽 v.下沉；沉沒
+sip|n.一小口 v.啜飲
+sir|n.先生；閣下
+sister|n.姊妹
+sit|v.坐
+site|n.地點；網站 v.設置
+situation|n.情況；處境
+size|n.尺寸；大小 v.依大小排列
+skate|n.溜冰鞋 v.溜冰
+skeleton|n.骨骼；骨架
+skeptical|adj.懷疑的
+sketch|n.素描；草圖；短劇 v.畫素描；概述
+ski|n.滑雪板 v.滑雪
+skill|n.技能；技巧
+skilled|adj.熟練的
+skillful|adj.熟練的；靈巧的
+skim|n.略讀 v.撈去；略讀
+skin|n.皮膚；皮
+skinny|adj.極瘦的
+skip|n.跳躍 v.跳過；略過；蹺（課）
+skirt|n.裙子
+skull|n.頭蓋骨
+sky|n.天空
+skyscraper|n.摩天大樓
+slam|n.砰然聲 v.猛關；猛烈抨擊
+slang|n.俚語 v.謾罵
+slap|n.摑；拍 v.打耳光 adv.正好
+slash|n.砍痕；斜線 v.砍；大幅削減
+slaughter|n.屠殺 v.屠宰；屠殺
+slave|n.奴隸 v.苦幹
+slavery|n.奴隸制度
+slay|v.殺害
+sleep|n.睡眠 v.睡覺
+sleepy|adj.想睡的
+sleeve|n.袖子
+slender|adj.苗條的；微薄的
+slice|n.薄片 v.切片
+slide|n.滑梯；幻燈片；下滑 v.滑動；下滑
+slight|adj.輕微的；纖細的 n.怠慢 v.輕視
+slim|adj.苗條的；微小的
+slip|n.滑倒；小錯；紙條 v.滑倒；溜走
+slipper|n.拖鞋
+slippers|n.拖鞋（一雙）
+slippery|adj.滑的；狡猾的
+slogan|n.標語；口號
+slope|n.斜坡
+sloppy|adj.草率的；邋遢的
+slot|n.投幣口；狹縫；時段 v.放入
+slow|adj.慢的 v.減速 adv.慢慢地
+slum|n.貧民窟 v.到貧民區
+slump|n.暴跌；不景氣 v.暴跌；癱坐
+sly|adj.狡猾的
+small|adj.小的 adv.小小地 n.小的部分
+smart|adj.聰明的；時髦的
+smash|n.粉碎；轟動之作 v.打碎；猛撞
+smell|n.氣味；嗅覺 v.聞；發出氣味
+smile|n.微笑 v.微笑
+smog|n.煙霧；霧霾
+smoke|n.煙 v.抽菸；冒煙
+smooth|adj.平滑的；順利的 v.使平滑
+smuggle|v.走私；偷帶
+snack|n.點心；零食 v.吃點心
+snail|n.蝸牛
+snake|n.蛇 v.蜿蜒前進
+snap|n.啪的一聲；快照 v.折斷；啪地關上；厲聲說
+snatch|n.搶奪 v.奪取；抓住
+sneak|n.鬼鬼祟祟的人 v.偷偷地走；偷帶
+sneaker|n.運動鞋
+sneakers|n.運動鞋（一雙）
+sneaky|adj.鬼鬼祟祟的
+sneeze|n.噴嚏 v.打噴嚏
+sniff|n.嗅 v.嗅；吸鼻子
+snore|n.鼾聲 v.打鼾
+snow|n.雪 v.下雪
+snowy|adj.下雪的；雪白的
+soak|n.浸泡 v.浸泡；濕透
+soap|n.肥皂 v.抹肥皂
+soar|v.高飛；暴漲
+sob|n.啜泣 v.啜泣
+sober|adj.清醒的；嚴肅的 v.使清醒
+soccer|n.足球
+sociable|adj.善交際的
+social|adj.社會的；社交的
+socialism|n.社會主義
+socialist|n.社會主義者
+socialize|v.交際；使社會化
+society|n.社會；協會
+sociology|n.社會學
+sock|n.襪子
+socks|n.襪子（一雙）
+socket|n.插座；凹槽
+soda|n.汽水；蘇打
+sofa|n.沙發
+soft|adj.柔軟的；輕柔的
+soften|v.使變軟；緩和
+software|n.軟體
+soil|n.土壤
+solar|adj.太陽的
+soldier|n.士兵
+sole|adj.唯一的 n.腳底；鞋底 v.換鞋底
+solemn|adj.莊嚴的；嚴肅的
+solid|adj.固體的；堅固的；可靠的
+solidarity|n.團結
+solitary|adj.單獨的；孤獨的 n.隱士
+solitude|n.孤獨；獨處
+solo|n.獨奏；獨唱 adj.單獨的 adv.單獨地
+solution|n.解決辦法；溶液
+solve|v.解決；解答
+some|adj.一些；某個
+someday|adv.總有一天
+somehow|adv.不知怎麼地；以某種方式
+someone|pron.某人
+somebody|pron.某人 n.重要人物
+something|pron.某事；某物
+sometime|adv.某個時候
+sometimes|adv.有時候
+somewhat|adv.有點
+somewhere|adv.在某處
+son|n.兒子
+song|n.歌曲
+soon|adv.很快；不久
+soothe|v.安撫；減輕
+sophisticated|adj.精密的；世故的；複雜的
+sophomore|n.（高中、大學）二年級生
+sore|adj.痠痛的 n.痛處
+sorrow|n.悲傷
+sorrowful|adj.悲傷的
+sorry|adj.抱歉的；難過的
+sort|n.種類 v.分類
+soul|n.靈魂；心靈
+sound|n.聲音 v.聽起來；發出聲音 adj.健全的；合理的
+soup|n.湯
+sour|adj.酸的；壞脾氣的 v.變酸 n.酸味
+source|n.來源；根源
+south|n.南方 adj.南方的 adv.向南
+southern|adj.南方的；南部的
+souvenir|n.紀念品
+sovereign|n.君主 adj.有主權的；至高無上的
+sovereignty|n.主權
+sow|v.播種
+soybean|n.黃豆
+space|n.空間；太空 v.隔開
+spacecraft|n.太空船
+spaceship|n.太空船
+spacious|adj.寬敞的
+spade|n.鏟子；（撲克牌）黑桃
+spaghetti|n.義大利麵條
+span|n.期間；跨度 v.橫跨；持續
+spare|adj.備用的；空閒的 v.騰出；饒恕；省去 n.備用品
+spark|n.火花；火星 v.引發
+sparkle|n.閃耀 v.閃耀；煥發
+sparrow|n.麻雀
+speak|v.說話；演講
+speaker|n.演講者；說話者；喇叭
+spear|n.矛 v.用矛刺
+special|adj.特別的；特殊的
+specialist|n.專家
+specialize|v.專攻；專門從事
+specialty|n.專長；特產；招牌菜
+species|n.物種
+specific|adj.特定的；具體的
+specify|v.具體說明；指定
+specimen|n.樣本；標本
+spectacle|n.奇觀；壯觀場面
+spectacular|adj.壯觀的 n.壯觀的場面
+spectator|n.觀眾
+spectrum|n.光譜；範圍
+speculate|v.推測；投機
+speech|n.演講；言語
+speed|n.速度 v.加速；超速
+spell|v.拼字；招致 n.咒語；一段時間
+spelling|n.拼字；拼法
+spend|v.花費；度過
+sphere|n.球體；範圍；領域
+spice|n.香料 v.加香料
+spicy|adj.辛辣的
+spider|n.蜘蛛
+spill|n.溢出 v.灑出；溢出
+spin|n.旋轉 v.旋轉；紡紗
+spinach|n.菠菜
+spine|n.脊椎；刺
+spiral|n.螺旋；不斷上升或下降 adj.螺旋形的 v.盤旋；急劇上升或下降
+spirit|n.精神；心情；靈魂；烈酒
+spiritual|adj.精神的；心靈的
+spit|n.口水 v.吐口水
+spite|n.惡意；儘管（in spite of）
+splash|n.濺潑聲 v.濺；潑
+splendid|adj.壯麗的；極好的
+splendor|n.壯麗；光輝
+split|n.裂縫；分裂 v.分裂；分攤
+spoil|v.寵壞；破壞；腐壞
+spokesperson|n.發言人
+spokesman|n.男發言人
+spokeswoman|n.女發言人
+sponge|n.海綿 v.用海綿擦；白吃白喝
+sponsor|n.贊助者；保證人 v.贊助
+sponsorship|n.贊助
+spontaneous|adj.自發的；自然的
+spoon|n.湯匙
+sport|n.運動 v.炫耀地穿戴
+sportsmanship|n.運動家精神
+spot|n.斑點；地點 v.發現；認出
+spotlight|n.聚光燈；公眾注意 v.使突出
+spouse|n.配偶
+spray|n.噴霧 v.噴灑
+spread|n.散布；蔓延 v.散布；展開；塗
+spring|n.春天；泉；彈簧 v.跳；突然出現
+sprinkle|n.少量 v.灑；撒
+spur|n.激勵；馬刺 v.激勵；鞭策
+spy|n.間諜 v.暗中監視；發現
+squad|n.小隊；班
+square|n.正方形；廣場；平方 adj.正方形的；平方的
+squash|n.南瓜類；壁球 v.壓扁
+squat|n.蹲 v.蹲坐 adj.矮胖的
+squeeze|n.擠 v.擠；壓榨
+squirrel|n.松鼠
+stab|n.刺傷 v.刺；戳
+stability|n.穩定
+stabilize|v.使穩定
+stable|adj.穩定的
+stack|n.一疊 v.堆疊
+stadium|n.體育場
+staff|n.全體職員 v.配置人員
+stage|n.舞台；階段 v.上演；舉辦
+stagger|n.蹣跚 v.蹣跚；使震驚；錯開
+stain|n.污漬 v.弄髒；染色
+stair|n.樓梯
+stake|n.樁；賭注；利害關係 v.押注
+stale|adj.不新鮮的；陳腐的
+stall|n.攤位；畜欄 v.熄火；拖延
+stamp|n.郵票；印章 v.蓋章；跺腳
+stance|n.立場；姿勢
+stand|n.攤子；立場；台 v.站；忍受；位於
+standard|n.標準 adj.標準的
+staple|n.主食；釘書針 v.用釘書機釘
+star|n.星星；明星 v.主演
+stare|n.凝視 v.凝視
+start|n.開始 v.開始；發動
+startle|v.使嚇一跳
+starvation|n.飢餓；餓死
+starve|v.挨餓；餓死
+state|n.狀態；州；國家 v.陳述
+statement|n.聲明；陳述
+statesman|n.政治家
+station|n.車站；站；電台
+stationary|adj.靜止的；固定的
+stationery|n.文具
+statistic|n.統計數值
+statistics|n.統計；統計學
+statistical|adj.統計的
+statue|n.雕像
+stature|n.身高；聲望
+status|n.地位；狀態
+statute|n.法令；條例
+stay|n.停留 v.停留；保持
+steady|adj.穩定的；持續的 v.使穩定 adv.穩固地 n.固定的情人
+steak|n.牛排
+steal|v.偷
+steam|n.蒸氣 v.蒸；冒蒸氣
+steel|n.鋼 v.使堅強
+steep|adj.陡峭的；急劇的
+steer|n.閹牛 v.駕駛；引導
+stem|n.莖 v.起源於；阻止
+step|n.步；台階；步驟 v.踏；走
+stepchild|n.繼子；繼女
+stepfather|n.繼父
+stepmother|n.繼母
+stereo|n.立體音響
+stereotype|n.刻板印象 v.對…有刻板印象
+stew|n.燉菜 v.燉
+stick|n.棍子 v.黏貼；刺；堅持（stick to）
+sticky|adj.黏的；棘手的
+stiff|adj.僵硬的；嚴厲的
+still|adj.靜止的 adv.仍然；更
+stimulate|v.刺激；激勵
+stimulation|n.刺激；激勵
+stimulus|n.刺激；刺激物
+sting|n.螫傷；刺痛 v.叮；螫；刺痛
+stingy|adj.小氣的
+stink|n.惡臭 v.發出惡臭
+stir|n.騷動；攪拌 v.攪拌；激起
+stitch|n.一針；縫線 v.縫
+stock|n.股票；存貨；庫存
+stocking|n.長襪
+stockings|n.長襪（一雙）
+stomach|n.胃；腹部
+stomachache|n.胃痛
+stone|n.石頭 v.用石頭砸
+stool|n.凳子
+stop|n.停止；車站 v.停止；阻止
+storage|n.儲存；倉庫
+store|n.商店；儲存 v.儲存
+storm|n.暴風雨 v.猛攻；怒氣沖沖地走
+stormy|adj.暴風雨的；激烈的
+story|n.故事；樓層
+stove|n.爐子
+straight|adj.直的；連續的 adv.直接地；筆直地 n.直線
+straighten|v.弄直；整頓
+straightforward|adj.直率的；簡單的
+strain|n.壓力；拉傷 v.拉傷；使緊繃；過濾
+strait|n.海峽
+strand|n.一縷；一股 v.使擱淺；使困住
+strange|adj.奇怪的；陌生的
+stranger|n.陌生人
+strangle|v.勒死；扼殺
+strap|n.帶子 v.用帶子綁住
+strategic|adj.戰略的；策略性的
+strategy|n.策略；戰略
+straw|n.稻草；吸管
+strawberry|n.草莓
+stray|adj.走失的；零星的 n.流浪動物 v.走失；偏離
+stream|n.溪流；一連串 v.流動；串流
+street|n.街道
+strength|n.力量；強項
+strengthen|v.加強
+stress|n.壓力；強調；重音 v.強調
+stretch|n.伸展；一段（時間、路程） v.伸展；延伸
+strict|adj.嚴格的
+stride|n.大步；進展 v.大步走
+strike|n.罷工；打擊 v.打；撞；罷工；突然想到
+striking|adj.顯著的；引人注目的
+string|n.線；弦；一串
+strip|n.條；帶 v.剝去；脫光
+stripe|n.條紋
+strive|v.努力；奮鬥
+stroke|n.中風；一擊；筆畫 v.撫摸
+stroll|n.散步 v.散步；閒逛
+strong|adj.強壯的；堅固的；強烈的
+structural|adj.結構的
+structure|n.結構；建築物
+struggle|n.奮鬥；掙扎 v.奮鬥；掙扎
+stubborn|adj.頑固的；倔強的
+student|n.學生
+studio|n.工作室；攝影棚
+study|n.研究；書房 v.讀書；研究
+stuff|n.東西；材料 v.塞滿
+stumble|n.絆倒 v.絆倒；結巴；偶然發現
+stun|v.使震驚；使昏迷
+stupid|adj.愚蠢的
+sturdy|adj.堅固的；健壯的
+stutter|n.口吃 v.結巴
+style|n.風格；款式 v.設計
+stylish|adj.時髦的
+subject|n.主題；科目；主詞；受試者
+subjective|adj.主觀的 n.主格
+submarine|n.潛水艇 adj.海底的
+submit|v.提交；屈服
+subordinate|adj.次要的；下級的 n.部屬 v.使從屬
+subscribe|v.訂閱；捐款；同意
+subscription|n.訂閱；訂費
+subsequent|adj.隨後的
+subsidize|v.補助
+subsidy|n.補助金
+substance|n.物質；實質；要旨
+substantial|adj.大量的；實質的
+substitute|n.代替品；代課老師 v.代替
+subtle|adj.微妙的；細微的
+subtract|v.減去
+suburb|n.郊區
+suburban|adj.郊區的
+subway|n.地下鐵
+underground|n.地下鐵 adj.地下的
+metro|n.捷運；地鐵
+succeed|v.成功；繼承
+success|n.成功；成功的人或事
+successful|adj.成功的
+succession|n.連續；繼承
+successive|adj.連續的
+successor|n.繼承者；後繼者
+such|adj.這樣的；如此的
+suck|n.吸 v.吸；吸吮
+sudden|adj.突然的 n.突然（all of a sudden）
+sue|v.控告
+suffer|v.受苦；遭受；罹患
+sufficient|adj.足夠的
+suffocate|v.窒息；使窒息
+sugar|n.糖
+suggest|v.建議；暗示
+suggestion|n.建議；暗示
+suicide|n.自殺
+suit|n.西裝；訴訟 v.適合；配
+suitable|adj.適合的
+suitcase|n.手提箱；行李箱
+suite|n.套房；組曲；一套
+sum|n.總數；金額 v.總結（sum up）
+summarize|v.總結；摘要
+summary|n.摘要；總結
+summit|n.頂峰；高峰會
+summon|v.召喚；鼓起（勇氣）
+sun|n.太陽；陽光 v.曬太陽
+sunny|adj.陽光充足的；開朗的
+super|adj.極好的 adv.非常
+superb|adj.極好的；卓越的
+superficial|adj.表面的；膚淺的
+superintendent|n.主管；督學
+superior|adj.較好的；上級的 n.上司
+superiority|n.優越
+supermarket|n.超級市場
+superstition|n.迷信
+superstitious|adj.迷信的
+supervise|v.監督；管理
+supervision|n.監督；管理
+supervisor|n.主管；監督人
+supper|n.晚餐
+supplement|n.補充；增刊；補給品 v.補充
+supply|n.供應；供給 v.供應
+support|n.支持；支撐 v.支持；支撐；扶養
+suppose|v.假定；認為；應該（be supposed to）
+supposedly|adv.據說；照理說
+suppress|n.鎮壓 v.壓抑；鎮壓
+supreme|adj.最高的；至上的
+sure|adj.確定的 adv.當然
+surf|v.衝浪；上網瀏覽
+surface|n.表面 v.浮出水面；顯露
+surge|n.激增；湧動 v.激增；湧動
+surgeon|n.外科醫生
+surgery|n.外科手術
+surgical|adj.外科的；手術的
+surname|n.姓
+surpass|v.超越；勝過
+surplus|n.過剩；盈餘 adj.過剩的
+surprise|n.驚喜；驚訝 v.使驚訝
+surprised|adj.感到驚訝的
+surrender|n.投降 v.投降；放棄
+surround|v.包圍；圍繞
+surroundings|n.環境
+surveillance|n.監視
+survey|n.調查；民調 v.調查；俯瞰
+survival|n.存活；倖存
+survive|v.存活；倖存；比…活得久
+survivor|n.倖存者
+suspect|n.嫌疑犯 v.懷疑 adj.可疑的
+suspend|v.暫停；懸掛；停職
+suspense|n.懸疑；擔心
+suspension|n.暫停；懸掛；停學
+suspicion|n.懷疑；嫌疑
+suspicious|adj.可疑的；懷疑的
+sustain|v.維持；支撐；遭受
+sustainable|adj.永續的；可持續的
+swallow|n.燕子；吞嚥 v.吞嚥；輕信
+swamp|n.沼澤 v.淹沒；使應接不暇
+swan|n.天鵝
+swap|n.交換 v.交換
+swarm|n.一大群 v.蜂擁
+sway|n.搖擺；影響 v.搖擺；影響
+swear|v.發誓；咒罵
+sweat|n.汗 v.流汗
+sweater|n.毛衣
+sweep|v.掃；橫掃
+sweet|adj.甜的；可愛的
+swell|n.腫脹；浪濤 v.膨脹；腫起
+swift|adj.迅速的
+swim|n.游泳 v.游泳
+swimsuit|n.泳衣
+swing|n.鞦韆；擺動 v.搖擺；揮動
+switch|n.開關；轉換 v.切換；交換
+sword|n.劍
+syllable|n.音節
+symbol|n.象徵；符號
+symbolic|adj.象徵性的
+symbolize|v.象徵
+symmetry|n.對稱
+sympathetic|adj.同情的；贊同的
+sympathize|v.同情；支持
+sympathy|n.同情；贊同
+symphony|n.交響樂
+symptom|n.症狀；徵兆
+syndrome|n.症候群
+synonym|n.同義字
+synthetic|adj.合成的；人造的 n.合成物
+syrup|n.糖漿
+system|n.系統；制度
+systematic|adj.有系統的
+table|n.桌子；表格
+tablet|n.藥片；平板電腦；碑
+tackle|v.處理；擒抱
+tactic|n.戰術；策略
+tactics|n.戰術；策略
+tag|n.標籤 v.加標籤；尾隨
+tail|n.尾巴
+tailor|n.裁縫師 v.量身訂做
+take|v.拿；花費；搭乘；接受
+tale|n.故事
+talent|n.天分；人才
+talk|n.談話；演講 v.說話；談論
+talkative|adj.愛說話的
+tall|adj.高的
+tame|adj.溫馴的；乏味的 v.馴服
+tan|n.曬黑的膚色 v.曬黑 adj.棕褐色的
+tangerine|n.橘子
+tangle|n.糾結；混亂 v.纏結
+tank|n.坦克；油箱；水槽
+tap|n.水龍頭；輕拍 v.輕拍；開發；竊聽
+tape|n.膠帶；錄音帶
+target|n.目標；靶 v.以…為目標
+task|n.任務；工作 v.派給工作
+taste|n.味道；品味；嚐 v.嚐；有…味道
+tasty|adj.美味的
+tax|n.稅 v.課稅；使負擔
+taxicab|n.計程車
+taxi|n.計程車
+cab|n.計程車
+tea|n.茶
+teach|v.教
+teacher|n.老師
+team|n.隊；團隊 v.合作（team up）
+teapot|n.茶壺
+tear|n.眼淚；裂口 v.撕裂；撕破
+tease|v.取笑；捉弄
+technical|adj.技術的；專業的
+technician|n.技術人員；技師
+technique|n.技巧；技術
+technological|adj.科技的
+technology|n.科技；技術
+tedious|adj.冗長乏味的
+teenage|adj.青少年的
+teenager|n.青少年
+teens|n.十幾歲
+telecommunications|n.電信
+telegraph|n.電報 v.打電報
+telephone|n.電話 v.打電話
+phone|n.電話 v.打電話
+telescope|n.望遠鏡
+television|n.電視
+tell|v.告訴；分辨；講述
+teller|n.出納員；講述者
+temper|n.脾氣；情緒
+temperature|n.溫度；體溫
+temple|n.寺廟；太陽穴
+tempo|n.速度；節奏
+temporary|adj.暫時的；臨時的
+tempt|v.引誘；吸引
+temptation|n.誘惑
+tenant|n.房客；佃戶 v.租用
+tend|v.傾向；照顧
+tendency|n.傾向；趨勢
+tender|adj.溫柔的；嫩的；疼痛的
+tennis|n.網球
+tense|adj.緊張的 v.使緊張 n.時態
+tension|n.緊張；張力
+tent|n.帳篷
+tentative|adj.暫定的；試驗性的
+term|n.學期；期限；術語；條件 v.稱為
+terminal|n.航廈；終點站；終端機 adj.末期的；終點的
+terrace|n.陽台；梯田 v.使成梯田
+terrible|adj.可怕的；糟糕的
+terrific|adj.極好的；非常的
+terrify|v.使驚恐
+territory|n.領土；領域
+terror|n.恐怖；驚駭
+terrorism|n.恐怖主義
+terrorist|n.恐怖分子 adj.恐怖主義的
+test|n.測驗；試驗 v.測驗；檢驗
+testify|v.作證；證明
+text|n.文本；課文；簡訊
+textbook|n.教科書
+textile|n.紡織品 adj.紡織的
+texture|n.質地；口感 v.使具有質地
+than|conj.比
+thank|n.感謝（thanks） v.感謝
+thankful|adj.感激的
+that|adj.那個 adv.那麼 pron.那個
+the|art.這個；那個（定冠詞）
+theater|n.戲院；劇場
+theft|n.竊盜
+theme|n.主題
+then|adv.然後；那時 adj.當時的
+theology|n.神學
+theoretical|adj.理論的
+theory|n.理論；學說
+therapist|n.治療師
+therapy|n.治療；療法
+there|adv.那裡 n.那裡
+thereafter|adv.此後
+thereby|adv.因此；藉此
+therefore|adv.因此
+thermometer|n.溫度計
+these|adj.這些 pron.這些
+thesis|n.論文；論點
+they|pron.他們
+them|pron.他們（受格）
+their|pron.他們的
+theirs|pron.他們的（東西）
+themselves|pron.他們自己
+thick|adj.厚的；濃密的；濃稠的
+thief|n.小偷
+thigh|n.大腿
+thin|adj.薄的；瘦的；稀疏的
+thing|n.東西；事情
+think|v.想；認為
+third|adj.第三的 n.三分之一 adv.第三
+thirst|n.口渴；渴望
+thirsty|adj.口渴的；渴望的
+this|adj.這個 adv.這麼 pron.這個
+thorough|adj.徹底的；仔細的
+those|adj.那些 pron.那些
+though|conj.雖然 adv.不過
+thought|n.想法；思考
+thoughtful|adj.體貼的；深思的
+thousand|n.千 adj.一千的
+thread|n.線；脈絡 v.穿線
+threat|n.威脅
+threaten|v.威脅
+threshold|n.門檻；開端
+thrill|n.興奮；刺激 v.使興奮
+thriller|n.驚悚作品
+thrive|v.茁壯；繁榮
+throat|n.喉嚨
+throne|n.王位；寶座
+through|prep.穿過；透過 adv.從頭到尾
+throughout|prep.遍及；在…期間 adv.到處
+throw|n.投擲 v.丟；投擲
+thrust|n.推力；要旨 v.猛推；刺
+thumb|n.拇指 v.翻閱；搭便車
+thunder|n.雷 v.打雷；轟隆響
+thus|adv.因此；如此
+tick|n.滴答聲；勾號 v.滴答響；打勾
+ticket|n.票；罰單
+tickle|n.搔癢 v.搔癢；逗樂
+tide|n.潮汐；潮流
+tidy|adj.整齊的 v.整理
+tie|n.領帶；關係；平手 v.綁；打結；打成平手
+tiger|n.老虎
+tight|adj.緊的；嚴格的 adv.緊緊地
+tighten|v.使變緊；加強
+tile|n.磁磚；瓦 v.鋪磁磚
+till|prep.直到 conj.直到
+tilt|n.傾斜 v.傾斜
+timber|n.木材
+time|n.時間；次數；時代 v.計時；安排時間
+timetable|n.時刻表；時間表
+timid|adj.膽小的；羞怯的
+tin|n.錫；罐頭 v.裝罐
+tiny|adj.極小的
+tip|n.小費；尖端；訣竅 v.給小費；傾斜
+tiptoe|n.腳尖 v.踮著腳走
+tire|n.輪胎 v.使疲倦
+tired|adj.疲倦的；厭倦的
+tiresome|adj.令人厭煩的
+tissue|n.面紙；組織
+title|n.標題；頭銜 v.加標題
+toast|n.吐司；乾杯 v.烤；舉杯祝賀
+tobacco|n.菸草
+today|n.今天 adv.今天；現今
+toe|n.腳趾
+tofu|n.豆腐
+together|adv.一起
+toilet|n.馬桶；廁所
+token|n.代幣；象徵；紀念品
+tolerable|adj.可忍受的
+tolerance|n.容忍；耐受性
+tolerant|adj.寬容的
+tolerate|v.容忍
+toll|n.通行費；傷亡人數 v.鳴鐘
+tomato|n.番茄
+tomb|n.墳墓
+tomorrow|n.明天 adv.明天
+ton|n.噸；許多
+tone|n.語氣；音調；色調
+tongue|n.舌頭；語言
+tonight|n.今晚 adv.今晚
+too|adv.也；太
+tool|n.工具
+tooth|n.牙齒
+toothache|n.牙痛
+toothbrush|n.牙刷
+top|n.頂端 v.超過；位居第一 adj.最高的
+topic|n.主題；話題
+torch|n.火炬；手電筒 v.放火燒
+torment|n.痛苦 v.折磨
+tornado|n.龍捲風
+torrent|n.急流；洪流
+tortoise|n.陸龜
+torture|n.折磨；酷刑 v.折磨；拷打
+toss|n.投擲 v.拋；擲
+total|n.總數 adj.總的；完全的 v.總計
+touch|n.觸摸；聯繫；少許 v.觸摸；感動
+tough|adj.困難的；堅強的；強硬的
+tour|n.旅遊；巡迴 v.遊覽；巡迴
+tourism|n.觀光業
+tourist|n.觀光客
+tournament|n.錦標賽；比賽
+tow|n.拖 v.拖；拖吊
+toward|prep.朝向；對於
+towards|prep.朝向；對於
+towel|n.毛巾 v.用毛巾擦
+tower|n.塔
+town|n.城鎮
+toxic|adj.有毒的
+toy|n.玩具
+trace|n.痕跡；少量 v.追蹤；追溯；描繪
+track|n.軌道；跑道；足跡；曲目 v.追蹤
+trade|n.貿易；行業 v.交易；交換
+trademark|n.商標；特徵
+trader|n.商人；交易員
+tradition|n.傳統
+traditional|adj.傳統的
+traffic|n.交通；（非法）交易 v.非法買賣
+tragedy|n.悲劇
+tragic|adj.悲劇的；悲慘的
+trail|n.小徑；蹤跡 v.拖；跟蹤；落後
+train|n.火車 v.訓練
+trait|n.特徵；特質
+traitor|n.叛徒
+transaction|n.交易；處理
+transcript|n.成績單；文字紀錄
+transfer|n.轉移；轉學；轉乘 v.轉移；轉學；轉帳；轉乘
+transform|v.轉變；改造
+transformation|n.轉變；改造
+transit|n.運輸；過境 v.通過
+transition|n.轉變；過渡
+translate|v.翻譯
+translation|n.翻譯；譯文
+translator|n.翻譯者
+transmission|n.傳送；傳播；變速器
+transmit|v.傳送；傳播
+transparent|adj.透明的；顯而易見的
+transplant|n.移植 v.移植
+transport|n.運輸 v.運輸；運送
+transportation|n.運輸；交通工具
+trap|n.陷阱 v.困住；誘捕
+trash|n.垃圾 v.丟棄；破壞
+trauma|n.創傷
+travel|n.旅行 v.旅行；行進
+traveler|n.旅客
+tray|n.托盤
+treasure|n.寶藏；寶物 v.珍惜
+treasury|n.國庫；財政部
+treat|v.對待；治療；請客
+treatment|n.治療；對待
+treaty|n.條約
+tree|n.樹
+trek|n.艱苦跋涉 v.跋涉
+tremble|n.顫抖 v.顫抖
+tremendous|adj.巨大的；極好的
+trend|n.趨勢；潮流
+trial|n.審判；試驗；考驗
+triangle|n.三角形
+tribal|adj.部落的
+tribe|n.部落
+tribute|n.致敬；貢品
+trick|n.詭計；把戲；訣竅 v.欺騙
+tricky|adj.棘手的；狡猾的
+trifle|n.瑣事；少量 v.輕視（trifle with）
+trigger|n.扳機；起因 v.引發
+trillion|n.兆
+trim|n.修剪 v.修剪；削減 adj.整齊的；苗條的
+trip|n.旅行 v.絆倒
+triple|adj.三倍的 n.三倍 v.使增至三倍
+triumph|n.勝利；成功 v.獲勝
+trivial|adj.瑣碎的；不重要的
+troop|n.軍隊；一群
+trophy|n.獎盃；戰利品
+tropic|n.回歸線（the tropics 熱帶） adj.熱帶的
+tropical|adj.熱帶的
+trouble|n.麻煩；困難 v.使煩惱；麻煩
+troublesome|adj.麻煩的
+trout|n.鱒魚
+truck|n.卡車
+true|adj.真的；真實的 adv.真實地
+trumpet|n.小喇叭
+trunk|n.樹幹；後車廂；象鼻；大皮箱
+trust|n.信任；信託 v.信任
+trustee|n.受託人；董事
+truth|n.真相；事實
+truthful|adj.誠實的；真實的
+try|n.嘗試 v.嘗試；努力；審判
+tub|n.浴缸；桶
+tube|n.管子；地鐵（英）
+tuck|n.縫褶 v.塞進；把…藏起
+tug|n.拉；拖船 v.用力拉
+tuition|n.學費；教學
+tumble|n.跌倒；暴跌 v.跌倒；暴跌
+tumor|n.腫瘤
+tuna|n.鮪魚
+tune|n.曲調；旋律 v.調音；調頻道
+tunnel|n.隧道 v.挖隧道
+turmoil|n.騷動；混亂
+turn|n.轉彎；輪流 v.轉動；轉向；變成
+turtle|n.海龜
+tutor|n.家教；導師 v.當家教
+twice|adv.兩次；兩倍
+twig|n.細枝
+twilight|n.黃昏；暮光
+twin|n.雙胞胎之一
+twinkle|n.閃爍 v.閃爍
+twist|n.扭轉；轉折 v.扭轉；扭傷；曲解
+type|n.類型 v.打字
+typhoon|n.颱風
+typical|adj.典型的
+ugly|adj.醜陋的
+ultimate|adj.最終的；極致的 n.極致
+umbrella|n.雨傘
+unanimous|adj.一致同意的
+uncle|n.叔叔；伯伯；舅舅
+unconditional|adj.無條件的
+uncover|v.揭露；揭開
+under|prep.在…之下；少於 adv.在下面
+underestimate|n.低估 v.低估
+undergo|v.經歷；承受
+undergraduate|n.大學生
+underline|n.底線 v.劃底線；強調
+underlying|adj.潛在的；根本的
+undermine|v.破壞；削弱
+underneath|prep.在…下面 adv.在下面 n.底部
+underpass|n.地下道
+understand|v.了解；理解
+undertake|v.承擔；從事
+underway|adv.進行中
+underwear|n.內衣
+undo|v.解開；取消；復原
+undoubtedly|adv.無疑地
+unemployment|n.失業；失業率
+unfold|v.展開；逐漸展現
+unification|n.統一
+uniform|n.制服 adj.一致的
+unify|v.統一；使一致
+union|n.聯盟；工會；結合
+unique|adj.獨特的；唯一的
+unit|n.單位；單元
+unite|v.團結；聯合
+unity|n.團結；統一
+universal|adj.普遍的；全世界的
+universe|n.宇宙
+university|n.大學
+unless|conj.除非
+unlock|v.開鎖；解開
+unprecedented|adj.史無前例的
+until|prep.直到 conj.直到
+unveil|v.揭幕；公開
+update|n.更新 v.更新
+upgrade|n.升級 v.升級
+upload|v.上傳
+upon|prep.在…之上；一…就
+upper|adj.上面的；較高的
+upright|adj.直立的；正直的 adv.直立地 n.直立物
+uprising|n.起義；暴動
+upset|adj.難過的；不舒服的 v.使難過；打翻；打亂 n.意外的失敗
+upstairs|adv.在樓上 adj.樓上的 n.樓上
+upward|adj.向上的
+upwards|adv.向上地
+urban|adj.都市的
+urge|n.衝動 v.催促；力勸
+urgency|n.緊急
+urgent|adj.緊急的
+usage|n.用法；使用量
+use|n.用途；使用 v.使用
+used|adj.用過的；二手的；習慣的（be used to）
+useful|adj.有用的
+user|n.使用者
+usher|n.引座員 v.引領
+usual|adj.平常的；通常的
+usually|adv.通常
+utensil|n.器具；餐具
+utility|n.公用事業；效用
+utilize|v.利用
+utter|v.發出（聲音）；說 adj.完全的
+vacancy|n.空房；職缺
+vacant|adj.空的；空缺的；茫然的
+vacation|n.假期 v.度假
+vaccine|n.疫苗
+vacuum|n.真空；吸塵器 v.吸塵
+vague|adj.模糊的；含糊的
+vain|adj.徒勞的；自負的
+valid|adj.有效的；合理的
+valley|n.山谷
+valuable|adj.貴重的；有價值的
+value|n.價值；價值觀 v.重視；評價
+van|n.廂型車
+vanilla|n.香草
+vanish|v.消失
+vanity|n.虛榮；自負
+vapor|n.蒸氣
+variable|n.變數 adj.多變的
+variation|n.變化；變異
+variety|n.多樣性；種類
+various|adj.各種的
+vary|v.不同；變化
+vase|n.花瓶
+vast|adj.廣大的；大量的
+vegetable|n.蔬菜
+vegetarian|n.素食者
+vehicle|n.車輛；工具
+veil|n.面紗；遮蔽物 v.遮蔽；掩飾
+vein|n.靜脈；葉脈；紋理
+velvet|n.天鵝絨 adj.天鵝絨的；柔軟的
+vendor|n.小販；供應商
+venture|n.冒險；投機事業 v.冒險
+venue|n.場地；地點
+verbal|adj.口頭的；言語的；動詞的 n.動狀詞
+verdict|n.判決；裁定
+versatile|adj.多才多藝的；多功能的
+verse|n.詩；詩句；韻文
+version|n.版本；說法
+versus|prep.對抗；與…相對
+vertical|adj.垂直的 n.垂直線
+very|adv.非常 adj.正是那個
+vessel|n.船；容器；血管
+vest|n.背心
+veteran|n.老兵；老手
+veterinarian|n.獸醫
+vet|n.獸醫；老兵（口語）
+veto|n.否決權 v.否決
+via|prep.經由；透過
+viable|adj.可行的
+vibrate|v.震動；振動
+vibration|n.震動
+vice|n.罪惡；惡習 adj.副的
+vicious|adj.兇惡的；惡性的
+victim|n.受害者；犧牲者
+victor|n.勝利者
+victory|n.勝利
+video|n.影片；錄影 adj.錄影的 v.錄影
+view|n.景色；觀點 v.觀看；看待
+viewer|n.觀眾；觀看者
+viewpoint|n.觀點
+vigor|n.活力；精力
+vigorous|adj.精力充沛的；強而有力的
+villa|n.別墅
+village|n.村莊
+villain|n.壞人；反派角色
+vine|n.藤蔓；葡萄藤
+vinegar|n.醋
+vineyard|n.葡萄園
+violate|v.違反；侵犯
+violation|n.違反；侵犯
+violence|n.暴力
+violent|adj.暴力的；猛烈的
+violet|n.紫羅蘭；紫色 adj.紫色的
+violin|n.小提琴
+violinist|n.小提琴家
+virgin|n.處女 adj.原始的；未開發的
+virtual|adj.虛擬的；實際上的
+virtue|n.美德；優點
+virus|n.病毒
+visa|n.簽證
+visible|adj.看得見的
+vision|n.視力；遠見；願景
+visit|n.拜訪 v.拜訪；參觀
+visitor|n.訪客；遊客
+visual|adj.視覺的
+vital|adj.重要的；生命的
+vitality|n.活力；生命力
+vitamin|n.維他命
+vivid|adj.生動的；鮮明的
+vocabulary|n.字彙；詞彙
+vocal|adj.聲音的；直言的 n.主唱
+vocation|n.職業；使命感
+vocational|adj.職業的
+voice|n.聲音；意見
+volcano|n.火山
+volleyball|n.排球
+volume|n.音量；體積；冊
+voluntary|adj.自願的；義務的
+volunteer|n.志工；自願者 v.自願
+vomit|n.嘔吐物 v.嘔吐
+vote|n.投票；選票 v.投票
+voter|n.選民
+voucher|n.代金券；收據
+vow|n.誓言 v.發誓
+vowel|n.母音
+voyage|n.航行；旅程 v.航行
+vulnerable|adj.脆弱的；易受傷害的
+wag|n.搖擺 v.搖（尾巴）
+wage|n.工資
+wages|n.工資
+wagon|n.四輪馬車；貨車
+waist|n.腰
+wait|n.等待 v.等待
+waiter|n.服務生
+waitress|n.女服務生
+wake|v.醒來；叫醒
+waken|v.喚醒；醒來
+walk|n.散步；步行 v.走路；散步；遛（狗）
+wall|n.牆
+wallet|n.皮夾
+walnut|n.核桃
+wander|n.漫步 v.閒逛；徘徊；走神
+want|n.需要；缺乏 v.想要
+war|n.戰爭
+ward|n.病房；受監護人 v.避開（ward off）
+wardrobe|n.衣櫥；全部衣服
+warehouse|n.倉庫 v.存入倉庫
+warm|adj.溫暖的；熱情的 v.使溫暖
+warmth|n.溫暖；熱情
+warn|v.警告；提醒
+warrant|n.授權令；搜索票
+warranty|n.保固；保證書
+warrior|n.戰士；勇士
+wary|adj.小心的；警惕的
+wash|n.洗 v.洗
+waste|n.浪費；廢棄物 v.浪費
+watch|n.手錶；看守 v.觀看；注意
+water|n.水 v.澆水
+waterfall|n.瀑布
+watermelon|n.西瓜
+waterproof|adj.防水的 v.使防水
+wave|n.波浪；揮手；浪潮 v.揮手；飄揚
+wax|n.蠟 v.打蠟
+way|n.路；方法；方向
+our|pron.我們的
+ours|pron.我們的（東西）
+ourselves|pron.我們自己
+weak|adj.虛弱的；弱的
+weaken|v.削弱；變弱
+wealth|n.財富
+wealthy|adj.富有的
+weapon|n.武器
+wear|v.穿；戴；磨損
+weary|adj.疲倦的；厭倦的 v.使疲倦
+weather|n.天氣 v.平安度過
+weave|n.編織法 v.編織
+web|n.網；網路；蜘蛛網
+website|n.網站
+wed|v.結婚
+wedding|n.婚禮
+weed|n.雜草 v.除草
+week|n.星期；週
+weekday|n.平日
+weekend|n.週末 v.度週末
+weekly|adj.每週的 adv.每週 n.週刊
+weep|v.哭泣
+weigh|v.秤重；重達；權衡
+weight|n.重量；體重；負擔
+weird|adj.奇怪的
+welcome|n.歡迎 v.歡迎 adj.受歡迎的
+welfare|n.福利；幸福
+well|adv.很好地 adj.健康的 n.井
+west|n.西方 adj.西方的 adv.向西
+western|adj.西方的 n.西部片
+wet|adj.濕的 v.弄濕
+whale|n.鯨魚
+wharf|n.碼頭 v.停泊
+what|pron.什麼 adj.什麼的
+whatever|pron.無論什麼 adj.任何的
+whatsoever|adj.（用於否定）任何；絲毫
+wheat|n.小麥
+wheel|n.輪子；方向盤
+wheelchair|n.輪椅
+when|adv.何時 conj.當…時候
+whenever|conj.無論何時；每當
+where|adv.哪裡 conj.在…地方 n.地點
+whereabouts|n.下落 adv.在哪裡
+whereas|conj.然而；反之
+wherever|conj.無論哪裡
+whether|conj.是否；不論
+which|pron.哪一個 adj.哪一個的
+while|conj.當…時；然而 n.一會兒 v.消磨（時間）
+whine|n.哀鳴；抱怨 v.哀鳴；發牢騷
+whip|n.鞭子 v.鞭打；攪打
+whiskey|n.威士忌
+whisky|n.威士忌
+whisper|n.低語 v.低聲說
+whistle|n.哨子；口哨聲 v.吹口哨
+white|adj.白色的 n.白色
+who|pron.誰
+whoever|pron.無論誰
+whole|adj.整個的；全部的 n.整體
+wholesale|n.批發 v.批發 adj.批發的；大規模的 adv.以批發方式
+wholesome|adj.有益健康的；健全的
+whom|pron.誰（受格）
+whose|pron.誰的
+why|adv.為什麼 n.原因
+wicked|adj.邪惡的；淘氣的
+wide|adj.寬的；廣泛的 adv.廣泛地；張大地
+widen|v.加寬；擴大
+widespread|adj.普遍的；廣泛的
+widow|n.寡婦
+widower|n.鰥夫
+width|n.寬度
+wife|n.妻子
+wig|n.假髮
+wild|adj.野生的；狂野的 adv.野生地 n.荒野
+wilderness|n.荒野
+wildlife|n.野生動物
+will|n.意志；遺囑 aux.將
+willing|adj.願意的
+win|n.勝利 v.贏；獲得
+wind|n.風 v.纏繞；上發條；蜿蜒
+window|n.窗戶
+windshield|n.擋風玻璃
+windy|adj.多風的
+wine|n.葡萄酒
+wing|n.翅膀；機翼；側翼
+wink|n.眨眼 v.眨眼示意
+wipe|n.擦拭 v.擦；抹去
+wire|n.電線；金屬線
+wisdom|n.智慧
+wise|adj.有智慧的；明智的
+wish|n.願望 v.希望；祝福
+wit|n.機智；風趣的人
+witch|n.女巫
+wizard|n.巫師；奇才
+with|prep.和；用；有
+withdraw|v.撤回；提款；退出
+wither|v.枯萎；凋謝
+withhold|v.保留；扣留
+within|prep.在…之內
+without|prep.沒有
+witness|n.目擊者；證人 v.目擊；見證
+witty|adj.機智的；風趣的
+woe|n.悲哀；困境
+wolf|n.狼
+woman|n.女人
+wonder|n.奇蹟；驚奇 v.想知道；感到驚奇
+wonderful|adj.極好的；奇妙的
+wood|n.木頭
+woods|n.樹林
+wooden|adj.木製的；呆板的
+woodpecker|n.啄木鳥
+wool|n.羊毛
+word|n.字；話；消息
+work|n.工作；作品 v.工作；運作；有效
+workbook|n.習作本
+worker|n.工人；員工
+workforce|n.勞動力；全體員工
+workout|n.運動；鍛鍊
+workplace|n.工作場所
+workshop|n.工作坊；研討會；工作室
+world|n.世界
+worm|n.蟲 v.蠕動前進
+worry|n.擔心 v.擔心
+worse|adj.更差的 adv.更糟 n.更壞的事
+worship|n.崇拜；禮拜 v.崇拜
+worst|adj.最差的 adv.最糟 n.最壞的情況
+worth|adj.值得的；價值…的 n.價值
+worthwhile|adj.值得做的
+worthy|adj.值得的；配得上的
+wound|n.傷口 v.使受傷
+wrap|n.包裝紙；披肩 v.包；裹
+wreck|n.殘骸；失事 v.破壞；使失事
+wrestle|n.摔角 v.摔角；搏鬥
+wrinkle|n.皺紋 v.起皺
+wrist|n.手腕
+write|v.寫
+writer|n.作家
+wrong|adj.錯誤的 n.錯誤；壞事 v.冤枉 adv.錯誤地
+yacht|n.遊艇 v.駕遊艇
+yam|n.番薯；山藥
+yard|n.院子；碼
+yawn|n.哈欠 v.打哈欠
+year|n.年
+yearly|adj.每年的 adv.每年
+yearn|v.渴望
+yell|n.叫喊 v.大叫
+yellow|adj.黃色的 n.黃色 v.變黃
+yes|adv.是 n.同意
+yeah|adv.是（口語）
+yesterday|n.昨天 adv.昨天
+yet|adv.還；尚未 conj.然而
+yield|n.產量 v.產生；讓步；屈服
+yoga|n.瑜伽
+yogurt|n.優格
+yolk|n.蛋黃
+you|pron.你；你們
+your|pron.你的；你們的
+yours|pron.你的（東西）
+yourself|pron.你自己
+yourselves|pron.你們自己
+young|adj.年輕的 n.年輕人；幼崽
+youngster|n.年輕人；小孩
+youth|n.青春；青年
+youthful|adj.年輕的；有朝氣的
+zebra|n.斑馬
+zero|n.零
+zipper|n.拉鍊 v.拉上拉鍊
+zone|n.區域 v.劃分區域
+zoo|n.動物園
+zoom|n.急速上升；變焦 v.急速移動；放大縮小

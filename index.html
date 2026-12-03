@@ -1,0 +1,7579 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字母麻將</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, tactile study-hall game — a real table you sit at
+   IDEA: a mahjong table: green felt, ivory tiles with jade backs, discard rivers
+   PICTURE: the table itself — opponents' rivers, the letter you can claim, your hand of tiles
+   COLOUR/TYPE: felt green + ivory + vermilion vowels + ink consonants + gold wilds; Playfair Display letters, Noto Serif TC
+   LAYOUT: one column ≤760px: header, three opponents, table centre, your words, composer, hand, actions */
+:root{color-scheme:light dark;--felt:light-dark(#11634a,#0b4a37);--felt2:light-dark(#0c4f3b,#073627);--bg:light-dark(#0e5641,#052a1f);
+--ivory:#f8f2e2;--ivory2:#e8dcc0;--jade:#2f8f6c;--ink:#1c2740;--red:#c23022;--gold:#c9961e;--txt:#f3efe2;--mute:light-dark(#cfe3d8,#9fc2b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Noto Serif TC",serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:12px max(3vw,10px) 28px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font:900 26px/1.05 "Noto Serif TC",serif;margin:0;letter-spacing:.02em}
+h1 small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:3px}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:600 15px "Noto Serif TC",serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--txt);cursor:pointer}
+.btn:focus-visible,.tb:focus-visible,.grp:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.btn.pri{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.btn.win{background:var(--red);border-color:var(--red);color:#fff;font-weight:900;font-size:18px;padding:0 22px}
+.btn.dis{background:#f0c64a;border-color:#f0c64a;color:#2a1d00}
+.btn.ghost{background:transparent}
+nav .btn{min-height:40px;padding:0 10px;font-size:14px;white-space:nowrap}
+.table{background:radial-gradient(120% 90% at 50% 40%,var(--felt),var(--felt2));border-radius:18px;padding:12px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),inset 0 0 40px rgba(0,0,0,.25)}
+#opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opp{background:rgba(0,0,0,.16);border-radius:12px;padding:8px;min-height:96px;border:1px solid transparent}
+.opp.on{border-color:#f0c64a}
+.oh{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.oh span{color:var(--mute);font-size:13px}.oh .cnt{margin-left:auto}
+.riv{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+#info{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute);margin:12px 0 6px}
+#msg{text-align:center;font-weight:600;min-height:3em;margin:0 0 8px}
+#claim{background:rgba(0,0,0,.25);border-radius:12px;padding:10px;margin-bottom:10px}
+#claim[hidden]{display:none}
+.crow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#claimBtn{background:#f0c64a;color:#2a1d00;border-color:#f0c64a;font-weight:900;display:inline-flex;align-items:center;gap:8px}
+.track{height:4px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:8px;overflow:hidden}#bar{height:100%;background:#f0c64a;width:0}
+.lab{font-size:13px;color:var(--mute);margin:10px 2px 4px}
+#myriv{display:flex;flex-wrap:wrap;gap:3px;min-height:30px}
+#groups{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.grp{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.45);border-radius:10px;padding:5px 6px;cursor:pointer;color:var(--txt);font:inherit}
+.grp span{font-size:12px;color:var(--mute);margin-left:4px}
+.grp.ex{border-style:solid;border-color:#f0c64a;background:rgba(240,198,74,.14);cursor:default}
+#compRow{display:flex;align-items:center;gap:10px;min-height:76px;background:rgba(0,0,0,.2);border-radius:12px;padding:8px 10px;margin-top:10px}
+#comp{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+#compw{font:800 20px "Playfair Display",serif;letter-spacing:.06em;color:#ffe7a3;white-space:nowrap}
+#hand{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;justify-content:center}
+#acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+em{font-style:normal;font-size:13px;color:var(--mute);align-self:center}
+.tb{background:none;border:0;padding:0;cursor:pointer;border-radius:8px}
+.tl{--w:clamp(38px,11.2vw,50px);position:relative;display:inline-grid;place-items:center;width:var(--w);height:calc(var(--w)*1.3);border-radius:7px;
+background:linear-gradient(170deg,#fffdf6,var(--ivory) 55%,var(--ivory2));box-shadow:0 4px 0 var(--jade),0 6px 8px rgba(0,0,0,.35);
+font:800 calc(var(--w)*.62)/1 "Playfair Display",serif;color:var(--ink);margin-bottom:4px;transition:transform .12s}
+.tl.vw{color:var(--red)}
+.tl.wd{color:var(--gold);background:linear-gradient(170deg,#fffaf0,#f6e7bd)}
+.tl i{position:absolute;right:3px;top:2px;font:900 calc(var(--w)*.22)/1 "Noto Serif TC",serif;color:var(--red);font-style:normal}
+.tl.sm{--w:22px;border-radius:4px;box-shadow:0 2px 0 var(--jade),0 3px 3px rgba(0,0,0,.3);margin-bottom:2px}
+.tl.sm i{display:none}
+.tl.hl{outline:2px solid #f0c64a;outline-offset:1px}
+.tl.nw{box-shadow:0 4px 0 #f0c64a,0 6px 10px rgba(0,0,0,.4)}
+.tl.cl{box-shadow:0 4px 0 #f0c64a,0 0 0 3px #f0c64a}
+.tb:hover .tl{transform:translateY(-3px)}
+.shk{animation:shk .35s}@keyframes shk{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1b1b1b;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;max-width:92vw;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#toast[hidden],#modal[hidden]{display:none}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:20;padding:12px}
+.card{background:var(--ivory);color:var(--ink);border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:18px 18px 20px;position:relative}
+.card h2{font:900 24px/1.15 "Noto Serif TC",serif;margin:0 40px 6px 0}
+.card .sub{margin:0 0 12px;color:#55606e;font-size:15px}
+.card .btn{border-color:#c9bfa6;color:var(--ink);background:#fff}
+.card .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+#mclose{position:absolute;right:10px;top:10px;width:44px;height:44px;padding:0;font-size:22px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wt{width:100%;border-collapse:collapse;font-size:15px}
+.wt td{padding:8px 6px;border-top:1px solid #ddd2b8;vertical-align:top}
+.wt small{color:#77808c}
+.lk{white-space:nowrap;font-size:13px}.lk a{color:#0d5a8c}
+.lv{display:inline-block;font:700 12px/1 system-ui,sans-serif;padding:4px 6px;border-radius:6px;background:#e3dccb;color:#444;white-space:nowrap}
+.xw{display:inline-flex;align-items:center;gap:4px;font:800 13px "Playfair Display",serif;background:var(--ivory);color:var(--ink);border:0;border-radius:6px;padding:3px 6px;margin:4px 4px 0 0;cursor:pointer;min-height:28px}
+.xw .lv{font-size:10px;padding:2px 4px}
+.exr{display:flex;flex-wrap:wrap}
+.grp span .lv{margin-left:2px}
+#compw{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:normal;text-align:right;max-width:55%}
+#compw b{font:800 20px "Playfair Display",serif;letter-spacing:.06em;color:#ffe7a3}
+.pv{font:600 13px "Noto Serif TC",serif;color:var(--txt)}.pv .lv{margin-right:4px}
+.mute{color:var(--mute)!important}
+.sn{margin:2px 0;line-height:1.5}.sn i{font-style:normal;font:700 12px system-ui,sans-serif;color:#7a6a3c;margin-right:6px}
+.wr{border-top:1px solid #ddd2b8;padding:10px 0}.wh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.wh .lk{margin-left:auto}
+.wc .qw{margin:4px 0 8px}.card h3{font:900 17px "Noto Serif TC",serif;margin:18px 0 0}
+.card input[type=search],.card input#nick,.card input#code{font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid #c9bfa6;border-radius:10px;background:#fff;color:#111;min-height:44px;width:100%;max-width:320px}
+.pl{padding-left:1.2em}.pl li{margin:4px 0}
+.room{color:#ffe7a3;font-weight:700}
+#pool{background:rgba(0,0,0,.18);border-radius:12px;padding:6px 10px;margin:0 0 10px}
+#pool summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32px;display:flex;align-items:center}
+#pool .note{color:var(--mute);font-size:12px;margin:6px 0 2px}
+.pg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:6px}
+.pc{display:flex;flex-direction:column;align-items:center;background:var(--ivory);color:var(--ink);border-radius:6px;padding:3px 0;font:700 12px system-ui,sans-serif}
+.pc b{font:800 15px "Playfair Display",serif}.pc.v b{color:var(--red)}.pc.z{opacity:.35}
+.rv{border-top:1px solid #ddd2b8;padding:8px 0}.rvb{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:4px}
+.rest{display:inline-flex;gap:3px;margin-left:6px}
+footer{font-size:12px;color:var(--mute);text-align:center;margin:14px 4px 0;line-height:1.6}
+#status{margin-top:10px;font-size:14px;min-height:1.4em;text-align:center}#status .ok{color:#b9f5c9;font-weight:700}#status .warn{color:#ffd08a;font-weight:700}
+.chip{font:700 12px system-ui,sans-serif;color:#ffe7a3;margin-top:2px}
+.dl{font-style:normal;font:900 11px "Noto Serif TC",serif;background:var(--red);color:#fff;border-radius:4px;padding:1px 4px;margin-left:4px}
+.xw{flex-wrap:wrap}.xw small{flex-basis:100%;font:600 11px "Noto Serif TC",serif;color:#6b5a2e;display:flex;align-items:center;gap:2px;margin-top:2px}
+.tl.xs{--w:15px;border-radius:3px;box-shadow:0 1px 0 var(--jade);margin:0 1px;font-size:10px}.tl.xs i{display:none}
+#log{display:flex;flex-direction:column;gap:2px;align-items:center;font-size:13px;color:#ffe7a3;margin:-4px 0 8px}
+#log .tl.xs{vertical-align:middle}
+.sub.big,.big{font-size:17px;color:var(--ink);font-weight:700}.sub.big .tl{vertical-align:middle}
+.hand-show{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px;padding:10px;background:#0f4f3c;border-radius:12px}
+.hw{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.hwl{color:#ffe7a3;font:700 12px "Noto Serif TC",serif;margin-left:6px}
+.tl.md{--w:30px;border-radius:5px;box-shadow:0 3px 0 var(--jade);margin-bottom:3px}.tl.md i{display:none}
+.tl.hl{outline:3px solid #f0c64a;outline-offset:1px}
+.st{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}.st th{text-align:left;font-size:12px;color:#6b6250;padding:4px 6px}.st td{padding:6px;border-top:1px solid #ddd2b8;font-variant-numeric:tabular-nums}.st td:nth-child(n+3){text-align:right}.st th:nth-child(n+3){text-align:right}
+.st tr.me td{font-weight:800;background:#efe6cf}.st .up{color:#1d7a4a}.st .dn{color:var(--red)}
+.card .acts:last-child{position:sticky;bottom:-20px;background:var(--ivory);padding:10px 0 4px;margin-bottom:-4px;border-top:1px solid #ddd2b8}
+.final{margin-top:16px;padding:12px;border:2px solid var(--ink);border-radius:12px}.final h3{margin-top:0}
+.lv.es{outline:1px dashed #8a7f66;outline-offset:-1px}.lv.l3{background:#d6ebdf;color:#155c3d}.lv.l4{background:#d4e4f3;color:#164a7a}.lv.l5{background:#efdcf3;color:#6a2a7d}.lv.l6{background:#f6d6cf;color:#8d2312}
+.sc{border-collapse:collapse;margin:4px 0 14px;min-width:220px}.sc td{padding:4px 10px 4px 0}.sc td+td{text-align:right;font-variant-numeric:tabular-nums}
+.sc .tot td{border-top:2px solid var(--ink);font-weight:900;padding-top:8px}
+.okm{color:#1d7a4a;font-weight:700}.badm{color:var(--red);font-size:13px}
+.qw{font:800 40px/1.1 "Playfair Display",serif;text-align:center;margin:10px 0 16px;letter-spacing:.04em}.qw small{display:block;font:600 15px "Noto Serif TC";color:#77808c}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt.ok{background:#1d7a4a!important;color:#fff!important;border-color:#1d7a4a!important}.opt.bad{background:var(--red)!important;color:#fff!important}
+.abc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.abc .btn{font:800 20px "Playfair Display",serif;padding:0}
+.rl{padding-left:1.2em;margin:0}.rl li{margin-bottom:8px}
+.note{font-size:14px;color:#55606e}
+.card pre{background:#efe6cf;padding:10px;border-radius:8px;font-size:13px;overflow-x:auto}
+textarea{width:100%;font:16px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid #c9bfa6;padding:10px;background:#fff;color:#111}
+.file{display:block;margin-top:8px;font-size:14px}.file input{font-size:14px;margin-top:4px;max-width:100%}
+.fld{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.fld span{width:5.5em;font-weight:700}
+@media(max-width:600px){#opps{gap:6px}.opp{padding:6px}.oh{font-size:13px}.tl.sm{--w:19px}h1{font-size:22px}nav{margin-left:0;width:100%;gap:5px}nav .btn{flex:1;padding:0 4px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tl,.shk{transition:none;animation:none}#bar{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>字母麻將<small>學測英文版：把手牌全部拼成單字就胡</small></h1>
+<nav><button class="btn" data-panel="net">對戰</button><button class="btn" data-panel="look">查字</button><button class="btn" data-panel="book">錯題本</button><button class="btn" data-panel="rules">規則</button><button class="btn" data-panel="dict">詞庫</button><button class="btn" data-panel="set">設定</button></nav></header>
+<main class="table">
+<div id="opps"></div>
+<div id="info"></div>
+<details id="pool"></details>
+<p id="msg" aria-live="polite"></p>
+<div id="log"></div>
+<div id="claim" hidden><div class="crow"><button class="btn" id="claimBtn" data-act="take"></button><button class="btn" data-act="pass">過</button></div><div class="track"><div id="bar"></div></div></div>
+<div class="lab">你打出的牌</div><div id="myriv"></div>
+<div class="lab">組好的字</div><div id="groups"></div>
+<div id="status" aria-live="polite"></div>
+<div id="compRow"><div id="comp"></div><div id="compw"></div></div>
+<div id="hand"></div>
+<div id="acts"></div>
+</main>
+<footer>單字等級依據大學入學考試中心《高中英文參考詞彙表（111 學年度起適用）》，僅供非營利學習使用。中文釋義為參考用，請以字典為準。</footer>
+</div>
+<div id="toast" hidden role="status"></div>
+<div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><button class="btn" id="mclose" data-act="close" aria-label="關閉">×</button><div id="mbody"></div></div></div>
+<script type="text/plain" id="wl">
+abandon|4|v
+abbreviate|6|v
+abide|6|v
+ability|1|n
+able|1|a
+abnormal|5|a
+aboard|3|d
+abolish|5|v
+aboriginal|6|na
+abortion|5|n
+abound|6|v
+about|1|d
+above|1|ad
+abroad|1|d
+abrupt|5|a
+absence|2|n
+absent|2|va
+absolute|4|a
+absorb|4|v
+abstract|4|a
+abstraction|6|n
+absurd|5|a
+abundance|6|n
+abundant|5|a
+abuse|5|nv
+academic|4|a
+academy|6|n
+accelerate|5|v
+accent|4|n
+accept|2|v
+acceptable|3|a
+acceptance|4|n
+access|4|nv
+accessible|5|a
+accessory|6|na
+accident|2|n
+accidental|4|a
+acclaim|6|nv
+accommodate|5|v
+accommodation|5|n
+accompany|4|v
+accomplish|4|v
+accomplishment|4|n
+accord|5|nv
+accordance|6|n
+accordingly|6|d
+account|2|nv
+accountable|6|a
+accountant|4|n
+accounting|5|n
+accumulate|6|v
+accumulation|6|n
+accuracy|4|n
+accurate|3|a
+accusation|6|n
+accuse|4|v
+accustom|6|v
+ache|3|nv
+achieve|3|v
+achievement|3|n
+acid|4|na
+acknowledge|5|v
+acknowledgement|5|n
+acne|6|n
+acquaint|5|v
+acquaintance|4|n
+acquire|4|v
+acquisition|5|n
+acre|6|n
+across|1|d
+act|1|nv
+action|1|n
+active|2|a
+activist|5|n
+activity|2|n
+actor|1|n
+actress|1|n
+actual|2|a
+acute|5|a
+adapt|4|v
+adaptation|6|n
+add|1|v
+addict|4|nv
+addiction|6|n
+addition|2|n
+additional|3|a
+address|2|nv
+adequate|4|a
+adjust|4|v
+adjustment|4|n
+administer|6|v
+administrate|6|v
+administration|5|n
+administrative|5|a
+administrator|5|n
+admirable|4|a
+admiral|6|n
+admiration|4|n
+admire|3|v
+admission|4|n
+admit|2|vD
+adolescence|6|n
+adolescent|5|na
+adopt|4|v
+adore|5|v
+adult|2|na
+advance|2|nv
+advanced|3|a
+advantage|3|n
+adventure|3|n
+adverse|5|a
+advertise|3|v
+advertisement|3|n
+advice|2|N
+advise|3|v
+adviser|3|n
+advisor|3|n
+advisory|6|a
+advocate|5|nv
+aesthetic|6|a
+affair|2|n
+affect|2|v
+affection|5|n
+affectionate|6|a
+affiliate|6|n
+affirm|6|v
+afford|3|v
+afraid|1|a
+after|1|d
+afternoon|1|n
+afterward|3|d
+afterwards|3|d
+again|1|d
+against|2|p
+age|1|nv
+agency|4|n
+agenda|5|n
+agent|4|n
+aggression|5|n
+aggressive|4|a
+ago|1|d
+agony|5|n
+agree|1|v
+agreement|1|n
+agreeable|4|a
+agricultural|5|a
+agriculture|3|n
+ahead|2|d
+aid|2|vN
+aim|2|nv
+air|1|N
+aircraft|2|n
+airline|3|n
+airplane|1|n
+plane|1|n
+airport|1|n
+airtight|6|a
+airway|6|n
+aisle|5|n
+alarm|2|nv
+album|2|n
+alcohol|4|n
+alcoholic|5|na
+alert|4|nva
+algebra|6|n
+alien|5|na
+alienate|6|v
+align|6|v
+alike|2|ad
+alive|2|a
+all|1|nad
+allege|6|v
+allergic|5|a
+allergy|5|n
+alley|3|n
+alliance|5|n
+alligator|6|n
+allocate|5|v
+allow|1|v
+allowance|4|n
+ally|5|nv
+almond|3|n
+almost|1|d
+alone|2|ad
+along|1|d
+alongside|5|d
+aloud|2|d
+alphabet|3|n
+already|1|d
+also|1|d
+alter|5|v
+alternate|5|nva
+alternative|4|na
+although|1|p
+altitude|6|n
+altogether|2|d
+aluminum|6|n
+always|1|d
+amateur|4|na
+amaze|3|v
+amazement|3|n
+ambassador|3|n
+ambiguity|6|n
+ambiguous|4|a
+ambition|3|n
+ambitious|4|a
+ambulance|3|n
+amend|5|v
+amid|6|p
+amidst|6|p
+among|2|p
+amount|2|nv
+ample|5|a
+amplify|6|v
+amuse|4|v
+amusement|4|n
+analogy|6|n
+analysis|4|n
+analyst|5|n
+analytical|6|a
+analyze|4|v
+ancestor|4|n
+anchor|6|nv
+ancient|2|a
+and|1|p
+angel|3|n
+anger|2|N
+angle|2|n
+angry|1|a
+animal|1|n
+animate|6|va
+ankle|2|n
+anniversary|4|n
+announce|3|v
+announcement|3|n
+annoy|4|v
+annoyance|6|n
+annual|4|a
+anonymous|5|a
+another|1|a
+answer|1|nv
+ant|1|n
+anthem|6|n
+antibiotic|6|na
+anticipate|5|v
+anticipation|6|n
+antique|5|na
+antonym|6|n
+anxiety|4|n
+anxious|3|a
+any|1|ad
+anybody|1|p
+anyone|1|p
+anyhow|3|d
+anything|1|p
+anytime|2|d
+anyway|2|d
+anywhere|2|d
+anyplace|2|d
+apart|3|d
+apartment|1|n
+ape|2|n
+apologize|3|v
+apology|4|n
+apparent|4|a
+appeal|3|nv
+appear|1|v
+appearance|2|n
+appetite|2|n
+applaud|6|v
+applause|5|n
+apple|1|n
+appliance|5|n
+applicable|6|a
+applicant|4|n
+application|4|n
+apply|2|v
+appoint|4|v
+appointment|4|n
+appreciate|2|v
+appreciation|4|n
+apprentice|6|n
+approach|2|nv
+appropriate|4|a
+approval|4|n
+approve|3|v
+approximate|6|va
+apron|3|n
+apt|5|a
+aquarium|4|n
+arch|4|nv
+archaeology|6|n
+architect|5|n
+architecture|5|n
+archive|6|n
+area|1|n
+arena|5|n
+argue|2|v
+argument|2|v
+arise|4|vV
+arithmetic|6|na
+arm|1|nv
+armed|3|a
+arms|4|n
+army|2|n
+around|1|d
+arouse|5|v
+arrange|2|v
+arrangement|2|n
+array|5|n
+arrest|3|nv
+arrival|2|n
+arrive|1|v
+arrogant|5|a
+arrow|2|n
+art|1|n
+article|2|n
+articulate|5|va
+artificial|4|a
+artist|2|n
+artistic|4|a
+ascend|6|v
+ash|3|n
+ashamed|4|a
+aside|3|d
+ask|1|v
+asleep|2|a
+aspect|4|n
+aspire|6|v
+aspirin|4|n
+ass|5|n
+assassinate|6|v
+assault|5|nv
+assemble|4|v
+assembly|4|n
+assert|5|v
+assess|5|v
+assessment|5|n
+asset|5|n
+assign|4|v
+assignment|4|n
+assist|3|v
+assistance|4|n
+assistant|3|n
+associate|4|nva
+association|4|n
+assume|3|v
+assumption|5|n
+assurance|4|n
+assure|4|v
+asthma|6|n
+astonish|5|v
+astonishment|5|n
+astray|6|ad
+astronaut|6|n
+astronomer|6|n
+astronomy|6|n
+athlete|3|n
+athletic|4|a
+athletics|5|n
+atmosphere|4|n
+atom|4|n
+atomic|4|a
+attach|4|v
+attachment|4|n
+attack|1|nv
+attain|6|v
+attainment|6|n
+attempt|2|nv
+attend|2|v
+attendance|5|n
+attendant|6|n
+attention|2|n
+attic|5|n
+attitude|3|n
+attorney|5|n
+attract|3|v
+attraction|4|n
+attractive|3|a
+attribute|5|v
+auction|5|nv
+audience|3|n
+audio|4|a
+audit|6|n
+auditorium|6|n
+aunt|1|n
+authentic|4|a
+author|2|nv
+authority|4|n
+authorize|5|v
+autobiography|4|n
+autograph|4|nv
+automatic|3|a
+automobile|3|n
+auto|3|n
+autonomy|5|N
+available|2|a
+avenue|3|n
+average|2|nva
+avert|6|v
+aviation|6|n
+avoid|2|v
+await|4|v
+awake|3|va
+awaken|3|v
+award|3|nv
+aware|3|a
+away|1|d
+awe|5|nv
+awesome|6|a
+awful|3|a
+awhile|6|d
+awkward|3|a
+baby|1|n
+bachelor|6|n
+back|1|nvad
+backbone|6|n
+background|3|n
+backpack|2|nv
+backward|2|a
+backwards|2|d
+backyard|5|n
+bacon|3|n
+bacteria|3|n
+bad|1|a
+badge|6|n
+badly|3|d
+badminton|2|n
+bag|1|n
+baggage|3|n
+bait|3|nv
+bake|2|v
+bakery|2|n
+balance|2|vN
+balcony|2|n
+bald|4|a
+ball|1|nv
+ballet|4|n
+balloon|2|n
+ballot|5|nv
+bamboo|3|n
+ban|5|nv
+banana|1|n
+band|1|n
+bandage|4|nv
+bang|3|nvd
+bank|1|nv
+banker|3|n
+bankrupt|4|nva
+banner|5|n
+banquet|6|nv
+bar|2|nv
+barbarian|6|na
+barbecue|2|nv
+barber|2|n
+bare|3|va
+barely|3|d
+bargain|4|nv
+bark|2|nv
+barn|3|n
+barrel|3|n
+barren|5|a
+barrier|4|n
+base|2|nv
+baseball|1|n
+basement|3|n
+basic|2|a
+basics|2|n
+basin|4|n
+basis|2|n
+basket|1|n
+basketball|1|n
+bass|6|na
+bat|1|nv
+batch|5|n
+bath|1|n
+bathe|2|v
+bathroom|1|n
+batter|6|nv
+battery|4|n
+battle|2|nv
+bay|3|n
+beach|1|nv
+bead|3|n
+beam|3|nv
+bean|1|n
+bear|1|nvV
+beard|2|n
+beast|3|n
+beat|2|nvV
+beautiful|1|a
+beautify|6|v
+beauty|2|N
+because|1|p
+become|1|v
+bed|1|n
+bedroom|1|n
+bee|1|n
+beef|1|N
+beep|6|nv
+beer|2|N
+beetle|3|n
+before|1|d
+beforehand|6|d
+beg|2|v
+beggar|4|n
+begin|1|v
+beginner|2|n
+behalf|5|n
+behave|2|v
+behavior|4|n
+behind|1|d
+being|2|n
+belief|2|n
+believe|1|v
+bell|1|n
+belong|1|v
+belongings|5|n
+beloved|5|na
+below|1|d
+belt|1|nv
+bench|1|n
+bend|2|nvV
+beneath|3|p
+beneficial|5|a
+benefit|3|nv
+berry|3|n
+beside|1|p
+besides|3|d
+best|1|nvad
+bet|3|nvV
+betray|5|v
+better|2|nvad
+between|1|d
+beverage|6|n
+beware|5|v
+beyond|2|d
+bias|5|nv
+bicycle|1|n
+bike|1|n
+bid|5|nv
+big|1|a
+bilateral|6|a
+bill|2|nv
+billion|2|n
+bin|4|n
+bind|3|v
+biography|4|n
+biological|5|a
+biology|4|n
+bird|1|n
+birth|2|n
+biscuit|2|n
+bit|2|n
+bite|1|nvV
+bitter|3|a
+bizarre|5|a
+black|1|na
+blackboard|2|n
+blade|4|n
+blame|2|nv
+blank|2|na
+blanket|2|nv
+blast|5|nv
+blaze|6|nv
+bleach|6|nv
+bleed|3|v
+blend|4|nv
+bless|3|v
+blessing|4|n
+blind|1|va
+blink|4|nv
+block|1|nv
+blond|6|na
+blonde|6|na
+blood|2|N
+bloody|3|a
+bloom|4|nv
+blossom|4|nv
+blot|6|nv
+blouse|3|n
+blow|1|v
+blue|1|na
+blunt|6|va
+blur|5|nv
+blush|5|nv
+board|2|nv
+boast|4|nv
+boat|1|n
+bodily|6|ad
+body|1|n
+bodyguard|5|n
+boil|2|nv
+bold|3|a
+bolt|5|nv
+bomb|3|nv
+bond|4|nv
+bone|2|n
+bonus|5|n
+book|1|nv
+bookcase|3|n
+booklet|6|n
+bookstore|2|n
+boom|5|nv
+boost|5|nv
+boot|3|nv
+booth|5|n
+border|2|nv
+bore|3|nv
+bored|1|a
+boredom|5|n
+boring|1|a
+born|1|a
+borrow|1|v
+bosom|6|n
+boss|1|nv
+both|1|ad
+bother|2|nv
+bottle|1|nv
+bottom|1|nva
+boulevard|6|n
+bounce|4|nv
+bound|5|nv
+boundary|5|n
+bow|1|nv
+bowl|1|n
+bowling|3|n
+box|1|nv
+boxer|5|n
+boxing|6|n
+boy|1|n
+boycott|6|nv
+brace|6|nv
+bracelet|4|n
+brain|2|n
+brake|3|nv
+branch|2|nv
+brand|2|n
+brass|3|na
+brassiere|6|n
+bra|6|n
+brave|1|a
+bravery|3|n
+bread|1|N
+breadth|6|n
+break|1|nvV
+breakdown|6|n
+breakfast|1|nv
+breakthrough|5|n
+breakup|6|n
+breast|3|n
+breath|3|n
+breathe|3|v
+breed|4|nvV
+breeze|3|nv
+bribe|6|nv
+brick|3|n
+bride|3|n
+bridegroom|4|n
+groom|4|n
+bridge|1|nv
+brief|2|nva
+briefcase|5|n
+bright|1|ad
+brilliant|2|a
+bring|1|vV
+brink|6|n
+broad|2|a
+broadcast|3|nv
+broaden|6|v
+brochure|6|n
+broil|6|v
+broke|4|a
+bronze|5|na
+brook|6|n
+broom|4|n
+broth|6|n
+brother|1|n
+brotherhood|6|n
+brown|1|nva
+browse|5|nv
+bruise|5|nv
+brunch|3|n
+brush|2|nv
+brutal|4|a
+bubble|3|nv
+bucket|3|n
+bud|3|nv
+budget|3|nv
+buffalo|3|n
+buffet|3|n
+bug|1|nv
+build|1|v
+building|2|n
+bulb|3|n
+bulk|5|N
+bulky|6|a
+bull|3|n
+bullet|3|n
+bulletin|4|n
+bully|5|nv
+bump|3|nv
+bun|2|n
+bunch|3|n
+bundle|3|n
+burden|2|nv
+bureau|5|n
+bureaucracy|5|n
+bureaucrat|6|n
+burglar|4|n
+burial|5|n
+burn|2|nv
+burst|2|nv
+bury|3|v
+bus|1|n
+bush|3|n
+business|1|n
+businessman|2|n
+busy|1|a
+but|1|d
+butcher|5|nv
+butter|1|nv
+butterfly|1|n
+button|1|nv
+buy|1|nvV
+buzz|3|nv
+bypass|6|nv
+cabbage|2|n
+cabin|3|n
+cabinet|4|n
+cable|3|nv
+cafe|2|n
+cafeteria|3|n
+caffeine|6|n
+cage|2|nv
+cake|1|n
+calcium|5|n
+calculate|4|v
+calculation|4|n
+calculator|6|n
+calendar|2|n
+call|1|nv
+calligraphy|6|n
+calorie|4|n
+camel|2|n
+camera|1|n
+camp|1|nv
+campaign|4|nv
+campus|3|n
+can|1|nv
+canal|5|n
+cancel|2|v
+cancer|2|N
+candidate|4|n
+candle|2|n
+cane|4|n
+canoe|4|nv
+canvas|5|nv
+canyon|3|n
+cap|1|nv
+capability|5|n
+capable|3|a
+capacity|4|n
+cape|6|n
+capital|2|na
+capitalism|4|n
+capitalist|4|n
+capsule|6|n
+captain|3|n
+caption|6|nv
+captive|6|na
+captivity|6|n
+capture|3|nv
+car|1|n
+carbon|5|n
+card|1|n
+cardboard|6|n
+cardinal|6|na
+care|1|nv
+career|3|n
+carefree|6|a
+careful|1|a
+caretaker|6|n
+cargo|4|n
+carnival|5|n
+carpenter|3|n
+carpet|3|nv
+carriage|3|n
+carrier|4|n
+carrot|1|n
+carry|1|v
+cart|3|nv
+carton|6|n
+cartoon|2|nv
+carve|4|v
+case|1|nv
+cash|2|vN
+cashier|6|n
+casino|5|n
+cast|3|nvV
+castle|2|n
+casual|3|a
+casualty|6|n
+cat|1|n
+catalogue|4|nv
+catastrophe|6|n
+catch|1|nv
+category|4|n
+cater|6|v
+caterpillar|6|n
+cathedral|5|n
+cattle|3|N
+cause|2|nv
+caution|5|nv
+cautious|5|a
+cave|3|nv
+cavity|6|n
+cease|4|nv
+ceiling|2|n
+celebrate|1|v
+celebration|4|n
+celebrity|5|n
+celery|6|n
+cell|2|n
+cellphone|1|n
+cellular|6|a
+celsius|6|n
+cement|6|nv
+cemetery|5|n
+census|6|n
+cent|1|n
+center|1|n
+centimeter|2|n
+central|2|a
+century|2|n
+ceramic|6|na
+cereal|2|n
+ceremony|5|n
+certain|1|a
+certainty|5|n
+certificate|5|nv
+certify|6|v
+chain|2|nv
+chair|1|nv
+chairperson|6|n
+chairman|6|n
+chairwoman|6|n
+chalk|2|vN
+challenge|2|nv
+chamber|4|n
+champagne|6|n
+champion|3|n
+championship|4|n
+chance|1|nv
+change|1|nv
+channel|2|nv
+chant|6|nv
+chaos|5|N
+chapel|5|n
+chapter|2|n
+character|2|n
+characteristic|4|na
+characterize|5|v
+charge|2|nv
+charitable|6|a
+charity|4|n
+charm|3|vN
+chart|2|n
+chase|2|nv
+chat|3|nv
+cheap|1|ad
+cheat|2|nv
+check|1|nv
+checkup|6|n
+cheek|3|n
+cheer|2|nv
+cheerful|3|a
+cheese|1|n
+chef|5|n
+chemical|2|na
+chemist|6|n
+chemistry|4|n
+cherish|4|v
+cherry|3|na
+chess|2|n
+chest|3|n
+chestnut|6|na
+chew|4|nv
+chicken|1|n
+chief|2|na
+child|1|N
+childhood|2|n
+childish|2|a
+chili|6|n
+chill|3|nva
+chilly|3|a
+chimney|3|n
+chimpanzee|6|n
+chin|3|n
+china|2|n
+chip|3|nv
+chirp|6|nv
+chocolate|1|n
+choice|1|na
+choir|5|n
+choke|4|nv
+cholesterol|6|n
+choose|1|vV
+chop|3|nv
+chopstick|2|n
+chopsticks|2|n
+chord|5|n
+chore|5|n
+chorus|4|n
+chronic|5|a
+chubby|5|a
+chunk|5|n
+church|1|n
+cigar|6|n
+cigarette|3|n
+cinema|3|n
+circle|1|nv
+circuit|5|n
+circular|4|a
+circulate|4|v
+circulation|4|n
+circumstance|4|n
+circus|3|n
+cite|5|v
+citizen|3|n
+citizenship|5|n
+city|1|n
+civic|5|a
+civil|3|a
+civilian|4|na
+civilization|4|n
+civilize|6|v
+claim|2|nv
+clam|6|n
+clap|2|nv
+clarify|4|v
+clarity|5|n
+clash|4|nv
+clasp|6|nv
+class|1|nv
+classic|2|na
+classical|2|a
+classification|4|n
+classify|4|v
+classmate|2|n
+clause|5|n
+claw|4|nv
+clay|3|n
+clean|1|nvad
+cleaner|3|n
+clear|1|vad
+clearance|6|n
+clerk|1|n
+clever|2|a
+click|2|nv
+client|3|n
+cliff|4|n
+climate|2|n
+climax|6|nv
+climb|1|nv
+cling|5|v
+clinic|3|n
+clinical|5|a
+clip|3|nv
+clock|1|n
+clockwise|6|ad
+clone|6|nv
+close|1|nvad
+closet|3|n
+closure|6|n
+cloth|2|n
+clothe|3|v
+clothes|1|n
+clothing|2|n
+cloud|1|n
+cloudy|2|a
+clown|3|nv
+club|1|nv
+clue|3|n
+clumsy|4|a
+cluster|5|nv
+coach|3|nv
+coal|2|n
+coalition|6|n
+coarse|4|a
+coast|2|n
+coastline|6|n
+coat|1|nv
+cocaine|5|n
+cock|3|n
+cockroach|2|n
+roach|2|n
+cocktail|3|n
+cocoa|2|n
+coconut|3|n
+code|4|nv
+coffee|1|n
+coffin|5|n
+cognitive|5|a
+coherent|5|a
+coin|2|nv
+coincidence|5|n
+cola|2|n
+coke|2|n
+cold|1|na
+collaboration|5|n
+collapse|4|nv
+collar|3|n
+colleague|4|n
+collect|1|v
+collection|3|n
+collective|5|na
+collector|5|n
+college|2|n
+collision|6|n
+colloquial|6|a
+colonial|5|na
+colony|3|n
+color|1|nv
+colorful|3|a
+column|3|n
+columnist|5|n
+comb|2|nv
+combat|5|nv
+combination|4|n
+combine|2|v
+come|1|vV
+comedian|5|n
+comedy|4|n
+comet|6|n
+comfort|3|nv
+comfortable|1|a
+comic|2|na
+comics|2|na
+comma|3|n
+command|2|nv
+commander|4|n
+comment|4|nv
+commentary|5|n
+commentator|5|n
+commerce|4|n
+commercial|2|na
+commission|5|nv
+commit|4|v
+commitment|5|n
+committee|3|n
+commodity|5|n
+common|1|na
+commonplace|6|na
+commonwealth|6|n
+communicate|3|v
+communication|4|n
+communicative|6|a
+communism|5|n
+communist|5|na
+community|4|n
+commute|5|v
+commuter|5|n
+compact|5|nva
+companion|4|n
+company|2|n
+comparable|5|a
+comparative|6|a
+compare|2|v
+comparison|3|n
+compass|6|nv
+compassion|5|n
+compassionate|5|a
+compatible|5|a
+compel|5|v
+compensate|5|v
+compensation|5|n
+compete|3|v
+competence|5|n
+competent|5|a
+competition|4|n
+competitive|4|a
+competitor|4|n
+compile|6|v
+complain|3|v
+complaint|3|n
+complement|6|nv
+complete|2|va
+complex|2|na
+complexion|6|n
+complexity|5|n
+compliance|5|n
+complicate|4|v
+complication|5|n
+compliment|5|nv
+comply|5|v
+component|5|na
+compose|4|v
+composer|4|n
+composition|4|n
+compound|5|nva
+comprehend|5|v
+comprehension|5|n
+comprehensive|6|a
+comprise|5|v
+compromise|5|nv
+compulsory|5|a
+compute|6|v
+computer|1|n
+computerize|6|v
+comrade|6|n
+conceal|5|v
+concede|5|v
+conceive|5|v
+concentrate|4|v
+concentration|4|n
+concept|4|n
+conception|5|n
+concern|2|nv
+concerning|4|p
+concert|3|n
+concession|6|n
+concise|6|a
+conclude|2|v
+conclusion|3|n
+concrete|4|nva
+condemn|5|v
+condense|6|v
+condition|2|nv
+conduct|5|nv
+conductor|4|n
+cone|3|n
+confederation|6|n
+conference|4|n
+confess|4|v
+confession|5|n
+confidence|4|n
+confident|2|a
+confidential|5|a
+confine|5|v
+confirm|3|v
+conflict|2|nv
+conform|5|v
+confront|5|v
+confrontation|5|n
+confuse|3|v
+confusion|4|n
+congratulate|4|v
+congratulation|2|n
+congratulations|2|n
+congress|4|n
+congressman|6|n
+congresswoman|6|n
+connect|3|v
+connection|2|n
+conquer|4|v
+conquest|6|n
+conscience|4|n
+conscientious|6|a
+conscious|3|a
+consecutive|5|a
+consensus|5|N
+consent|5|nv
+consequence|4|n
+consequent|4|a
+conservation|5|n
+conservative|4|na
+conserve|6|nv
+consider|2|v
+considerable|3|a
+considerate|5|a
+consideration|2|n
+consist|4|v
+consistent|4|a
+consolation|6|n
+console|6|nv
+consonant|6|n
+conspiracy|6|n
+constant|3|na
+constitute|4|v
+constitution|4|n
+constitutional|5|na
+constraint|5|n
+construct|4|v
+construction|4|n
+constructive|4|a
+consult|4|v
+consultant|4|n
+consultation|5|n
+consume|4|v
+consumer|4|n
+consumption|5|n
+contact|2|nv
+contagious|5|a
+contain|2|v
+container|4|n
+contaminate|5|v
+contemplate|5|v
+contemporary|5|na
+contempt|5|n
+contend|5|v
+content|4|na
+contentment|4|n
+contention|6|n
+contest|4|nv
+contestant|6|n
+context|4|n
+continent|3|n
+continental|5|a
+continual|4|a
+continue|2|v
+continuity|6|n
+continuous|4|a
+contract|2|nv
+contractor|5|n
+contradict|6|v
+contradiction|5|n
+contrary|4|na
+contrast|4|nv
+contribute|4|v
+contribution|4|n
+control|2|nvD
+controller|3|n
+controversial|5|a
+controversy|5|n
+convene|6|v
+convenience|4|n
+convenient|1|a
+convention|4|n
+conventional|4|a
+conversation|2|n
+converse|4|v
+conversion|5|n
+convert|5|v
+convey|4|v
+convict|5|nv
+conviction|5|n
+convince|4|v
+cook|1|nv
+cooker|3|n
+cookie|1|n
+cool|1|nva
+cooperate|4|v
+cooperation|4|n
+cooperative|4|na
+coordinate|5|nva
+cope|4|v
+copper|4|na
+copy|1|nv
+copyright|5|nv
+coral|6|aN
+cord|4|n
+core|5|n
+corn|2|N
+corner|1|n
+corporate|5|a
+corporation|5|n
+corpse|6|n
+correct|1|va
+correlation|5|n
+correspond|4|v
+correspondence|6|n
+correspondent|5|n
+corridor|5|n
+corrupt|5|va
+corruption|5|n
+cosmetic|6|a
+cosmetics|6|n
+cost|1|nvV
+costly|3|a
+costume|4|n
+cottage|4|n
+cotton|3|N
+couch|1|nv
+cough|3|nv
+council|4|n
+counsel|5|nv
+counselor|5|n
+count|1|nv
+countable|3|a
+counter|4|nvad
+counterpart|6|n
+country|1|n
+countryside|2|n
+county|3|n
+couple|2|nv
+coupon|6|n
+courage|2|n
+courageous|4|a
+course|1|nv
+court|2|n
+courteous|5|a
+courtesy|4|n
+courtyard|6|n
+cousin|1|n
+cover|1|nv
+coverage|5|n
+cow|1|n
+coward|4|n
+cowardly|6|a
+cowboy|2|n
+cozy|6|a
+crab|3|n
+crack|4|nv
+crackdown|6|n
+cracker|6|n
+cradle|3|nv
+craft|4|n
+cram|6|v
+cramp|6|nv
+crane|3|nv
+crash|3|nv
+crater|6|nv
+crawl|3|nv
+crayon|2|n
+crazy|1|a
+cream|2|na
+create|2|v
+creation|4|n
+creative|3|a
+creativity|4|n
+creator|3|n
+creature|3|n
+credibility|5|n
+credible|6|a
+credit|3|vN
+creek|5|n
+creep|4|v
+crew|3|n
+cricket|3|n
+crime|2|n
+criminal|3|na
+cripple|5|nv
+crisis|2|N
+crispy|3|a
+criterion|5|n
+criteria|5|n
+critic|4|n
+critical|4|a
+criticism|4|n
+criticize|4|v
+crocodile|6|n
+crop|3|nv
+cross|1|nv
+crossing|6|n
+crow|2|n
+crowd|2|nv
+crown|3|nv
+crucial|5|a
+crude|5|a
+cruel|3|a
+cruelty|4|n
+cruise|5|nv
+crunchy|4|a
+crush|4|nv
+crutch|6|n
+cry|1|nv
+crystal|5|na
+cub|6|n
+cube|4|nv
+cucumber|6|n
+cue|4|nv
+cuisine|5|n
+cultivate|6|v
+cultural|2|a
+culture|2|n
+cumulative|6|a
+cunning|4|na
+cup|1|n
+cupboard|3|n
+curb|6|nv
+cure|2|nv
+curfew|6|n
+curiosity|4|n
+curious|2|a
+curl|4|nv
+currency|5|n
+current|2|na
+curriculum|5|n
+curry|6|n
+curse|4|nv
+curtain|2|nv
+curve|4|nv
+cushion|4|nv
+custody|5|n
+custom|2|n
+customary|6|a
+customer|2|n
+customs|5|n
+cut|1|nvV
+cute|1|a
+cycle|2|nv
+cynical|6|a
+daily|2|nad
+dairy|3|n
+dam|3|nv
+damage|2|vN
+damp|4|nva
+dance|1|nv
+dancer|2|n
+danger|2|n
+dangerous|1|a
+dare|3|v
+dark|1|na
+darling|3|na
+dash|3|nv
+data|2|N
+database|3|n
+date|1|nv
+daughter|1|n
+dawn|3|nv
+day|1|n
+dazzle|6|nv
+dead|1|a
+deadline|4|n
+deadly|5|ad
+deaf|2|a
+deafen|6|v
+deal|1|nvV
+dealer|3|n
+dear|1|nad
+death|1|n
+debate|2|nv
+debris|5|n
+debt|2|n
+debut|5|n
+decade|3|n
+decay|5|nv
+deceive|5|v
+decent|5|a
+decide|1|v
+decision|2|n
+decisive|6|a
+deck|3|n
+declaration|5|n
+declare|4|v
+decline|5|nv
+decorate|3|v
+decoration|4|n
+decrease|3|nv
+dedicate|5|v
+dedication|6|n
+deduct|6|v
+deed|3|n
+deem|6|v
+deep|1|ad
+deepen|3|v
+deer|2|N
+default|6|nv
+defeat|4|nv
+defect|6|nv
+defend|4|v
+defendant|5|n
+defense|4|n
+defensible|4|a
+defensive|4|a
+defiance|6|n
+deficit|5|n
+define|1|v
+definite|4|a
+definition|3|n
+definitive|6|a
+defy|5|v
+degree|2|n
+delay|2|nv
+delegate|5|nv
+delegation|5|n
+deliberate|5|va
+delicate|4|a
+delicious|2|a
+delight|4|nv
+delightful|4|a
+deliver|2|v
+delivery|2|n
+demand|4|nv
+democracy|3|n
+democrat|5|n
+democratic|3|a
+demonstrate|4|v
+demonstration|4|n
+denial|5|n
+dense|4|a
+density|5|n
+dental|6|a
+dentist|2|n
+deny|2|v
+depart|4|v
+department|2|n
+departure|4|n
+depend|2|v
+dependent|4|na
+depict|5|v
+deplete|6|v
+deploy|5|v
+deposit|3|nv
+depress|5|v
+depression|4|n
+deprive|6|v
+depth|2|n
+deputy|5|n
+derive|5|v
+descend|5|v
+descent|6|n
+describe|2|v
+description|2|n
+descriptive|5|a
+desert|2|nv
+deserve|4|v
+design|2|nv
+designer|3|n
+desirable|3|a
+desire|3|nv
+desk|1|n
+despair|5|nv
+desperate|4|a
+despise|6|v
+despite|4|p
+dessert|3|n
+destination|5|n
+destined|6|a
+destiny|5|n
+destroy|3|v
+destruction|4|n
+destructive|5|a
+detach|6|v
+detail|2|nv
+detain|6|v
+detect|3|v
+detective|4|na
+detention|6|n
+deter|6|v
+detergent|6|n
+determination|4|n
+determine|3|v
+develop|2|v
+development|2|n
+device|4|n
+devil|3|n
+devise|4|v
+devote|4|v
+devotion|5|n
+devour|6|v
+dew|4|n
+diabetes|6|n
+diagnose|5|v
+diagnosis|5|n
+diagram|4|nv
+dial|2|nv
+dialect|5|n
+dialogue|2|n
+diameter|5|n
+diamond|2|n
+diaper|5|n
+diary|2|n
+dictate|6|v
+dictation|6|n
+dictator|6|n
+dictatorship|6|n
+dictionary|1|n
+die|1|v
+diesel|6|n
+diet|2|nv
+differ|4|v
+difference|2|n
+different|1|a
+differentiate|6|v
+difficult|1|a
+difficulty|2|n
+dig|1|nvV
+digest|4|nv
+digestion|5|n
+digital|4|a
+dignity|4|n
+dilemma|5|n
+diligence|4|n
+diligent|4|a
+dim|3|va
+dime|3|n
+dimension|5|n
+diminish|5|v
+dine|3|v
+dinner|1|n
+dinosaur|3|n
+dip|3|nv
+diploma|4|n
+diplomacy|6|n
+diplomat|4|n
+diplomatic|5|a
+direct|2|vad
+direction|2|n
+directive|6|n
+director|2|n
+directory|5|n
+dirt|3|N
+dirty|1|va
+disability|4|n
+disable|6|v
+disadvantage|4|nv
+disagree|2|v
+disagreement|2|n
+disappear|2|v
+disappoint|4|v
+disappointment|4|n
+disapprove|5|v
+disaster|4|n
+disastrous|6|a
+disbelief|6|n
+discard|6|nv
+discharge|6|nv
+disciple|6|n
+disciplinary|6|a
+discipline|4|nv
+disclose|5|v
+disclosure|6|n
+discomfort|6|nv
+disconnect|5|v
+discount|3|nv
+discourage|4|v
+discouragement|4|n
+discourse|5|n
+discover|2|v
+discovery|2|n
+discreet|6|a
+discriminate|5|v
+discrimination|5|N
+discuss|2|v
+discussion|2|n
+disease|2|n
+disgrace|6|nv
+disguise|4|nv
+disgust|4|nv
+dish|1|nv
+dishonest|3|a
+disk|3|n
+disc|3|n
+dislike|3|nv
+dismay|6|nv
+dismiss|4|v
+disorder|4|nv
+dispensable|6|a
+dispense|6|v
+display|2|nv
+disposable|6|na
+disposal|6|n
+dispose|6|v
+dispute|4|nv
+disrupt|5|v
+dissent|6|n
+dissolve|5|v
+distance|2|n
+distant|2|a
+distinct|4|a
+distinction|5|n
+distinctive|5|a
+distinguish|4|v
+distinguished|4|a
+distract|5|v
+distraction|6|n
+distress|6|nv
+distribute|4|v
+distribution|4|n
+district|4|n
+disturb|4|v
+disturbance|6|n
+ditch|3|nv
+dive|3|nv
+diverse|4|a
+diversify|6|v
+diversion|6|n
+diversity|4|n
+divert|6|v
+divide|2|nv
+dividend|6|n
+divine|4|a
+division|2|n
+divorce|4|nv
+dizzy|3|a
+dock|3|nv
+doctor|1|n
+doc|1|n
+doctrine|5|n
+document|5|nv
+documentary|5|na
+dodge|4|nv
+dog|1|n
+doll|1|n
+dollar|1|n
+dolphin|3|n
+domain|5|n
+dome|5|nv
+domestic|2|a
+dominant|4|a
+dominate|4|v
+donate|5|v
+donation|5|n
+donkey|3|n
+donor|5|n
+doom|6|nv
+door|1|n
+doorway|5|n
+dormitory|6|n
+dorm|6|n
+dose|3|nv
+dot|2|nv
+double|2|nvad
+doubt|2|nv
+doubtful|3|a
+dough|5|n
+doughnut|3|n
+dove|2|n
+down|1|nvad
+download|2|v
+downstairs|2|nad
+downtown|3|nad
+downward|6|a
+downwards|6|d
+doze|6|nv
+dozen|1|n
+draft|4|nv
+drag|3|nv
+dragon|2|n
+dragonfly|3|n
+drain|3|nv
+drama|2|n
+dramatic|3|a
+drastic|6|a
+draught|6|n
+draw|1|nvV
+drawer|2|n
+drawing|2|n
+dread|4|nv
+dreadful|5|a
+dream|1|nv
+dress|1|nv
+dresser|6|n
+dressing|6|n
+drift|4|nv
+drill|4|nv
+drink|1|nvV
+drip|3|nv
+drive|1|nvV
+driver|1|n
+driveway|5|n
+drop|1|nv
+drought|5|n
+drown|3|v
+drowsy|4|a
+drug|2|nv
+drugstore|3|n
+drum|1|nv
+drunk|3|na
+dry|1|va
+dryer|2|n
+dual|6|a
+dubious|6|a
+duck|1|nv
+due|2|nad
+dull|2|va
+dumb|3|a
+dump|3|nv
+dumpling|3|n
+durable|4|a
+duration|6|n
+during|1|p
+dusk|6|n
+dust|3|vN
+dusty|4|a
+duty|2|n
+dwarf|6|nv
+dwell|6|v
+dwelling|6|n
+dye|4|nv
+dynamic|4|a
+dynasty|4|n
+each|1|ad
+eager|3|a
+eagle|2|n
+ear|1|n
+early|1|ad
+earn|2|v
+earnest|4|na
+earphone|4|n
+earring|2|n
+earrings|2|n
+earth|1|n
+earthquake|2|n
+ease|2|nv
+east|1|nad
+eastern|2|a
+easy|1|a
+eat|1|vV
+eccentric|6|na
+echo|3|vN
+eclipse|6|nv
+ecological|5|a
+ecology|5|n
+economic|4|a
+economical|4|a
+economics|4|n
+economist|4|n
+economy|4|n
+ecosystem|5|n
+edge|2|nv
+edible|6|a
+edit|3|v
+edition|2|n
+editor|3|n
+editorial|6|na
+educate|3|v
+education|2|n
+educational|3|a
+effect|2|nv
+effective|2|a
+efficiency|4|n
+efficient|3|a
+effort|2|n
+egg|1|n
+ego|5|n
+either|1|ad
+elaborate|5|va
+elastic|4|na
+elbow|3|nv
+elder|2|na
+elderly|3|a
+elect|3|va
+election|3|n
+electric|2|a
+electrical|2|a
+electrician|6|n
+electricity|3|n
+electronic|3|a
+electronics|4|n
+elegant|4|a
+element|3|n
+elementary|4|a
+elephant|1|n
+elevate|6|v
+elevator|3|n
+eligible|5|a
+eliminate|4|v
+eloquent|5|a
+else|1|d
+elsewhere|4|d
+email|1|nv
+embarrass|4|v
+embarrassment|4|n
+embassy|4|n
+embrace|5|nv
+emerge|4|v
+emergency|3|n
+emigrant|6|n
+emigrate|6|v
+emigration|6|n
+emission|5|n
+emotion|2|n
+emotional|3|a
+emperor|3|n
+emphasis|4|n
+emphasize|2|v
+empire|4|n
+employ|2|v
+employment|2|n
+employee|2|n
+employer|2|n
+empty|2|va
+enable|3|v
+enclose|4|v
+encounter|4|nv
+encourage|2|v
+encouragement|2|n
+encyclopedia|6|n
+end|1|nv
+endanger|4|v
+endeavor|6|nv
+ending|2|n
+endorse|5|v
+endorsement|5|n
+endowment|6|n
+endurance|6|n
+endure|4|v
+enemy|2|n
+energetic|3|a
+energy|2|N
+enforce|4|v
+enforcement|4|n
+engage|3|v
+engagement|3|n
+engine|2|n
+engineer|1|n
+engineering|4|n
+enhance|6|v
+enhancement|6|n
+enjoy|1|v
+enjoyment|1|n
+enjoyable|3|a
+enlarge|4|v
+enlargement|4|n
+enlighten|6|v
+enlightenment|6|n
+enormous|4|a
+enough|1|nad
+enrich|6|v
+enrichment|6|n
+enroll|6|v
+enrollment|6|n
+ensure|4|v
+enter|1|v
+enterprise|5|n
+entertain|4|v
+entertainment|4|n
+enthusiasm|4|n
+enthusiastic|5|a
+entire|2|a
+entitle|5|v
+entity|5|n
+entrance|2|n
+entrepreneur|5|n
+entry|3|n
+envelope|1|n
+envious|5|a
+environment|2|n
+environmental|2|a
+envision|5|v
+envy|3|vN
+epidemic|5|na
+episode|5|n
+equal|2|nva
+equality|4|n
+equalize|6|v
+equate|6|v
+equation|5|n
+equip|4|vD
+equipment|4|n
+equity|5|n
+equivalent|5|na
+era|4|n
+erase|3|v
+eraser|1|n
+erect|5|va
+errand|5|n
+error|1|n
+erupt|5|v
+escalator|5|n
+escape|2|nv
+escort|6|nv
+especially|2|d
+essay|2|n
+essence|5|n
+essential|4|na
+establish|4|v
+establishment|4|n
+estate|5|n
+esteem|6|nv
+estimate|4|nv
+eternal|5|a
+eternity|6|n
+ethic|5|n
+ethics|5|n
+ethical|5|a
+ethnic|4|na
+evacuate|6|v
+evaluate|4|v
+evaluation|4|n
+eve|2|n
+even|1|vad
+evening|1|n
+event|2|n
+eventual|4|a
+ever|1|d
+evergreen|6|na
+every|1|a
+everyone|1|p
+everybody|1|p
+everything|1|p
+evidence|4|nv
+evident|4|a
+evil|2|na
+evoke|6|v
+evolution|5|n
+evolve|5|v
+exact|2|a
+exaggerate|4|v
+exaggeration|5|n
+examination|2|n
+exam|2|n
+examine|2|v
+examinee|6|n
+examiner|6|n
+example|1|n
+exceed|5|v
+excel|6|v
+excellence|3|n
+excellent|1|a
+except|1|p
+exception|4|n
+exceptional|5|a
+excerpt|6|nv
+excess|6|na
+excessive|5|a
+exchange|3|nv
+excite|2|v
+excitement|2|n
+excited|1|a
+exciting|1|a
+exclaim|5|v
+exclude|5|v
+exclusion|6|n
+exclusive|5|a
+excuse|2|nv
+execute|5|v
+execution|5|n
+executive|5|na
+exempt|6|a
+exercise|1|nv
+exert|6|v
+exhaust|4|nv
+exhibit|4|nv
+exhibition|3|n
+exile|5|nv
+exist|2|v
+existence|2|n
+exit|2|nv
+exotic|5|na
+expand|4|v
+expansion|4|n
+expect|1|v
+expectation|3|n
+expedition|5|n
+expenditure|6|n
+expense|2|n
+expensive|1|a
+experience|1|nv
+experiment|3|nv
+experimental|4|a
+expert|2|na
+expertise|5|n
+expiration|6|n
+expire|6|v
+explain|1|v
+explanation|4|n
+explicit|5|a
+explode|3|v
+exploit|5|nv
+exploration|5|n
+explore|3|v
+explosion|4|n
+explosive|4|na
+export|3|nv
+expose|4|v
+exposure|4|n
+express|2|nvad
+expression|2|n
+expressive|3|a
+extend|4|v
+extension|5|n
+extensive|5|a
+extent|4|n
+exterior|5|na
+external|5|na
+extinct|5|a
+extra|2|nad
+extract|6|nv
+extracurricular|6|a
+extraordinary|5|a
+extreme|3|na
+eye|1|n
+eyebrow|2|n
+brow|2|n
+eyelash|6|n
+lash|6|n
+eyelid|6|n
+eyesight|6|n
+fable|6|n
+fabric|5|n
+fabulous|5|a
+face|1|nv
+facial|4|a
+facilitate|5|v
+facility|4|n
+fact|1|n
+faction|6|n
+factor|2|n
+factory|1|n
+faculty|5|n
+fade|3|v
+fahrenheit|6|n
+fail|1|nv
+failure|2|n
+faint|3|nva
+fair|2|nad
+fairly|3|d
+fairy|3|na
+faith|3|N
+faithful|4|a
+fake|3|nva
+fall|1|nvV
+false|2|a
+falter|6|v
+fame|4|n
+familiar|3|a
+familiarity|6|n
+family|1|n
+famous|1|a
+fan|1|nv
+fancy|3|nva
+fantastic|4|a
+fantasy|4|n
+far|1|ad
+fare|3|n
+farewell|4|n
+farm|1|nv
+farmer|1|n
+farther|3|ad
+fascinate|5|v
+fascination|6|n
+fashion|2|nv
+fashionable|3|a
+fast|1|ad
+fasten|4|v
+fat|1|na
+fatal|4|a
+fate|2|n
+father|1|n
+fatigue|5|nv
+faucet|3|n
+fault|2|nv
+favor|2|nv
+favorable|4|a
+favorite|2|na
+fax|4|nv
+fear|2|nv
+fearful|3|a
+feasible|6|a
+feast|4|nv
+feather|3|n
+feature|2|nv
+federal|5|a
+fee|2|n
+feeble|6|a
+feed|1|nv
+feedback|4|n
+feel|1|nvV
+feeling|2|n
+fellow|2|n
+female|2|na
+feminine|6|na
+fence|3|n
+ferry|4|nv
+fertile|4|a
+fertility|6|n
+fertilizer|6|n
+festival|1|n
+fetch|4|nv
+fever|2|n
+few|1|a
+fiance|6|n
+fiber|5|n
+fiction|4|n
+field|2|n
+fierce|4|a
+fight|1|nvV
+fighter|3|n
+figure|2|nv
+file|1|nv
+fill|1|nv
+filter|5|nv
+fin|6|n
+final|2|na
+finally|1|d
+finance|4|nv
+financial|4|a
+find|1|nvV
+fine|1|nvad
+finger|1|nv
+finish|1|nv
+finite|6|a
+fire|1|nv
+firecracker|6|n
+fireman|2|n
+firewoman|2|n
+fireplace|4|n
+fireproof|6|a
+firework|3|n
+firm|2|nvad
+first|1|nad
+fiscal|5|a
+fish|1|vN
+fisherman|2|n
+fishery|6|n
+fist|3|nv
+fit|2|nvadV
+fix|2|nv
+flag|2|n
+flake|6|nv
+flame|3|nv
+flash|3|nv
+flashlight|3|n
+flat|2|nad
+flatter|4|v
+flavor|3|nv
+flaw|6|nv
+flea|4|n
+flee|4|vV
+fleet|5|n
+flesh|3|n
+flexibility|5|n
+flexible|4|a
+flight|2|n
+flip|5|nv
+float|3|nv
+flock|3|nv
+flood|3|nv
+floor|1|nv
+flour|3|N
+flourish|6|nv
+flow|2|nv
+flower|1|nv
+flu|2|N
+fluency|5|n
+fluent|4|a
+fluid|5|na
+flunk|6|nv
+flush|4|nv
+flute|3|n
+fly|1|nvV
+foam|4|vN
+focus|2|nv
+foe|6|n
+fog|2|vN
+foggy|3|a
+fold|3|nv
+folk|2|n
+folklore|6|n
+follow|1|v
+follower|3|n
+following|2|na
+fond|3|a
+food|1|N
+fool|1|nv
+foolish|2|a
+foot|1|vN
+football|2|n
+for|1|p
+forbid|4|vV
+force|2|nv
+forecast|4|nv
+foreign|1|a
+foreigner|1|n
+forest|2|n
+forever|3|d
+forge|5|v
+forget|1|v
+forgive|2|v
+fork|1|n
+form|2|nv
+formal|2|a
+format|5|nv
+formation|4|n
+former|2|a
+formidable|6|a
+formula|4|n
+formulate|6|v
+forsake|6|v
+fort|4|n
+forth|2|d
+forthcoming|6|a
+fortify|6|v
+fortunate|4|a
+fortune|3|n
+forum|5|n
+forward|2|nva
+forwards|2|d
+fossil|4|na
+foster|5|va
+foul|5|nvad
+found|2|v
+foundation|4|n
+founder|4|n
+fountain|3|n
+fowl|6|n
+fox|2|n
+fraction|5|n
+fracture|6|nv
+fragile|4|a
+fragment|5|nv
+fragrance|6|n
+fragrant|6|a
+frame|4|nv
+framework|5|n
+franchise|5|n
+frank|3|a
+frantic|6|a
+fraud|5|n
+freak|6|nv
+free|1|vad
+freedom|2|n
+freeway|6|n
+freeze|3|nvV
+freezer|3|n
+freight|5|nv
+frequency|4|n
+frequent|3|va
+fresh|1|a
+freshman|4|n
+friction|6|n
+friend|1|n
+friendly|1|a
+friendship|2|n
+fries|2|n
+fright|3|n
+frighten|3|v
+frog|1|n
+from|1|p
+front|1|na
+frontier|5|n
+frost|4|nv
+frown|4|nv
+fruit|1|N
+frustrate|4|v
+frustration|4|n
+fry|2|nv
+fuel|3|nv
+fulfill|4|v
+fulfillment|4|n
+full|1|a
+fume|6|nv
+fun|1|N
+function|2|nv
+functional|4|a
+fund|3|nv
+fundamental|4|na
+funeral|4|n
+funny|1|a
+fur|3|N
+furious|4|a
+furnish|4|v
+furniture|2|n
+further|2|vad
+furthermore|4|d
+fury|6|N
+fuse|6|nv
+fuss|6|nv
+future|1|na
+gain|2|nv
+galaxy|5|n
+gallery|4|n
+gallon|3|n
+gallop|6|nv
+gamble|3|nv
+game|1|n
+gang|3|nv
+gangster|6|n
+gap|3|n
+garage|3|n
+garbage|2|n
+garden|1|nv
+gardener|2|n
+garlic|2|n
+garment|6|n
+gasoline|3|n
+gas|3|n
+gasp|5|nv
+gate|1|n
+gather|2|v
+gathering|5|n
+gauge|6|nv
+gay|6|na
+gaze|4|nv
+gear|4|nv
+gender|4|n
+gene|4|n
+general|2|na
+generate|5|v
+generation|4|n
+generator|5|n
+generosity|4|n
+generous|2|a
+genetic|5|a
+genetics|5|n
+genius|4|n
+genre|5|n
+gentle|2|a
+gentleman|2|n
+genuine|4|a
+geographical|6|a
+geography|3|n
+geometry|6|n
+germ|4|n
+gesture|3|nv
+get|1|vV
+ghost|1|n
+giant|1|na
+gift|1|n
+gifted|4|a
+gigantic|4|a
+giggle|4|nv
+ginger|4|n
+giraffe|2|n
+girl|1|n
+give|1|vV
+glacier|6|n
+glad|1|a
+glamorous|6|a
+glamour|6|n
+glance|3|nv
+glare|5|nv
+glass|1|n
+glasses|1|n
+gleam|6|nv
+glide|6|nv
+glimpse|4|nv
+glitter|6|nv
+global|3|a
+globe|4|n
+gloom|6|nv
+gloomy|5|a
+glorious|4|a
+glory|3|n
+glove|1|n
+gloves|1|n
+glow|3|nv
+glue|2|nv
+goal|2|n
+goalkeeper|6|n
+goat|2|n
+god|1|n
+goddess|1|n
+gold|2|aN
+golden|2|a
+golf|3|vN
+good|1|nad
+goodbye|1|n
+goods|4|n
+goodwill|6|n
+goose|2|N
+gorgeous|5|a
+gorilla|6|n
+gospel|6|n
+gossip|3|nv
+govern|2|v
+government|2|n
+governor|3|n
+gown|4|n
+grab|3|nv
+grace|4|vN
+graceful|4|a
+gracious|4|a
+grade|1|nv
+gradual|2|a
+graduate|3|nv
+graduation|4|n
+grain|2|n
+gram|2|n
+grammar|4|n
+grammatical|4|a
+grand|2|a
+grandfather|1|n
+grandmother|1|n
+grant|5|nv
+grape|2|n
+grapefruit|6|n
+graph|4|nv
+graphic|5|na
+grasp|3|nv
+grass|1|N
+grasshopper|3|n
+grassy|3|a
+grateful|4|a
+gratitude|4|n
+grave|4|na
+gravity|5|n
+gray|1|nva
+graze|6|v
+grease|6|nv
+greasy|4|a
+great|1|na
+greed|5|n
+greedy|3|a
+green|1|nva
+greenhouse|3|n
+greet|2|v
+greeting|4|n
+greetings|4|n
+grief|4|N
+grieve|5|v
+grill|5|nv
+grim|5|a
+grin|3|nv
+grind|4|nv
+grip|5|nv
+groan|6|nv
+grocery|3|n
+gross|5|nva
+ground|1|nv
+group|1|nv
+grow|1|vV
+growl|6|nv
+growth|2|n
+grumble|6|nv
+guarantee|4|nv
+guard|2|nv
+guardian|4|n
+guava|2|n
+guess|1|nv
+guest|2|n
+guidance|3|n
+guide|2|nv
+guideline|5|n
+guilt|4|N
+guilty|4|a
+guitar|1|n
+gulf|4|n
+gum|3|N
+gun|2|nv
+gut|5|nv
+guy|1|n
+gymnasium|2|n
+gym|2|n
+habit|1|n
+habitat|5|n
+habitual|4|a
+hacker|6|n
+hail|6|nv
+hair|1|N
+haircut|2|n
+hairdresser|3|n
+half|1|adN
+hall|2|n
+hallway|3|n
+halt|4|nv
+ham|1|n
+hamburger|2|n
+burger|2|n
+hammer|3|nv
+hamper|6|v
+hand|1|nv
+handful|3|n
+handicap|6|nv
+handicraft|6|n
+handkerchief|3|n
+handle|2|nv
+handsome|2|a
+handwriting|4|n
+handy|3|a
+hang|1|vV
+hanger|3|n
+happen|1|v
+happy|1|a
+harass|6|v
+harassment|6|n
+harbor|3|nv
+hard|1|ad
+harden|6|v
+hardly|2|d
+hardship|4|n
+hardware|4|n
+harm|3|vN
+harmful|3|a
+harmonica|6|n
+harmony|4|n
+harness|6|nv
+harsh|4|a
+harvest|3|nv
+haste|4|n
+hasten|4|v
+hasty|3|a
+hat|1|n
+hatch|3|nv
+hate|1|nv
+hateful|3|a
+hatred|4|n
+haul|5|nv
+haunt|6|nv
+have|1|v
+hawk|4|n
+hay|3|N
+hazard|5|nv
+him|1|p
+his|1|p
+himself|1|p
+head|1|nv
+headache|1|n
+headline|3|nv
+headphone|6|n
+headphones|6|n
+headquarters|3|n
+heal|3|v
+health|1|n
+healthful|6|a
+healthy|1|a
+heap|3|nv
+hear|1|vV
+heart|1|n
+hearty|6|a
+heat|1|vN
+heater|3|n
+heaven|2|n
+heavy|1|a
+hedge|6|nv
+heel|3|nv
+height|1|n
+heighten|6|v
+heir|5|n
+helicopter|4|n
+hell|3|n
+hello|1|n
+helmet|3|n
+help|1|nv
+helpful|1|a
+hemisphere|6|n
+hen|1|n
+hence|5|d
+herb|5|n
+herd|4|nv
+here|1|nd
+heritage|5|n
+hero|2|N
+heroine|2|n
+heroic|6|na
+heroin|6|n
+hesitate|3|v
+hesitation|4|n
+heterosexual|6|na
+hide|1|vV
+hierarchy|6|n
+high|1|nad
+highlight|5|nv
+highly|2|d
+highway|2|n
+hijack|6|nv
+hike|2|nv
+hill|1|n
+hint|3|nv
+hip|2|n
+hippopotamus|2|n
+hippo|2|n
+hire|3|nv
+historian|3|n
+historic|3|a
+historical|2|a
+history|1|n
+hit|1|nvV
+hive|4|n
+hoarse|6|a
+hobby|1|n
+hockey|5|n
+hold|1|nvV
+holder|3|n
+hole|2|n
+holiday|1|n
+hollow|3|nva
+holy|3|a
+home|1|nvad
+homeland|4|n
+homesick|3|a
+hometown|3|n
+homework|1|n
+homosexual|6|na
+honest|1|a
+honesty|3|n
+honey|1|n
+honeymoon|4|nv
+honor|3|vN
+honorable|5|a
+honorary|6|a
+hook|4|nv
+hop|2|nv
+hope|1|nv
+hopeful|3|a
+horizon|4|n
+horizontal|5|na
+hormone|5|n
+horn|3|n
+horrible|3|a
+horrify|4|v
+horror|3|N
+horse|1|n
+hose|4|nv
+hospitable|6|a
+hospital|1|n
+hospitality|6|n
+hospitalize|6|v
+host|2|n
+hostess|2|n
+hostage|5|n
+hostel|6|n
+hostile|5|a
+hostility|5|n
+hot|1|a
+hotel|1|n
+hour|1|n
+hourly|3|ad
+house|1|nv
+household|4|n
+housekeeper|3|n
+housewife|1|n
+housework|4|n
+housing|5|n
+hover|6|nv
+how|1|d
+however|1|d
+howl|5|nv
+hug|3|nv
+huge|2|a
+hum|3|v
+human|2|na
+humanity|4|n
+humble|2|a
+humid|3|a
+humidity|4|n
+humiliate|6|v
+humor|3|N
+humorous|3|a
+hunch|6|nv
+hundred|1|na
+hunger|3|N
+hungry|1|a
+hunt|2|nv
+hunter|2|n
+hurdle|6|nv
+hurricane|4|n
+hurry|2|nv
+hurt|1|nvV
+husband|1|n
+hush|4|nv
+hut|3|n
+hybrid|6|na
+hydrogen|4|n
+hygiene|6|n
+hypocrite|6|n
+hypothesis|5|N
+mine|1|p
+myself|1|p
+ice|1|N
+iceberg|6|n
+icon|5|n
+icy|3|a
+idea|1|n
+ideal|2|na
+identical|4|a
+identification|4|n
+identify|4|v
+identity|2|n
+ideology|5|n
+idiom|4|n
+idiot|5|n
+idle|4|va
+idol|4|n
+ignorance|4|n
+ignorant|4|a
+ignore|2|v
+ill|2|nad
+illuminate|6|v
+illusion|5|n
+illustrate|4|v
+illustration|4|n
+image|2|n
+imaginary|4|a
+imagination|3|n
+imaginative|4|a
+imagine|2|v
+imitate|4|v
+imitation|4|n
+immediate|3|a
+immense|5|a
+immigrant|4|n
+immigrate|4|v
+immigration|4|n
+imminent|6|a
+immune|5|a
+impact|4|nv
+imperative|6|na
+imperial|6|a
+implement|5|nv
+implication|5|n
+implicit|6|a
+imply|4|v
+import|3|nv
+importance|2|n
+important|1|a
+impose|4|v
+imposing|6|a
+impress|3|v
+impression|4|n
+impressive|2|a
+imprison|6|v
+imprisonment|6|n
+improve|2|v
+improvement|2|n
+impulse|5|n
+incentive|5|na
+inch|1|n
+incident|4|n
+incline|6|nv
+include|2|v
+including|4|p
+inclusive|6|a
+income|2|n
+incorporate|5|v
+increase|2|nv
+incredible|4|a
+incur|6|v
+indeed|2|d
+independence|2|n
+independent|2|a
+index|5|nv
+indicate|2|v
+indication|4|n
+indifference|6|n
+indifferent|5|a
+indigenous|5|a
+indignant|6|a
+indispensable|5|a
+individual|2|na
+indoor|3|a
+indoors|3|d
+induce|6|v
+indulge|5|v
+industrial|3|a
+industrialize|6|v
+industry|2|n
+inevitable|5|a
+infant|4|n
+infect|5|v
+infection|4|n
+infectious|6|a
+infer|6|v
+inferior|3|na
+infinite|5|a
+inflation|4|n
+inflict|6|v
+influence|2|nv
+influential|4|a
+inform|3|v
+information|3|n
+informative|4|a
+infrastructure|5|N
+ingredient|4|n
+inhabit|6|v
+inhabitant|6|n
+inherent|5|a
+inherit|5|v
+initial|4|nva
+initiate|5|nva
+initiative|5|na
+inject|5|v
+injection|5|n
+injure|4|v
+injury|3|n
+injustice|6|n
+ink|2|vN
+inland|6|nad
+inn|3|n
+inner|3|a
+inning|5|n
+innocence|4|n
+innocent|3|a
+innovation|5|n
+innovative|5|a
+innumerable|6|a
+input|4|vN
+inquire|6|v
+inquiry|5|n
+insane|5|a
+insect|1|n
+insert|4|nv
+inside|1|nad
+insight|5|n
+insist|2|v
+insistence|6|n
+inspect|3|v
+inspection|4|n
+inspector|3|n
+inspiration|4|n
+inspire|4|v
+install|4|v
+installation|5|n
+instance|2|n
+instant|2|na
+instead|2|d
+instinct|4|n
+instinctive|6|a
+institute|5|nv
+institution|5|n
+instruct|4|v
+instruction|2|n
+instructor|4|n
+instrument|2|n
+insult|4|nv
+insurance|4|n
+intact|5|a
+intake|6|n
+integrate|5|v
+integration|5|n
+integrity|5|N
+intellect|6|n
+intellectual|4|na
+intelligence|4|n
+intelligent|3|a
+intend|4|v
+intense|4|a
+intensify|5|v
+intensity|4|n
+intensive|4|a
+intent|5|na
+intention|4|n
+interact|4|v
+interaction|4|n
+interest|1|nv
+interested|1|a
+interesting|1|a
+interfere|4|v
+interference|5|n
+interior|5|na
+intermediate|4|nva
+internal|2|a
+international|2|a
+internet|2|n
+interpret|4|v
+interpretation|5|n
+interpreter|6|n
+interrupt|3|v
+interruption|4|n
+intersection|6|n
+interval|5|n
+intervene|6|v
+intervention|5|n
+interview|1|nv
+intimacy|6|n
+intimate|4|na
+intimidate|6|v
+into|1|p
+intonation|6|n
+intrigue|6|nv
+introduce|2|v
+introduction|2|n
+intrude|6|v
+intruder|6|n
+intuition|4|n
+invade|4|v
+invaluable|6|a
+invariably|6|d
+invasion|4|n
+invent|3|v
+invention|4|n
+inventor|3|n
+inventory|6|nv
+invest|4|v
+investment|4|n
+investigate|3|v
+investigation|4|n
+investigator|5|n
+invitation|3|n
+invite|1|v
+involve|4|v
+involvement|4|n
+iron|2|nva
+ironic|6|a
+irony|5|N
+irritable|6|a
+irritate|6|v
+island|1|n
+isle|6|n
+isolate|4|v
+isolation|4|n
+issue|4|nv
+its|1|p
+itself|1|p
+itch|6|nv
+item|1|n
+ivory|3|na
+ivy|6|n
+jacket|1|n
+jade|6|n
+jail|3|nv
+jam|2|nv
+janitor|6|n
+jar|3|n
+jasmine|6|n
+jaw|3|n
+jazz|3|n
+jealous|3|a
+jealousy|4|n
+jeans|1|n
+jeep|3|n
+jelly|3|n
+jet|3|nv
+jewel|3|n
+jewelry|3|n
+jingle|6|nv
+job|1|n
+jockey|6|nv
+jog|2|nv
+join|1|nv
+joint|2|na
+joke|1|nv
+jolly|6|nvad
+journal|2|n
+journalism|5|n
+journalist|5|n
+journey|3|nv
+joy|1|N
+joyful|3|a
+joyous|6|a
+judge|2|nv
+judgment|2|n
+judgement|2|n
+judicial|5|a
+jug|5|nv
+juice|1|N
+juicy|3|a
+jump|1|nv
+junction|6|n
+jungle|3|n
+junior|3|na
+junk|3|nv
+jury|5|n
+just|1|ad
+justice|2|n
+justify|5|v
+juvenile|5|na
+kangaroo|3|n
+keen|4|a
+keep|1|nvV
+keeper|2|n
+ketchup|2|n
+kettle|4|n
+key|1|nva
+keyboard|3|n
+kick|1|nv
+kid|1|nv
+kidnap|5|v
+kidney|3|n
+kill|1|nv
+kilogram|2|n
+kilometer|3|n
+kin|6|na
+kind|1|na
+kindergarten|3|n
+kindle|6|v
+king|1|n
+kingdom|3|n
+kiss|1|nv
+kit|3|n
+kitchen|1|n
+kite|1|n
+knee|1|nv
+kneel|4|vV
+knife|1|nv
+knight|3|n
+knit|3|nv
+knob|4|n
+knock|1|nv
+knot|3|nv
+know|1|vV
+knowledge|1|n
+knowledgeable|6|a
+koala|3|n
+label|3|nv
+labor|4|nv
+laboratory|4|n
+lab|4|n
+lace|3|vN
+lack|2|nv
+lad|6|n
+ladder|3|n
+lady|2|n
+ladybug|2|n
+lag|4|nv
+lake|1|n
+lamb|2|nv
+lamp|1|n
+land|1|nv
+landlady|6|n
+landlord|5|n
+landmark|4|n
+landscape|4|nv
+landslide|6|n
+lane|2|n
+language|1|n
+lantern|2|n
+lap|2|n
+large|1|a
+largely|4|d
+laser|5|n
+last|1|nvad
+late|1|ad
+lately|3|d
+later|1|d
+latest|2|a
+latitude|6|n
+latter|2|a
+laugh|1|nv
+laughter|3|n
+launch|4|nv
+laundry|3|n
+lavish|6|a
+law|2|n
+lawful|4|a
+lawmaker|5|n
+lawn|3|n
+lawsuit|5|n
+lawyer|1|n
+lay|2|vV
+layer|5|nv
+layman|6|n
+layout|6|n
+lazy|1|a
+lead|1|nvV
+leader|1|n
+leadership|2|n
+leaf|2|N
+league|5|nv
+leak|3|nv
+lean|4|va
+leap|3|nv
+learn|1|v
+learned|4|a
+learning|3|n
+lease|6|n
+least|1|ad
+leather|3|n
+leave|1|nv
+lecture|4|nv
+lecturer|4|n
+left|1|nad
+leg|1|n
+legacy|5|n
+legal|2|a
+legend|4|n
+legendary|5|a
+legislation|5|n
+legislative|5|a
+legislator|6|n
+legitimate|5|va
+leisure|3|N
+leisurely|4|ad
+lemon|1|n
+lemonade|3|n
+lend|2|vV
+length|2|n
+lengthen|4|v
+lengthy|6|a
+lens|2|n
+leopard|3|n
+lesbian|6|a
+less|1|ad
+lessen|6|v
+lesson|1|n
+lest|5|p
+let|1|vV
+lethal|6|a
+letter|1|n
+lettuce|3|n
+level|1|na
+liability|5|n
+liable|6|a
+liar|4|n
+liberal|2|a
+liberate|6|v
+liberation|6|n
+liberty|3|n
+librarian|4|n
+library|1|n
+license|4|nv
+lick|3|nv
+lid|2|n
+lie|1|nvV
+lieutenant|6|n
+life|1|N
+lifeguard|4|n
+lifelong|6|a
+lifetime|3|n
+lift|2|nv
+light|1|nvadV
+lighten|6|v
+lighthouse|3|n
+lightning|3|n
+like|1|nv
+likelihood|5|n
+likely|2|ad
+likewise|5|d
+lily|3|n
+limb|3|n
+limit|2|nv
+limitation|4|n
+limp|6|nv
+line|1|nv
+linen|4|n
+liner|6|n
+linger|6|v
+lining|6|n
+link|2|nv
+lion|1|n
+lip|1|n
+lipstick|4|n
+liquid|2|n
+liquor|4|n
+list|1|nv
+listen|1|v
+listener|2|n
+liter|6|n
+literacy|6|n
+literal|6|a
+literary|4|a
+literate|6|na
+literature|4|n
+litter|3|nv
+little|1|nad
+live|1|va
+lively|3|a
+liver|2|n
+livestock|6|n
+lizard|6|n
+load|2|nv
+loaf|3|n
+loan|4|nv
+lobby|3|n
+lobster|4|n
+local|2|na
+locate|3|v
+location|3|n
+lock|3|nv
+locker|6|n
+lodge|6|nv
+lofty|6|a
+log|3|nv
+logic|4|n
+logical|4|a
+logo|6|n
+lollipop|3|n
+lone|2|a
+lonely|1|a
+lonesome|6|a
+long|1|vad
+longevity|6|n
+longitude|6|n
+look|1|nv
+loop|5|n
+loose|3|a
+loosen|4|v
+lord|3|n
+lose|1|vV
+loser|3|n
+loss|2|n
+lot|1|n
+lotion|6|n
+lottery|6|n
+lotus|6|n
+loud|1|ad
+loudspeaker|6|n
+lounge|5|nv
+lousy|4|a
+love|1|nv
+lovely|1|a
+lover|3|n
+low|1|nad
+lower|2|v
+loyal|4|a
+loyalty|4|n
+luck|2|n
+lucky|1|a
+lucrative|6|a
+luggage|3|n
+lullaby|6|n
+lump|5|nv
+lunar|6|a
+lunch|1|nv
+lung|3|n
+lure|6|nv
+lush|6|a
+luxurious|4|a
+luxury|4|n
+machine|1|nv
+machinery|4|n
+mad|1|a
+madam|6|n
+magazine|2|n
+magic|1|aN
+magical|3|a
+magician|3|n
+magnet|3|n
+magnetic|4|a
+magnificent|4|a
+magnify|6|v
+maid|3|n
+maiden|6|na
+mail|1|vN
+main|1|na
+mainland|6|n
+mainstream|5|n
+maintain|2|v
+maintenance|5|n
+majestic|6|a
+majesty|6|n
+major|2|nva
+majority|3|n
+make|1|vV
+makeup|4|n
+male|2|na
+mall|3|n
+mammal|5|n
+man|1|vN
+manage|2|v
+management|2|n
+manager|2|n
+mandate|5|n
+mango|2|n
+manifest|5|va
+manipulate|5|v
+mankind|3|n
+humankind|3|n
+manner|2|n
+mansion|5|n
+manual|4|na
+manufacture|4|nv
+manufacturer|4|n
+manuscript|6|n
+many|1|a
+map|1|nv
+maple|6|n
+mar|6|v
+marathon|4|n
+marble|3|n
+march|3|nv
+margin|4|n
+marginal|6|a
+marine|5|na
+mark|1|nv
+marker|3|n
+market|1|nv
+marriage|2|n
+married|1|a
+marry|2|v
+martial|6|a
+marvel|6|nv
+marvelous|3|a
+masculine|5|na
+mask|2|nv
+mass|2|n
+massage|5|nv
+massive|5|a
+master|2|nv
+masterpiece|5|n
+mastery|6|n
+mat|2|n
+match|2|n
+mate|2|nv
+material|2|n
+mathematical|3|a
+mathematics|1|n
+math|1|n
+matter|1|nv
+mattress|5|n
+mature|2|a
+maturity|4|n
+maximum|4|na
+may|1|p
+maybe|1|d
+mayor|3|n
+meadow|3|n
+meal|1|n
+mean|1|va
+meaning|2|n
+meaningful|3|a
+means|2|n
+meantime|5|nd
+meanwhile|3|nd
+measurable|4|a
+measure|2|v
+measurement|2|n
+measures|4|n
+meat|1|N
+mechanic|4|n
+mechanical|4|a
+mechanism|5|n
+medal|3|n
+media|1|N
+mediate|6|v
+medical|2|a
+medication|5|n
+medicine|1|n
+medieval|6|a
+meditate|6|v
+meditation|6|n
+medium|1|a
+meet|1|vV
+meeting|1|n
+melancholy|6|na
+melody|2|n
+melon|3|n
+melt|3|v
+member|1|n
+membership|2|n
+memorable|4|a
+memorial|4|na
+memorize|4|v
+memory|2|n
+mend|3|v
+mental|3|a
+mentality|6|n
+mention|2|nv
+mentor|5|n
+menu|1|n
+merchandise|6|nv
+merchant|4|n
+mercy|4|n
+mere|4|a
+merge|5|v
+merit|4|n
+mermaid|6|n
+merry|3|a
+mess|3|nv
+message|2|n
+messenger|4|n
+messy|4|a
+metal|2|na
+metaphor|5|n
+meter|2|n
+method|2|n
+metropolitan|5|na
+microphone|3|n
+mike|3|n
+microscope|4|n
+microwave|3|nv
+middle|1|na
+midnight|2|n
+midst|5|n
+mighty|3|a
+migrant|6|na
+migration|5|n
+mild|4|a
+mile|2|n
+milestone|5|n
+military|2|na
+milk|1|N
+mill|4|nv
+million|1|n
+millionaire|4|n
+mimic|6|nv
+mind|1|nv
+miner|4|n
+mineral|4|n
+mingle|6|v
+miniature|5|na
+minimal|5|a
+minimize|5|v
+minimum|4|na
+minister|4|n
+ministry|4|n
+minor|2|na
+minority|2|n
+mint|5|n
+minus|3|na
+minute|1|n
+miracle|3|n
+miraculous|6|a
+mirror|2|nv
+miscellaneous|6|a
+mischief|4|n
+mischievous|6|a
+miserable|4|a
+misery|3|n
+misfortune|4|n
+mislead|4|v
+miss|1|nv
+missile|3|n
+missing|3|a
+mission|3|n
+missionary|5|na
+mist|3|nv
+mistake|1|nv
+mistress|6|n
+misunderstand|4|v
+mix|2|nv
+mixture|2|n
+moan|5|nv
+mob|3|nv
+mobile|3|a
+mobilize|6|v
+mock|5|nva
+mode|5|n
+model|2|nv
+moderate|4|a
+modern|1|a
+modernization|6|n
+modernize|6|v
+modest|4|a
+modesty|4|n
+modify|5|v
+moist|3|a
+moisture|3|n
+molecule|5|n
+moment|1|n
+momentum|6|n
+monarch|6|n
+monetary|6|a
+money|1|N
+monitor|4|nv
+monk|3|n
+monkey|1|n
+monopoly|5|n
+monotony|6|n
+monster|3|n
+monstrous|6|a
+month|1|n
+monthly|3|nad
+monument|4|n
+mood|2|n
+moody|6|a
+moon|1|n
+mop|2|nv
+moral|3|na
+morale|6|n
+morality|5|n
+more|1|ad
+moreover|4|d
+morning|1|n
+mortal|6|na
+mortality|5|n
+mortgage|5|n
+mosquito|3|n
+most|1|ad
+mostly|3|d
+motel|3|n
+moth|3|n
+mother|1|n
+motherhood|6|n
+motion|2|n
+motivate|4|v
+motivation|4|n
+motive|5|n
+motor|3|n
+motorcycle|2|n
+motto|6|n
+mound|6|nv
+mount|5|nv
+mountain|1|n
+mountainous|4|a
+mourn|6|v
+mournful|6|a
+mouse|1|N
+mouth|1|nv
+move|1|v
+movement|1|n
+movie|1|n
+film|1|n
+mow|6|v
+mister|1|n
+much|1|ad
+mud|1|N
+muddy|4|a
+mug|2|n
+mule|4|n
+multiple|4|a
+multiply|3|v
+mumble|5|nv
+municipal|5|a
+murder|3|nv
+murderer|4|n
+murmur|4|nv
+muscle|3|n
+muscular|5|a
+muse|6|n
+museum|1|n
+mushroom|3|nv
+music|1|n
+musical|2|na
+musician|2|n
+must|1|n
+mustache|6|n
+mustard|5|n
+mute|6|nva
+mutual|4|a
+mysterious|4|a
+mystery|3|n
+myth|5|n
+nag|6|nv
+nail|2|n
+naive|5|a
+naked|3|a
+name|1|nv
+namely|4|d
+nap|3|nv
+napkin|3|n
+narrate|6|v
+narrative|5|na
+narrator|6|n
+narrow|2|va
+nasty|5|a
+nation|2|n
+national|1|a
+nationalism|6|n
+nationality|4|n
+native|3|na
+natural|2|a
+nature|1|N
+naughty|2|a
+navigate|6|v
+navigation|6|n
+navy|3|n
+near|1|vad
+nearby|2|ad
+nearly|2|d
+nearsighted|6|a
+neat|3|a
+necessary|2|a
+necessity|3|n
+neck|1|n
+necklace|2|n
+necktie|3|n
+need|1|nv
+needle|2|n
+needy|4|a
+negative|2|na
+neglect|4|nv
+negotiate|4|v
+negotiation|5|n
+neighbor|2|n
+neighborhood|3|n
+neither|2|ad
+nephew|2|n
+nerve|2|n
+nervous|2|a
+nest|3|nv
+net|1|nv
+network|2|nv
+neutral|5|na
+never|1|d
+nevertheless|4|d
+new|1|a
+news|1|N
+newspaper|1|n
+next|1|ad
+nice|1|a
+nickel|6|nv
+nickname|3|nv
+niece|2|n
+night|1|n
+nightmare|4|n
+nope|1|nad
+noble|4|na
+nobody|1|n
+nod|2|nv
+noise|1|n
+noisy|1|a
+nominate|5|v
+nomination|5|n
+nominee|5|n
+none|2|d
+nonprofit|5|a
+nonsense|4|n
+noodle|2|n
+noon|1|N
+nor|2|p
+norm|5|n
+normal|3|a
+north|1|nad
+northern|2|a
+nose|1|n
+nostril|6|n
+not|1|d
+notable|6|na
+note|1|nv
+notebook|2|n
+nothing|1|n
+notice|1|nv
+noticeable|5|a
+notify|5|v
+notion|5|n
+notorious|6|a
+nourish|6|v
+nourishment|6|n
+novel|2|na
+novelist|3|n
+novice|6|n
+now|1|nd
+nowadays|4|d
+nowhere|5|d
+nuclear|4|a
+nucleus|6|n
+nude|6|na
+number|1|nv
+numerous|4|a
+nun|3|n
+nurse|1|nv
+nursery|4|n
+nurture|6|nv
+nut|2|n
+nutrient|5|na
+nutrition|5|n
+nutritious|4|a
+okay|1|nvad
+oak|3|n
+oasis|6|n
+oath|6|n
+oatmeal|6|n
+obedience|4|n
+obedient|4|a
+obey|2|v
+object|2|nv
+objection|4|n
+objective|4|na
+obligation|5|n
+oblige|6|v
+obscure|5|va
+observation|4|n
+observe|3|v
+observer|5|n
+obsess|6|v
+obstacle|4|n
+obstinate|6|a
+obtain|4|v
+obvious|2|a
+occasion|3|n
+occasional|4|a
+occupation|4|n
+occupy|4|v
+occur|2|vD
+occurrence|6|n
+ocean|2|n
+octopus|6|n
+odd|3|a
+odds|5|n
+odor|6|n
+off|1|ad
+offend|4|v
+offense|4|n
+offensive|4|a
+offer|2|nv
+offering|5|n
+office|1|n
+officer|1|n
+official|2|na
+offshore|6|a
+offspring|6|n
+often|1|d
+oil|1|vN
+old|1|a
+olive|5|na
+omit|3|vD
+once|1|nd
+ongoing|3|a
+onion|3|n
+online|1|a
+only|1|ad
+onto|3|p
+open|1|va
+opera|4|n
+operate|2|v
+operation|3|n
+operational|5|a
+operative|6|a
+operator|2|n
+opinion|2|n
+opponent|5|n
+opportunity|3|n
+oppose|4|v
+opposite|3|nad
+opposition|5|n
+oppress|6|v
+oppression|6|n
+opt|5|v
+optimism|5|n
+optimistic|3|a
+option|4|n
+optional|5|a
+oral|3|na
+orange|1|na
+orbit|4|nv
+orchard|5|n
+orchestra|4|n
+ordeal|6|n
+order|1|nv
+orderly|6|na
+ordinary|2|a
+organ|2|n
+organic|3|a
+organism|5|n
+organization|2|n
+organize|3|v
+organizer|6|n
+orient|6|nv
+oriental|6|na
+orientation|4|n
+origin|2|n
+original|3|na
+originality|5|n
+originate|6|v
+ornament|6|nv
+orphan|4|nv
+orphanage|6|n
+orthodox|6|a
+other|1|a
+otherwise|4|d
+ounce|6|n
+out|1|nvad
+outbreak|6|n
+outcome|4|n
+outdoor|3|a
+outdoors|3|d
+outer|3|a
+outfit|5|nv
+outgoing|6|a
+outing|6|n
+outlaw|6|nv
+outlet|5|n
+outline|3|nv
+outlook|6|n
+outnumber|6|v
+output|5|nv
+outrage|6|nv
+outrageous|6|a
+outright|6|ad
+outset|6|n
+outside|1|nad
+outsider|5|n
+outskirts|6|n
+outstanding|4|a
+outward|6|a
+outwards|6|d
+oval|4|na
+oven|3|n
+over|1|d
+overall|5|nad
+overcoat|4|n
+overcome|4|v
+overdo|6|v
+overflow|6|nv
+overhead|5|nad
+overhear|6|v
+overlap|6|nv
+overlook|4|v
+overnight|4|ad
+overseas|3|ad
+oversee|5|v
+overtake|5|v
+overthrow|4|v
+overturn|5|nv
+overwhelm|5|v
+overwork|6|nv
+owe|3|v
+owl|3|n
+own|1|va
+owner|2|n
+ownership|3|n
+oxygen|4|n
+oyster|6|n
+ozone|6|n
+pace|4|nv
+pack|1|nv
+package|1|n
+packet|6|n
+pad|3|nv
+paddle|6|nv
+page|1|n
+pain|2|nv
+painful|2|a
+paint|1|nv
+painter|3|n
+painting|2|n
+pair|1|n
+pajamas|2|n
+pal|3|n
+palace|3|n
+pale|2|a
+palm|3|n
+pan|2|n
+pancake|3|n
+panda|2|n
+panel|4|n
+panic|3|vN
+pants|1|n
+papaya|2|n
+paper|1|nv
+paperback|6|n
+parachute|4|nv
+parade|3|nv
+paradise|3|n
+paradox|6|n
+paragraph|4|n
+parallel|5|nva
+paralyze|6|v
+parcel|3|nv
+pardon|2|nv
+parent|1|n
+parents|1|n
+park|1|nv
+parliament|6|n
+parrot|3|nv
+part|1|nv
+partial|4|a
+participant|5|n
+participate|2|v
+participation|4|n
+particle|5|n
+particular|2|a
+partly|5|d
+partner|2|n
+partnership|4|n
+party|1|nv
+pass|1|nv
+passage|3|n
+passenger|3|n
+passion|3|n
+passionate|5|a
+passive|4|a
+passport|3|n
+password|2|n
+past|1|adN
+pasta|4|N
+paste|2|nv
+pastime|6|n
+pastry|5|n
+pat|3|nv
+patch|5|nv
+patent|5|nva
+path|2|n
+pathetic|5|a
+patience|3|n
+patient|2|na
+patriot|6|n
+patriotic|6|a
+patrol|5|nv
+patron|5|n
+pattern|2|nv
+pause|3|nv
+pave|3|v
+pavement|3|n
+paw|4|nv
+pay|1|vV
+payment|1|n
+pea|3|n
+peace|2|N
+peaceful|2|a
+peach|2|n
+peacock|6|n
+peak|2|nv
+peanut|3|n
+pear|2|n
+pearl|3|n
+peasant|5|n
+pebble|6|n
+peculiar|4|a
+pedal|5|nv
+pedestrian|5|na
+peek|6|nv
+peel|3|nv
+peep|4|nv
+peer|4|nv
+pen|1|nv
+penalty|4|n
+pencil|1|n
+pending|6|a
+penetrate|5|v
+penguin|3|n
+peninsula|6|n
+penny|3|n
+pension|5|nv
+people|1|nv
+pepper|3|N
+per|2|p
+perceive|5|v
+percent|4|n
+percentage|4|n
+perception|5|n
+perch|6|nv
+perfect|2|nva
+perfection|4|n
+perform|3|v
+performance|3|n
+performer|5|n
+perfume|4|nv
+perhaps|1|d
+peril|6|nv
+period|2|n
+perish|6|v
+permanent|4|a
+permissible|6|a
+permission|3|n
+permit|3|nvD
+persevere|6|v
+persist|5|v
+persistence|6|n
+persistent|6|a
+person|1|n
+personal|2|a
+personality|2|n
+personnel|5|n
+perspective|5|na
+persuade|3|v
+persuasion|4|n
+persuasive|4|a
+pessimism|5|n
+pessimistic|4|a
+pest|4|n
+pet|1|nv
+petition|5|n
+petrol|6|n
+petroleum|6|n
+petty|5|a
+pharmacist|6|n
+pharmacy|6|n
+phase|5|nv
+phenomenon|4|N
+philosopher|4|n
+philosophical|4|a
+philosophy|4|n
+photograph|1|nv
+photo|1|nv
+photographer|3|n
+photographic|5|a
+photography|4|n
+phrase|2|nv
+physical|4|a
+physician|4|n
+physicist|4|n
+physics|4|n
+pianist|6|n
+piano|1|n
+pick|1|nv
+pickle|4|n
+pickpocket|6|n
+pickup|5|n
+picnic|1|nv
+picture|1|nv
+pie|1|n
+piece|1|nv
+pier|5|n
+pig|1|nv
+pigeon|3|n
+pile|3|nv
+pilgrim|6|n
+pill|3|n
+pillar|5|n
+pillow|2|n
+pilot|3|nv
+pimple|6|n
+pin|1|nv
+pinch|6|nv
+pine|3|n
+pineapple|3|n
+pink|1|na
+pint|3|n
+pioneer|4|nv
+pipe|1|nv
+pipeline|5|n
+pirate|5|nv
+pit|3|n
+pitch|3|nv
+pitcher|5|n
+pity|3|vN
+pizza|2|n
+place|1|nv
+placement|5|n
+plague|6|n
+plain|2|na
+plan|1|nv
+planet|1|n
+plant|1|nv
+plantation|6|n
+plastic|3|na
+plate|1|n
+platform|2|n
+play|1|nv
+player|1|n
+playful|3|a
+playground|2|n
+playwright|6|n
+plea|5|n
+plead|5|v
+pleasant|2|a
+please|1|v
+pleasure|1|n
+pledge|5|nv
+plentiful|4|a
+plenty|3|nd
+plot|4|nv
+plow|6|nv
+plug|3|nv
+plum|4|n
+plumber|4|n
+plunge|5|nv
+plural|5|na
+plus|2|na
+pneumonia|6|n
+pocket|1|nv
+poem|2|n
+poet|2|n
+poetic|5|a
+poetry|2|n
+point|1|nv
+poison|2|nv
+poisonous|4|a
+poke|5|nv
+polar|6|a
+pole|3|n
+police|1|nv
+policeman|2|n
+cop|2|n
+policy|2|n
+polish|4|nv
+polite|1|a
+political|3|a
+politician|3|n
+politics|3|n
+poll|3|nv
+pollute|3|v
+pollution|3|n
+pond|1|n
+ponder|6|v
+pony|6|n
+pool|1|nv
+poor|1|a
+pop|2|na
+popcorn|1|n
+popular|1|a
+popularity|4|n
+populate|6|v
+population|2|n
+porcelain|3|n
+porch|5|n
+pork|2|N
+port|2|n
+portable|4|a
+porter|6|n
+portfolio|5|n
+portion|3|nv
+portrait|3|n
+portray|4|v
+pose|2|nv
+position|2|nv
+positive|2|na
+possess|4|v
+possession|4|n
+possibility|2|n
+possible|1|a
+post|2|nvd
+postage|4|n
+postcard|2|n
+poster|3|n
+postpone|3|v
+postponement|3|n
+posture|6|nv
+pot|1|nv
+potato|1|n
+potent|6|a
+potential|4|na
+pottery|3|n
+poultry|6|n
+pound|2|n
+pour|3|v
+poverty|3|n
+powder|3|nv
+power|1|nv
+powerful|2|a
+practical|3|a
+practice|1|nv
+practitioner|5|n
+praise|2|vN
+pray|2|v
+prayer|2|n
+preach|6|v
+precaution|5|n
+precede|6|v
+precedent|6|n
+precious|3|a
+precise|4|a
+precision|6|n
+predator|5|n
+predecessor|6|n
+predict|4|v
+prediction|4|n
+prefer|2|vD
+preference|5|n
+pregnancy|4|n
+pregnant|4|a
+prehistoric|6|a
+prejudice|5|nv
+preliminary|5|na
+premature|5|a
+premier|5|na
+premiere|6|n
+premise|5|n
+premium|5|n
+preparation|3|n
+prepare|1|v
+prescribe|5|v
+prescription|5|n
+presence|3|n
+present|1|nva
+presentation|4|n
+preservation|4|n
+preserve|4|v
+preside|6|v
+presidency|5|n
+president|2|n
+presidential|5|a
+press|2|nv
+pressure|2|nv
+prestige|6|N
+presumably|5|d
+presume|5|v
+pretend|3|v
+pretty|1|ad
+prevail|5|v
+prevent|3|v
+prevention|4|n
+preventive|6|na
+preview|6|nv
+previous|3|a
+prey|5|vN
+price|1|nv
+priceless|6|a
+pride|2|vN
+priest|2|n
+primary|2|a
+prime|4|na
+primitive|4|a
+prince|2|n
+princess|2|n
+principal|2|na
+principle|2|n
+print|2|nv
+printer|2|n
+prior|5|nad
+priority|4|n
+prison|2|n
+prisoner|2|n
+privacy|4|n
+private|2|a
+privatize|6|v
+privilege|4|nv
+prize|2|nv
+probable|3|a
+probably|1|d
+probe|6|n
+problem|1|n
+procedure|4|n
+proceed|4|v
+process|3|nv
+procession|6|n
+proclaim|5|v
+produce|2|nv
+producer|3|n
+product|3|n
+production|2|n
+productive|4|a
+productivity|5|n
+profession|4|n
+professional|4|na
+professor|3|n
+proficiency|6|n
+profile|5|nv
+profit|3|nv
+profitable|4|a
+profound|5|a
+program|1|nv
+progress|2|nv
+progressive|5|na
+prohibit|5|v
+prohibition|6|n
+project|2|n
+projection|5|n
+prolong|5|v
+prominent|4|a
+promise|2|nv
+promising|4|a
+promote|3|v
+promotion|4|n
+prompt|4|nva
+prone|5|a
+pronounce|3|v
+pronunciation|4|n
+proof|3|n
+propaganda|5|n
+propel|6|v
+proper|2|a
+property|3|n
+prophet|5|n
+proportion|5|nv
+proposal|4|n
+propose|2|v
+prose|6|n
+prosecute|6|v
+prosecution|5|n
+prospect|5|nv
+prospective|6|a
+prosper|4|v
+prosperity|4|n
+prosperous|4|a
+protect|2|v
+protection|3|n
+protective|2|a
+protein|4|n
+protest|4|nv
+prototype|6|n
+proud|1|a
+prove|2|v
+proverb|6|n
+provide|2|v
+province|5|n
+provincial|6|na
+provision|5|n
+provisional|6|a
+provoke|5|v
+psychiatry|6|n
+psychic|6|a
+psychological|4|a
+psychologist|4|n
+psychology|4|n
+psychotherapy|6|n
+pub|3|n
+public|1|na
+publication|4|n
+publicity|4|n
+publicize|6|v
+publish|4|v
+publisher|4|n
+pudding|2|n
+puff|6|nv
+pull|1|nv
+pulse|5|nv
+pump|3|nv
+pumpkin|2|n
+punch|3|nv
+punctual|6|a
+punish|2|v
+punishment|2|n
+pupil|2|n
+puppet|3|n
+puppy|2|n
+purchase|5|nv
+pure|3|a
+purify|6|v
+purity|6|n
+purple|2|na
+purpose|2|n
+purse|3|n
+pursue|4|v
+pursuit|4|n
+push|1|nv
+put|1|vV
+puzzle|2|nv
+pyramid|5|n
+quake|6|nv
+qualification|6|n
+qualify|5|v
+quality|2|n
+quantity|2|n
+quarrel|4|nv
+quarter|1|n
+queen|1|n
+queer|3|a
+quest|5|n
+question|1|nv
+questionnaire|5|n
+quick|1|ad
+quiet|1|nva
+quilt|4|nv
+quit|3|vV
+quite|1|d
+quiver|5|nv
+quiz|2|N
+quota|5|n
+quotation|4|n
+quote|3|nv
+rabbit|1|n
+race|1|nv
+racial|3|a
+racism|5|n
+rack|5|nv
+radar|4|n
+radiant|6|na
+radiate|6|va
+radiation|5|n
+radical|5|na
+radio|1|nv
+radioactive|6|a
+radish|6|n
+radius|6|n
+rag|3|n
+rage|4|vN
+ragged|5|a
+raid|5|nv
+rail|5|n
+railroad|2|n
+railway|2|n
+rain|1|vN
+rainbow|1|n
+raincoat|2|n
+rainfall|4|n
+rainy|1|a
+raise|1|nv
+raisin|4|n
+rally|5|nv
+ranch|5|nv
+random|5|a
+range|2|nv
+rank|3|nv
+rap|6|n
+rapid|2|a
+rare|2|a
+rash|6|na
+rat|2|n
+rate|3|nv
+rather|2|d
+ratify|6|v
+ratio|5|n
+rational|5|a
+rattle|5|nv
+raw|3|a
+ray|3|n
+razor|3|n
+reach|1|nv
+react|3|v
+reaction|3|n
+read|1|vV
+ready|1|va
+real|1|a
+realism|5|n
+realistic|4|a
+reality|2|n
+realization|6|n
+realize|2|v
+really|1|d
+realm|5|n
+reap|6|v
+rear|5|na
+reason|1|nv
+reasonable|3|a
+reassure|5|v
+rebel|4|nv
+rebellion|5|n
+recall|4|nv
+receipt|3|n
+receive|2|v
+receiver|3|n
+recent|2|a
+reception|4|n
+recession|5|n
+recipe|4|n
+recipient|5|na
+recite|5|v
+reckless|6|a
+reckon|6|v
+recognition|4|n
+recognize|3|v
+recommend|5|v
+recommendation|5|n
+reconcile|6|v
+record|2|nv
+recorder|3|n
+recover|2|v
+recovery|4|n
+recreation|4|n
+recreational|6|a
+recruit|5|nv
+rectangle|3|n
+recycle|4|v
+red|1|na
+reduce|3|v
+reduction|4|n
+redundancy|6|n
+reef|6|n
+refer|4|vD
+referee|6|nv
+reference|4|n
+referendum|6|n
+refine|6|v
+refinement|6|n
+reflect|4|v
+reflection|4|n
+reflective|6|a
+reform|4|nv
+refresh|6|v
+refreshment|6|n
+refreshments|6|n
+refrigerator|2|n
+fridge|2|n
+refuge|5|n
+refugee|4|n
+refund|4|nv
+refusal|4|n
+refuse|2|v
+refute|6|v
+regard|2|nv
+regarding|4|p
+regardless|5|ad
+regime|5|n
+region|2|n
+regional|3|a
+register|4|nv
+registration|4|n
+regret|3|nvD
+regular|2|na
+regulate|4|v
+regulation|4|n
+rehabilitate|6|v
+rehearsal|5|n
+rehearse|6|v
+reign|6|nv
+reinforce|5|v
+reject|2|v
+rejection|4|n
+rejoice|6|v
+relate|2|v
+relation|2|n
+relationship|2|n
+relative|1|na
+relax|3|v
+relaxation|4|n
+relay|6|nv
+release|3|nv
+relentless|6|a
+relevant|4|a
+reliable|3|a
+reliance|6|n
+reliant|6|a
+relic|6|n
+relief|3|n
+relieve|4|v
+religion|2|n
+religious|3|a
+reluctant|4|a
+rely|3|v
+remain|3|v
+remainder|6|n
+remark|4|nv
+remarkable|4|a
+remedy|4|nv
+remember|1|v
+remind|3|v
+reminder|5|n
+reminiscent|6|a
+remote|3|a
+removal|5|n
+remove|2|v
+render|5|v
+renew|4|v
+renowned|6|a
+rent|2|nv
+rental|5|n
+repair|2|nv
+repay|5|v
+repeat|1|v
+repetition|4|n
+replace|3|v
+replacement|3|n
+reply|2|nv
+report|1|nv
+reporter|1|n
+represent|3|v
+representation|4|n
+representative|3|na
+reproduce|6|v
+reptile|6|na
+republic|3|n
+republican|5|na
+reputation|4|n
+request|3|nv
+require|2|v
+requirement|2|n
+rescue|4|nv
+research|4|nv
+researcher|4|n
+resemblance|5|n
+resemble|4|v
+resent|6|v
+resentment|6|n
+reservation|4|n
+reserve|3|nv
+reservoir|5|n
+reside|6|v
+residence|5|n
+resident|5|na
+residential|5|a
+resign|4|v
+resignation|4|n
+resist|3|v
+resistance|4|n
+resistant|6|a
+resolution|4|n
+resolve|4|nv
+resort|5|nv
+resource|3|n
+respect|2|nv
+respectable|4|a
+respectful|4|a
+respective|6|a
+respond|2|v
+respondent|5|n
+response|3|n
+responsibility|3|n
+responsible|2|a
+rest|1|nv
+restaurant|1|n
+restoration|6|n
+restore|4|v
+restrain|6|v
+restraint|6|n
+restrict|3|v
+restriction|4|n
+restroom|2|n
+result|2|nv
+resume|5|nv
+retail|5|nvad
+retain|4|v
+retire|4|v
+retirement|4|n
+retort|6|nv
+retreat|4|nv
+retrieve|6|v
+return|2|nv
+reunion|4|n
+reveal|3|v
+revelation|6|n
+revenge|4|nv
+revenue|5|n
+reverse|5|nva
+review|2|nv
+revise|4|v
+revision|4|n
+revival|6|n
+revive|6|v
+revolt|6|nv
+revolution|4|n
+revolutionary|4|na
+revolve|6|v
+reward|4|nv
+rhetoric|5|n
+rhyme|4|nv
+rhythm|4|n
+rib|5|nv
+ribbon|3|n
+rice|1|N
+rich|1|a
+riches|2|n
+rid|3|vaV
+riddle|4|n
+ride|1|nvV
+ridge|5|nv
+ridiculous|5|a
+rifle|5|nv
+right|1|nad
+rigid|5|a
+rigorous|6|a
+rim|5|nv
+ring|1|nvV
+riot|5|nv
+rip|5|nv
+ripe|3|a
+ripple|6|nv
+rise|1|nvV
+risk|3|nv
+risky|5|a
+ritual|5|na
+rival|5|nva
+rivalry|6|n
+river|1|n
+road|1|n
+roam|6|nv
+roar|3|nv
+roast|3|nva
+rob|3|v
+robber|4|n
+robbery|3|n
+robe|3|n
+robot|1|n
+robust|6|a
+rock|1|nv
+rocket|3|n
+rocky|2|a
+rod|5|n
+role|2|n
+roll|1|nv
+romance|4|n
+romantic|3|na
+roof|2|nv
+room|1|nv
+rooster|2|n
+root|1|n
+rope|1|n
+rose|1|n
+rot|3|nv
+rotate|6|v
+rotation|6|n
+rotten|3|a
+rough|3|nad
+roughly|3|d
+round|1|nvad
+route|4|nv
+routine|3|na
+row|1|nv
+royal|2|a
+royalty|6|n
+rub|2|nv
+rubber|2|n
+rubbish|6|n
+rude|2|a
+rug|3|n
+rugged|6|a
+ruin|4|nv
+rule|1|nv
+ruler|1|n
+rumor|3|nv
+run|1|vV
+runner|2|n
+rural|4|a
+rush|3|nv
+rust|3|nv
+rusty|4|a
+ruthless|6|a
+sack|3|n
+sacred|5|a
+sacrifice|4|nv
+sad|1|a
+saddle|5|nv
+safe|1|na
+safety|2|n
+sail|2|nv
+sailor|2|n
+saint|5|nv
+sake|3|n
+salad|1|n
+salary|3|n
+sale|1|n
+salesperson|2|n
+salesman|2|n
+saleswoman|2|n
+salmon|5|na
+salon|5|n
+salt|1|vaN
+salty|2|a
+salute|6|nv
+salvage|6|v
+same|1|ad
+sample|2|nv
+sand|2|vN
+sandal|5|n
+sandwich|2|nv
+sanitation|6|N
+satellite|4|n
+satisfaction|4|n
+satisfactory|3|a
+satisfy|2|v
+sauce|3|n
+saucer|3|n
+sausage|3|n
+savage|6|nva
+save|1|v
+saving|3|n
+savings|3|n
+saw|2|nv
+say|1|vV
+scale|3|n
+scales|3|n
+scan|5|nv
+scandal|5|n
+scar|5|nv
+scarce|3|a
+scarcely|4|d
+scare|2|nv
+scared|2|a
+scarf|3|n
+scary|3|a
+scatter|3|nv
+scenario|5|n
+scene|2|n
+scenery|4|n
+scenic|6|a
+scent|5|nv
+schedule|2|nv
+scheme|5|nv
+scholar|3|n
+scholarship|3|n
+school|1|nv
+science|1|n
+scientific|3|a
+scientist|3|n
+scissors|3|n
+scold|4|nv
+scoop|4|nv
+scooter|2|n
+scope|5|n
+score|2|nv
+scorn|6|nv
+scout|3|nv
+scramble|5|nv
+scrap|5|nv
+scrape|6|nv
+scratch|4|nv
+scream|3|nv
+screen|2|n
+screw|3|nv
+screwdriver|6|n
+script|5|nv
+scroll|6|nv
+scrub|3|nv
+scrutiny|6|n
+sculptor|6|n
+sculpture|4|nv
+sea|1|n
+seafood|2|n
+seagull|6|n
+gull|6|n
+seal|3|nv
+search|2|nv
+season|1|n
+seat|1|nv
+second|1|nad
+secondary|2|a
+secret|2|na
+secretary|1|n
+section|2|n
+sector|5|n
+secure|4|va
+security|3|n
+seduce|6|v
+see|1|vV
+seed|1|n
+seek|2|vV
+seem|2|v
+seesaw|2|n
+segment|5|nv
+seize|4|v
+seldom|2|d
+select|2|va
+selection|2|n
+selective|6|a
+self|2|n
+selfish|2|a
+sell|1|vV
+semester|3|n
+seminar|5|n
+senator|5|n
+send|1|vV
+senior|3|na
+sensation|5|n
+sense|2|nv
+sensible|3|a
+sensitive|2|a
+sensitivity|5|n
+sensor|5|n
+sentence|1|nv
+sentiment|5|n
+sentimental|5|a
+separate|2|va
+separation|3|n
+sequence|5|nv
+serene|6|a
+sergeant|6|n
+serial|6|a
+series|5|N
+serious|1|a
+sermon|6|n
+servant|2|n
+serve|2|v
+server|5|n
+service|1|n
+serving|6|n
+session|5|n
+set|1|nvV
+setback|6|n
+setting|5|n
+settle|2|v
+settlement|2|n
+settler|4|n
+several|1|a
+severe|4|a
+sew|4|vV
+sex|2|n
+sexual|3|a
+sexy|3|a
+shabby|6|a
+shade|4|nv
+shadow|3|nv
+shady|4|a
+shake|1|nvV
+shall|1|p
+shallow|3|a
+shame|2|vN
+shameful|4|a
+shampoo|3|nv
+shape|1|n
+share|1|nv
+shareholder|5|n
+shark|2|n
+sharp|1|ad
+sharpen|6|v
+shatter|5|v
+shave|4|nv
+shaver|6|n
+she|1|p
+her|1|p
+hers|1|p
+herself|1|p
+shed|5|nvV
+sheep|1|N
+sheer|5|ad
+sheet|2|n
+shelf|2|N
+shell|2|n
+shelter|4|nv
+shepherd|3|n
+sheriff|5|n
+shield|5|nv
+shift|4|nv
+shine|2|nvV
+shiny|3|a
+ship|1|nv
+shirt|1|n
+shiver|5|nv
+shock|2|nv
+shoe|1|n
+shoes|1|n
+shoot|2|nvV
+shop|1|nv
+shopkeeper|2|n
+shore|2|n
+short|1|a
+shortage|5|n
+shortcoming|6|n
+shorten|3|v
+shortly|3|d
+shorts|1|n
+shortsighted|6|a
+shot|2|n
+shoulder|1|n
+shout|1|nv
+shove|5|nv
+shovel|3|nv
+show|1|nvV
+shower|1|nv
+shred|6|nv
+shriek|6|nv
+shrimp|3|n
+shrink|3|vV
+shrub|6|n
+shrug|5|nv
+shuffle|6|v
+shut|2|va
+shutter|6|nv
+shuttle|5|nv
+shy|2|a
+sibling|5|n
+sick|1|a
+side|1|n
+sidewalk|2|n
+siege|5|n
+sigh|3|nv
+sight|1|nv
+sightseeing|4|n
+sign|1|nv
+signal|3|nv
+signature|4|na
+significance|4|n
+significant|3|a
+silence|2|nv
+silent|2|a
+silk|3|N
+silly|2|a
+silver|2|aN
+similar|2|a
+similarity|3|n
+simple|1|a
+simplicity|6|n
+simplify|6|v
+simply|2|d
+simultaneous|6|a
+sin|3|nv
+since|1|d
+sincere|3|a
+sincerity|4|n
+sing|1|vV
+singer|1|n
+single|2|nva
+singular|4|na
+sink|3|nvV
+sip|3|nv
+sir|1|n
+sister|1|n
+sit|1|vV
+site|4|nv
+situation|3|n
+size|1|nv
+skate|3|nv
+skeleton|5|n
+skeptical|6|a
+sketch|4|nv
+ski|3|nv
+skill|2|n
+skilled|2|a
+skillful|3|a
+skim|6|nv
+skin|2|n
+skinny|3|a
+skip|3|nv
+skirt|1|n
+skull|5|n
+sky|1|n
+skyscraper|4|n
+slam|5|nv
+slang|6|nv
+slap|5|nvd
+slash|6|nv
+slaughter|6|nv
+slave|3|nv
+slavery|5|n
+slay|6|v
+sleep|1|nvV
+sleepy|2|a
+sleeve|3|n
+slender|3|a
+slice|3|nv
+slide|2|nvV
+slight|4|nva
+slim|1|a
+slip|2|nv
+slipper|2|n
+slippers|2|n
+slippery|3|a
+slogan|4|n
+slope|3|n
+sloppy|6|a
+slot|5|nv
+slow|1|vad
+slum|6|nv
+slump|6|nv
+sly|6|a
+small|1|nad
+smart|1|a
+smash|5|nv
+smell|1|nv
+smile|1|nv
+smog|5|n
+smoke|1|vN
+smooth|2|va
+smuggle|6|v
+snack|2|nv
+snail|2|n
+snake|1|nv
+snap|3|nv
+snatch|5|nv
+sneak|5|nv
+sneaker|6|n
+sneakers|6|n
+sneaky|6|a
+sneeze|6|nv
+sniff|5|nv
+snore|6|nv
+snow|1|vN
+snowy|2|a
+soak|5|nv
+soap|2|vN
+soar|5|v
+sob|5|nv
+sober|5|va
+soccer|2|n
+sociable|6|a
+social|2|a
+socialism|6|n
+socialist|6|n
+socialize|6|v
+society|2|n
+sociology|6|n
+sock|2|n
+socks|2|n
+socket|4|n
+soda|2|n
+sofa|1|n
+soft|2|a
+soften|5|v
+software|4|n
+soil|2|N
+solar|4|a
+soldier|1|n
+sole|5|nva
+solemn|6|a
+solid|3|a
+solidarity|6|n
+solitary|6|na
+solitude|6|n
+solo|5|nad
+solution|2|n
+solve|2|v
+some|1|a
+someday|3|d
+somehow|3|d
+someone|1|n
+somebody|1|n
+something|1|n
+sometime|3|d
+sometimes|1|d
+somewhat|2|d
+somewhere|1|d
+son|1|n
+song|1|n
+soon|1|d
+soothe|6|v
+sophisticated|5|a
+sophomore|5|n
+sore|1|na
+sorrow|3|n
+sorrowful|6|a
+sorry|1|a
+sort|2|nv
+soul|2|n
+sound|1|n
+soup|1|N
+sour|2|nva
+source|2|n
+south|1|adN
+southern|2|a
+souvenir|5|n
+sovereign|6|na
+sovereignty|5|n
+sow|5|v
+soybean|2|n
+space|1|nv
+spacecraft|6|n
+spaceship|6|n
+spacious|5|a
+spade|4|n
+spaghetti|3|n
+span|6|nv
+spare|4|nva
+spark|4|nv
+sparkle|5|nv
+sparrow|6|n
+speak|1|vV
+speaker|2|n
+spear|4|nv
+special|1|a
+specialist|5|n
+specialize|5|v
+specialty|5|n
+species|4|n
+specific|3|a
+specify|5|v
+specimen|5|n
+spectacle|6|n
+spectacular|5|na
+spectator|5|n
+spectrum|5|n
+speculate|5|v
+speech|2|n
+speed|2|nv
+spell|1|v
+spelling|2|n
+spend|1|vV
+sphere|5|n
+spice|3|nv
+spicy|5|a
+spider|2|n
+spill|3|nv
+spin|3|nv
+spinach|3|n
+spine|5|n
+spiral|6|nva
+spirit|2|n
+spiritual|4|a
+spit|3|nv
+spite|3|n
+splash|3|nv
+splendid|4|a
+splendor|6|n
+split|4|nvV
+spoil|3|v
+spokesperson|6|n
+spokesman|6|n
+spokeswoman|6|n
+sponge|5|nv
+sponsor|5|nv
+sponsorship|5|n
+spontaneous|6|a
+spoon|2|n
+sport|2|nv
+sportsmanship|6|n
+spot|2|nv
+spotlight|6|nv
+spouse|5|n
+spray|3|nv
+spread|2|nvV
+spring|1|nv
+sprinkle|4|nv
+spur|6|nv
+spy|3|nv
+squad|5|n
+square|1|na
+squash|5|nv
+squat|5|nva
+squeeze|3|nv
+squirrel|3|n
+stab|4|nv
+stability|5|n
+stabilize|6|v
+stable|3|a
+stack|5|nv
+stadium|3|n
+staff|3|nv
+stage|2|nv
+stagger|6|nv
+stain|5|nv
+stair|1|n
+stake|5|nv
+stale|3|a
+stall|5|nv
+stamp|2|nv
+stance|5|n
+stand|1|nv
+standard|2|na
+staple|6|nv
+star|1|nv
+stare|3|nv
+start|1|nv
+startle|5|v
+starvation|6|n
+starve|3|v
+state|2|v
+statement|2|n
+statesman|6|n
+station|1|n
+stationary|6|a
+stationery|6|n
+statistic|4|n
+statistics|4|n
+statistical|5|a
+statue|3|n
+stature|6|n
+status|4|n
+statute|6|n
+stay|1|nv
+steady|3|nvad
+steak|2|n
+steal|3|vV
+steam|3|vN
+steel|2|vN
+steep|3|a
+steer|5|nv
+stem|4|nv
+step|2|nv
+stepchild|6|n
+stepfather|6|n
+stepmother|6|n
+stereo|4|n
+stereotype|5|nv
+stew|5|nv
+stick|2|nvV
+sticky|3|a
+stiff|3|a
+still|1|ad
+stimulate|5|v
+stimulation|6|n
+stimulus|5|n
+sting|3|nvV
+stingy|4|a
+stink|5|nv
+stir|3|nv
+stitch|3|nv
+stock|5|n
+stocking|4|n
+stockings|4|n
+stomach|3|n
+stomachache|2|n
+stone|2|nv
+stool|3|n
+stop|1|nv
+storage|5|n
+store|1|nv
+storm|2|nv
+stormy|3|a
+story|1|n
+stove|3|n
+straight|1|nad
+straighten|5|v
+straightforward|5|a
+strain|5|nv
+strait|6|n
+strand|5|nv
+strange|1|a
+stranger|2|n
+strangle|6|v
+strap|5|nv
+strategic|5|a
+strategy|3|n
+straw|3|n
+strawberry|2|n
+stray|6|nva
+stream|2|nv
+street|1|n
+strength|3|n
+strengthen|4|v
+stress|2|vN
+stretch|2|nv
+strict|2|a
+stride|6|nv
+strike|2|nvV
+striking|5|a
+string|1|n
+strip|3|nv
+stripe|4|n
+strive|4|vV
+stroke|4|nv
+stroll|6|nv
+strong|1|a
+structural|5|a
+structure|3|n
+struggle|2|nv
+stubborn|3|a
+student|1|n
+studio|3|n
+study|1|nv
+stuff|3|vN
+stumble|5|nv
+stun|6|v
+stupid|1|a
+sturdy|5|a
+stutter|6|nv
+style|2|nv
+stylish|6|a
+subject|1|n
+subjective|6|na
+submarine|4|na
+submit|5|v
+subordinate|6|nva
+subscribe|6|v
+subscription|6|n
+subsequent|5|a
+subsidize|6|v
+subsidy|5|n
+substance|3|n
+substantial|5|a
+substitute|5|nv
+subtle|5|a
+subtract|3|v
+suburb|3|n
+suburban|5|a
+subway|2|n
+underground|2|n
+metro|2|n
+succeed|2|v
+success|2|n
+successful|1|a
+succession|6|n
+successive|6|a
+successor|5|n
+such|2|a
+suck|3|nv
+sudden|2|na
+sue|4|v
+suffer|3|v
+sufficient|3|a
+suffocate|6|v
+sugar|1|N
+suggest|2|v
+suggestion|4|n
+suicide|3|n
+suit|2|nv
+suitable|2|a
+suitcase|6|n
+suite|5|n
+sum|3|nv
+summarize|4|v
+summary|3|n
+summit|3|n
+summon|6|v
+sun|1|vN
+sunny|1|a
+super|2|ad
+superb|5|a
+superficial|6|a
+superintendent|6|n
+superior|3|na
+superiority|6|n
+supermarket|1|n
+superstition|5|n
+superstitious|6|a
+supervise|5|v
+supervision|5|n
+supervisor|5|n
+supper|2|n
+supplement|6|nv
+supply|2|nv
+support|2|nv
+suppose|2|v
+supposedly|5|d
+suppress|6|nv
+supreme|5|a
+sure|1|ad
+surf|2|v
+surface|2|nv
+surge|6|nv
+surgeon|4|n
+surgery|4|n
+surgical|6|a
+surname|6|n
+surpass|6|v
+surplus|5|na
+surprise|1|nv
+surprised|1|a
+surrender|4|nv
+surround|3|v
+surroundings|4|n
+surveillance|5|n
+survey|3|nv
+survival|2|n
+survive|2|v
+survivor|3|n
+suspect|3|nva
+suspend|5|v
+suspense|6|n
+suspension|6|n
+suspicion|3|n
+suspicious|4|a
+sustain|5|v
+sustainable|5|a
+swallow|2|nv
+swamp|6|nv
+swan|3|n
+swap|5|nv
+swarm|6|nv
+sway|4|nv
+swear|3|vV
+sweat|3|vN
+sweater|2|n
+sweep|2|v
+sweet|1|a
+swell|3|nv
+swift|3|a
+swim|2|nvV
+swimsuit|2|n
+swing|2|nv
+switch|2|nv
+sword|3|n
+syllable|4|n
+symbol|2|n
+symbolic|5|a
+symbolize|6|v
+symmetry|6|n
+sympathetic|4|a
+sympathize|6|v
+sympathy|4|n
+symphony|6|n
+symptom|5|n
+syndrome|5|n
+synonym|6|n
+synthetic|6|na
+syrup|6|n
+system|2|n
+systematic|4|a
+table|1|n
+tablet|3|n
+tackle|5|v
+tactic|5|n
+tactics|5|n
+tag|3|nv
+tail|1|n
+tailor|3|n
+take|1|vV
+tale|2|n
+talent|3|n
+talk|1|nv
+talkative|3|a
+tall|1|a
+tame|3|va
+tan|6|nva
+tangerine|3|n
+tangle|5|nv
+tank|3|n
+tap|3|nv
+tape|1|n
+target|2|nv
+task|2|nv
+taste|1|nv
+tasty|3|a
+tax|2|nv
+taxicab|1|n
+taxi|1|n
+cab|1|n
+tea|1|N
+teach|1|vV
+teacher|1|n
+team|1|nv
+teapot|2|n
+tear|2|nvV
+tease|3|v
+technical|3|a
+technician|4|n
+technique|3|n
+technological|4|a
+technology|2|n
+tedious|6|a
+teenage|3|a
+teenager|1|n
+teens|2|n
+telecommunications|6|n
+telegraph|4|nv
+telephone|1|nv
+phone|1|nv
+telescope|4|n
+television|1|n
+tell|1|vV
+teller|6|n
+temper|3|n
+temperature|2|n
+temple|1|n
+tempo|6|n
+temporary|3|a
+tempt|5|v
+temptation|5|n
+tenant|6|nv
+tend|3|v
+tendency|4|n
+tender|3|a
+tennis|1|n
+tense|4|va
+tension|4|n
+tent|3|n
+tentative|6|a
+term|2|nv
+terminal|5|na
+terrace|6|nv
+terrible|1|a
+terrific|3|a
+terrify|5|v
+territory|3|n
+terror|4|N
+terrorism|2|n
+terrorist|2|a
+test|1|nv
+testify|5|v
+text|2|n
+textbook|2|n
+textile|6|na
+texture|5|nv
+than|1|p
+thank|1|nv
+thankful|3|a
+that|1|ad
+the|1|p
+theater|1|n
+theft|5|n
+theme|4|n
+then|1|ad
+theology|5|n
+theoretical|5|a
+theory|3|n
+therapist|5|n
+therapy|5|n
+there|1|nd
+thereafter|6|d
+thereby|5|d
+therefore|2|d
+thermometer|6|n
+these|1|a
+thesis|5|n
+they|1|p
+them|1|p
+their|1|p
+theirs|1|p
+themselves|1|p
+thick|1|a
+thief|2|N
+thigh|5|n
+thin|1|a
+thing|1|n
+think|1|vV
+third|1|nad
+thirst|3|n
+thirsty|2|a
+this|1|ad
+thorough|4|a
+those|1|a
+though|1|d
+thought|2|n
+thoughtful|4|a
+thousand|1|na
+thread|3|nv
+threat|3|n
+threaten|3|v
+threshold|5|n
+thrill|5|nv
+thriller|5|n
+thrive|5|v
+throat|1|n
+throne|5|n
+through|1|d
+throughout|2|d
+throw|1|nvV
+thrust|5|nv
+thumb|3|nv
+thunder|2|nv
+thus|2|d
+tick|5|nv
+ticket|1|n
+tickle|4|nv
+tide|3|n
+tidy|1|va
+tie|1|nv
+tiger|1|n
+tight|3|ad
+tighten|3|v
+tile|5|nv
+till|2|p
+tilt|6|nv
+timber|3|n
+time|1|nv
+timetable|4|n
+timid|4|a
+tin|5|nv
+tiny|2|a
+tip|1|nv
+tiptoe|6|nv
+tire|2|nv
+tired|1|a
+tiresome|6|a
+tissue|2|n
+title|2|nv
+toast|2|nv
+tobacco|3|n
+today|1|nd
+toe|1|n
+tofu|2|n
+together|1|d
+toilet|1|n
+token|6|n
+tolerable|4|a
+tolerance|4|n
+tolerant|4|a
+tolerate|4|v
+toll|5|nv
+tomato|1|n
+tomb|4|n
+tomorrow|1|nd
+ton|3|n
+tone|2|n
+tongue|2|n
+tonight|1|nd
+too|1|d
+tool|1|n
+tooth|1|N
+toothache|2|n
+toothbrush|2|n
+top|1|nva
+topic|1|n
+torch|5|nv
+torment|5|nv
+tornado|6|n
+torrent|6|n
+tortoise|4|n
+torture|4|nv
+toss|3|nv
+total|1|nva
+touch|1|nv
+tough|3|a
+tour|2|nv
+tourism|3|n
+tourist|3|n
+tournament|5|n
+tow|3|nv
+toward|2|p
+towards|2|p
+towel|1|nv
+tower|3|n
+town|1|n
+toxic|5|a
+toy|1|n
+trace|3|nv
+track|2|nv
+trade|2|nv
+trademark|6|n
+trader|3|n
+tradition|2|n
+traditional|2|a
+traffic|1|nv
+tragedy|4|n
+tragic|4|a
+trail|3|nv
+train|1|nv
+trait|5|n
+traitor|5|n
+transaction|5|n
+transcript|6|n
+transfer|4|nv
+transform|4|v
+transformation|5|n
+transit|5|nv
+transition|5|n
+translate|4|v
+translation|4|n
+translator|4|n
+transmission|5|n
+transmit|6|v
+transparent|5|a
+transplant|6|nv
+transport|3|nv
+transportation|4|n
+trap|2|nv
+trash|2|nv
+trauma|5|n
+travel|2|nv
+traveler|3|n
+tray|3|n
+treasure|2|nv
+treasury|6|n
+treat|1|v
+treatment|1|n
+treaty|5|n
+tree|1|n
+trek|6|nv
+tremble|4|nv
+tremendous|4|a
+trend|3|n
+trial|2|n
+triangle|2|n
+tribal|4|a
+tribe|3|n
+tribute|5|n
+trick|2|nv
+tricky|3|a
+trifle|6|nv
+trigger|5|nv
+trillion|6|n
+trim|5|nva
+trip|1|nv
+triple|5|nva
+triumph|4|nv
+trivial|5|a
+troop|3|n
+trophy|5|n
+tropic|6|na
+tropical|3|a
+trouble|1|nv
+troublesome|4|a
+trout|6|n
+truck|1|n
+true|2|vad
+trumpet|3|n
+trunk|3|n
+trust|2|vN
+trustee|6|n
+truth|2|n
+truthful|3|a
+try|1|nv
+tub|3|n
+tube|2|n
+tuck|6|nv
+tug|3|nv
+tuition|5|n
+tumble|4|nv
+tumor|5|n
+tuna|5|n
+tune|3|nv
+tunnel|3|nv
+turmoil|6|n
+turn|1|nv
+turtle|2|n
+tutor|3|nv
+twice|1|d
+twig|4|n
+twilight|6|n
+twin|3|n
+twinkle|6|nv
+twist|3|nv
+type|1|nv
+typhoon|2|n
+typical|2|a
+ugly|2|a
+ultimate|5|na
+umbrella|2|n
+unanimous|6|a
+uncle|1|n
+unconditional|6|a
+uncover|5|v
+under|1|d
+underestimate|6|nv
+undergo|5|vV
+undergraduate|5|n
+underline|5|nv
+underlying|3|v
+undermine|5|v
+underneath|6|nad
+underpass|6|n
+understand|1|v
+undertake|5|v
+underway|6|d
+underwear|3|n
+undo|5|v
+undoubtedly|5|d
+unemployment|5|n
+unfold|5|v
+unification|6|n
+uniform|1|n
+unify|6|v
+union|3|n
+unique|3|na
+unit|2|n
+unite|3|v
+unity|3|n
+universal|4|na
+universe|2|n
+university|2|n
+unless|2|p
+unlock|5|v
+unprecedented|5|a
+until|1|p
+unveil|6|v
+update|5|nv
+upgrade|5|nv
+upload|2|v
+upon|2|p
+upper|2|a
+upright|6|nad
+uprising|6|n
+upset|2|nvaV
+upstairs|2|nad
+upward|6|a
+upwards|6|d
+urban|3|a
+urge|4|nv
+urgency|6|n
+urgent|4|a
+usage|4|n
+use|1|nv
+used|2|a
+useful|1|a
+user|2|n
+usher|6|nv
+usual|2|a
+usually|1|d
+utensil|6|n
+utility|5|n
+utilize|5|v
+utter|6|va
+vacancy|4|n
+vacant|3|a
+vacation|2|nv
+vaccine|6|n
+vacuum|5|nv
+vague|5|a
+vain|4|a
+valid|5|a
+valley|2|n
+valuable|2|a
+value|2|nv
+van|3|n
+vanilla|6|n
+vanish|3|v
+vanity|6|n
+vapor|6|n
+variable|5|na
+variation|5|n
+variety|3|n
+various|3|a
+vary|3|v
+vase|3|n
+vast|4|a
+vegetable|1|n
+vegetarian|4|n
+vehicle|3|n
+veil|6|nv
+vein|5|n
+velvet|6|na
+vendor|5|n
+venture|5|nv
+venue|5|n
+verbal|5|na
+verdict|5|n
+versatile|6|a
+verse|3|n
+version|5|n
+versus|5|p
+vertical|5|na
+very|1|d
+vessel|4|n
+vest|3|n
+veteran|5|n
+veterinarian|6|n
+vet|6|n
+veto|6|nv
+via|5|p
+viable|5|a
+vibrate|6|v
+vibration|6|n
+vice|6|n
+vicious|5|a
+victim|3|n
+victor|6|n
+victory|2|n
+video|1|nva
+view|2|nv
+viewer|5|n
+viewpoint|5|n
+vigor|6|n
+vigorous|6|a
+villa|6|n
+village|2|n
+villain|6|n
+vine|6|n
+vinegar|5|n
+vineyard|6|n
+violate|4|v
+violation|4|n
+violence|3|n
+violent|3|a
+violet|3|na
+violin|1|n
+violinist|6|n
+virgin|6|na
+virtual|5|a
+virtue|4|n
+virus|4|n
+visa|5|n
+visible|3|a
+vision|3|n
+visit|1|nv
+visitor|1|n
+visual|4|a
+vital|4|a
+vitality|6|n
+vitamin|3|n
+vivid|3|a
+vocabulary|3|n
+vocal|5|na
+vocation|6|n
+vocational|6|a
+voice|1|n
+volcano|5|n
+volleyball|3|n
+volume|3|n
+voluntary|4|a
+volunteer|4|nv
+vomit|5|nv
+vote|2|nv
+voter|3|n
+voucher|5|n
+vow|5|nv
+vowel|6|n
+voyage|4|nv
+vulnerable|5|a
+wag|6|nv
+wage|3|n
+wages|3|n
+wagon|3|n
+waist|2|n
+wait|1|nv
+waiter|2|n
+waitress|2|n
+wake|1|vV
+waken|4|v
+walk|1|nv
+wall|1|n
+wallet|2|n
+walnut|6|n
+wander|3|nv
+want|1|nv
+war|2|n
+ward|6|nv
+wardrobe|6|n
+warehouse|5|nv
+warm|1|va
+warmth|3|n
+warn|3|v
+warrant|6|n
+warranty|6|n
+warrior|5|n
+wary|5|a
+wash|2|nv
+waste|2|vN
+watch|1|nv
+water|1|vN
+waterfall|3|n
+watermelon|2|n
+waterproof|6|va
+wave|1|nv
+wax|3|vN
+way|1|n
+our|1|p
+ours|1|p
+ourselves|1|p
+weak|1|a
+weaken|3|v
+wealth|2|N
+wealthy|3|a
+weapon|3|n
+wear|1|vV
+weary|6|va
+weather|1|nv
+weave|3|nv
+web|3|n
+website|4|n
+wed|3|v
+wedding|2|n
+weed|3|nv
+week|1|n
+weekday|2|n
+weekend|1|nv
+weekly|3|nad
+weep|3|v
+weigh|2|v
+weight|2|n
+weird|5|a
+welcome|1|nva
+welfare|4|n
+well|1|nad
+west|1|adN
+western|2|na
+wet|1|va
+whale|2|n
+wharf|6|nv
+what|1|a
+whatever|2|a
+whatsoever|5|a
+wheat|3|n
+wheel|2|n
+wheelchair|5|n
+when|1|d
+whenever|2|d
+where|1|nd
+whereabouts|5|nd
+whereas|5|p
+wherever|2|d
+whether|1|p
+which|1|a
+while|1|nv
+whine|5|nv
+whip|3|nv
+whiskey|6|n
+whisky|6|n
+whisper|2|nv
+whistle|3|nv
+white|1|na
+who|1|p
+whoever|2|p
+whole|2|na
+wholesale|6|nvad
+wholesome|6|a
+whom|2|p
+whose|1|p
+why|1|nd
+wicked|3|a
+wide|1|ad
+widen|3|v
+widespread|5|a
+widow|6|n
+widower|6|n
+width|2|n
+wife|1|N
+wig|5|n
+wild|2|nad
+wilderness|5|n
+wildlife|5|n
+will|1|n
+willing|2|a
+win|1|nvV
+wind|1|nv
+window|1|n
+windshield|5|n
+windy|2|a
+wine|2|n
+wing|2|n
+wink|4|nv
+wipe|3|nv
+wire|2|n
+wisdom|3|n
+wise|1|a
+wish|1|nv
+wit|4|N
+witch|4|n
+wizard|4|n
+with|1|p
+withdraw|4|vV
+wither|5|v
+withhold|6|v
+within|2|d
+without|1|d
+witness|4|nv
+witty|5|a
+woe|6|n
+wolf|2|N
+woman|1|n
+wonder|2|nv
+wonderful|1|a
+wood|2|n
+woods|2|n
+wooden|2|a
+woodpecker|6|n
+wool|2|n
+word|1|n
+work|1|vN
+workbook|2|n
+worker|1|n
+workforce|6|n
+workout|4|n
+workplace|4|n
+workshop|5|n
+world|1|n
+worm|2|nv
+worry|1|nv
+worse|2|nad
+worship|5|nv
+worst|2|nad
+worth|2|na
+worthwhile|5|a
+worthy|5|a
+wound|2|nv
+wrap|3|nv
+wreck|4|nv
+wrestle|6|nv
+wrinkle|6|nv
+wrist|3|n
+write|1|vV
+writer|1|n
+wrong|1|nvad
+yacht|5|nv
+yam|2|n
+yard|1|n
+yawn|4|nv
+year|1|n
+yearly|3|ad
+yearn|6|v
+yell|3|nv
+yellow|1|nva
+yes|1|nd
+yeah|1|nd
+yesterday|1|nd
+yet|1|d
+yield|5|nv
+yoga|6|n
+yogurt|6|n
+yolk|3|n
+you|1|p
+your|1|p
+yours|1|p
+yourself|1|p
+yourselves|1|p
+young|1|na
+youngster|3|n
+youth|2|n
+youthful|4|a
+zebra|2|n
+zero|1|n
+zipper|3|nv
+zone|3|nv
+zoo|1|n
+zoom|6|nv
+</script>
+<script>
+// Fallback live rooms for copies of the game hosted outside Claude: star network over PeerJS (WebRTC).
+// Same surface the game uses from Claude's room capability: join(name) -> { emit, on, presence, peers, onPeers, leave }.
+const PeerRoom = (() => {
+  const PREFIX = 'zimu-mahjong-v1-';
+  let libP = null;
+  const loadLib = () => libP || (libP = new Promise((ok, no) => {
+    if (window.Peer) return ok();
+    const urls = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+    let i = 0;
+    const next = () => {
+      if (i >= urls.length) { libP = null; return no(new Error('無法載入連線工具，請檢查網路')); }
+      const s = document.createElement('script'); s.src = urls[i++]; s.onload = ok; s.onerror = next; document.head.appendChild(s);
+    };
+    next();
+  }));
+  async function join(name, opt = {}) {
+    await loadLib();
+    const hubId = PREFIX + name;
+    const handlers = {}, peerFns = [], conns = new Map();
+    let peers = new Map(), myPres = Object.freeze({}), isHub = false, hubConn = null, cached = Object.freeze([]), last = new Map();
+    const peerObj = await new Promise((ok, no) => {
+      if (opt.create) {
+        const p = new Peer(hubId);
+        p.on('open', () => { isHub = true; ok(p); });
+        p.on('error', e => no(new Error(e && e.type === 'unavailable-id' ? '這個房號正在使用，請重新建立' : '連線失敗：' + (e && e.type || e))));
+      } else {
+        const p = new Peer();
+        p.on('open', () => ok(p));
+        p.on('error', e => no(new Error('連線失敗：' + (e && e.type || e))));
+      }
+    });
+    const myId = peerObj.id;
+    const snapshot = () => Object.freeze([...peers.values()].map(p => Object.freeze({ peer: p.peer, presence: p.presence, kind: 'viewer', isMe: p.peer === myId, sameTab: p.peer === myId, guest: false, by: null, updatedAt: p.updatedAt })));
+    const notify = () => {
+      const now = snapshot();
+      const joined = now.filter(p => !last.has(p.peer));
+      const left = [...last.values()].filter(p => !now.some(q => q.peer === p.peer));
+      const updated = now.filter(p => last.has(p.peer) && last.get(p.peer).presence !== p.presence);
+      last = new Map(now.map(p => [p.peer, p])); cached = now;
+      peerFns.forEach(f => { try { f({ peers: now, joined, left, updated }); } catch (e) { console.error(e); } });
+    };
+    const deliver = (topic, data, from) => (handlers[topic] || []).forEach(f => {
+      try { f({ topic, data, peer: from, isMe: from === myId, sameTab: from === myId, kind: 'viewer', guest: false, by: null }); } catch (e) { console.error(e); }
+    });
+    const sendPeers = () => { const list = [...peers.values()].map(p => ({ peer: p.peer, presence: p.presence })); for (const c of conns.values()) if (c.open) c.send({ type: 'peers', list }); };
+    peers.set(myId, { peer: myId, presence: myPres, updatedAt: Date.now() });
+    if (isHub) {
+      peerObj.on('connection', c => {
+        c.on('open', () => { conns.set(c.peer, c); peers.set(c.peer, { peer: c.peer, presence: Object.freeze({}), updatedAt: Date.now() }); notify(); sendPeers(); });
+        c.on('data', m => {
+          if (!m || typeof m !== 'object') return;
+          if (m.type === 'pres') { peers.set(c.peer, { peer: c.peer, presence: Object.freeze(Object.assign({}, m.presence)), updatedAt: Date.now() }); notify(); sendPeers(); }
+          if (m.type === 'msg' && typeof m.topic === 'string') {
+            deliver(m.topic, m.data, c.peer);
+            for (const [id, o] of conns) if (id !== c.peer && o.open) o.send({ type: 'msg', topic: m.topic, data: m.data, from: c.peer });
+          }
+        });
+        c.on('close', () => { conns.delete(c.peer); peers.delete(c.peer); notify(); sendPeers(); });
+      });
+    } else {
+      hubConn = peerObj.connect(hubId, { reliable: true });
+      await new Promise((ok, no) => {
+        const t = setTimeout(() => no(new Error('找不到這個房間，確認房號是否正確')), 12000);
+        hubConn.on('open', () => { clearTimeout(t); ok(); });
+        peerObj.on('error', e => { clearTimeout(t); no(new Error(e && e.type === 'peer-unavailable' ? '找不到這個房間，確認房號是否正確' : '連線失敗：' + (e && e.type || e))); });
+      });
+      hubConn.on('data', m => {
+        if (!m || typeof m !== 'object') return;
+        if (m.type === 'peers' && Array.isArray(m.list)) {
+          const np = new Map();
+          for (const x of m.list) if (x && x.peer !== myId) np.set(x.peer, { peer: x.peer, presence: Object.freeze(Object.assign({}, x.presence)), updatedAt: Date.now() });
+          np.set(myId, peers.get(myId)); peers = np; notify();
+        }
+        if (m.type === 'msg' && typeof m.topic === 'string') deliver(m.topic, m.data, m.from || hubId);
+      });
+      hubConn.on('close', () => { peers = new Map([[myId, peers.get(myId)]]); notify(); });
+    }
+    notify();
+    return {
+      name,
+      emit: async (topic, data) => {
+        if (isHub) { for (const o of conns.values()) if (o.open) o.send({ type: 'msg', topic, data, from: myId }); }
+        else if (hubConn && hubConn.open) hubConn.send({ type: 'msg', topic, data });
+      },
+      on: (topic, fn) => { (handlers[topic] = handlers[topic] || []).push(fn); return () => { handlers[topic] = handlers[topic].filter(f => f !== fn); }; },
+      presence: async patch => {
+        myPres = Object.freeze(Object.assign({}, myPres, patch));
+        peers.set(myId, { peer: myId, presence: myPres, updatedAt: Date.now() }); notify();
+        if (isHub) sendPeers(); else if (hubConn && hubConn.open) hubConn.send({ type: 'pres', presence: myPres });
+      },
+      peers: () => cached,
+      onPeers: fn => { peerFns.push(fn); setTimeout(() => fn({ peers: cached, joined: cached, left: [], updated: [] }), 0); return () => {}; },
+      connected: () => isHub || !!(hubConn && hubConn.open),
+      leave: async () => { try { peerObj.destroy(); } catch (e) {} }
+    };
+  }
+  return { join, kind: 'peer' };
+})();
+
+</script>
+<script>
+const EN_DATA={"rules":[["P","A","","re",".","Y"],["P","I","","in",".","Y"],["P","U","","un",".","Y"],["P","C","","de",".","Y"],["P","E","","dis",".","Y"],["P","F","","con",".","Y"],["P","K","","pro",".","Y"],["S","V","e","ive","e","N"],["S","V","","ive","[^e]","N"],["S","N","e","ion","e","Y"],["S","N","y","ication","y","Y"],["S","N","","en","[^ey]","Y"],["S","X","e","ions","e","Y"],["S","X","y","ications","y","Y"],["S","X","","ens","[^ey]","Y"],["S","H","y","ieth","y","N"],["S","H","","th","[^y]","N"],["S","Y","","ly",".","Y"],["S","G","e","ing","e","Y"],["S","G","","ing","[^e]","Y"],["S","J","e","ings","e","Y"],["S","J","","ings","[^e]","Y"],["S","D","","d","e","Y"],["S","D","y","ied","[^aeiou]y","Y"],["S","D","","ed","[^ey]","Y"],["S","D","","ed","[aeiou]y","Y"],["S","T","","st","e","N"],["S","T","y","iest","[^aeiou]y","N"],["S","T","","est","[aeiou]y","N"],["S","T","","est","[^ey]","N"],["S","R","","r","e","Y"],["S","R","y","ier","[^aeiou]y","Y"],["S","R","","er","[aeiou]y","Y"],["S","R","","er","[^ey]","Y"],["S","Z","","rs","e","Y"],["S","Z","y","iers","[^aeiou]y","Y"],["S","Z","","ers","[aeiou]y","Y"],["S","Z","","ers","[^ey]","Y"],["S","S","y","ies","[^aeiou]y","Y"],["S","S","","s","[aeiou]y","Y"],["S","S","","es","[sxzh]","Y"],["S","S","","s","[^sxzhy]","Y"],["S","P","y","iness","[^aeiou]y","Y"],["S","P","","ness","[aeiou]y","Y"],["S","P","","ness","[^y]","Y"],["S","B","","able","[^aeiou]","Y"],["S","B","","able","ee","Y"],["S","B","e","able","[^aeiou]e","Y"],["S","L","","ment",".","Y"]],"model":{"W":[-1.127544349506124,0.48612140138294463,-0.0741419872530868,0.5070868409774293,-0.2073664134310934,-0.2773471110888379,-0.08430603093166629,-0.05122498952819354,0.009908715330190034,0.1362868378403309,0.20855839623626937,0.2684429744349209,-0.08286916524020908,0.39028773372158443,-0.20183468995795534,0.31664809345013517,-0.0706459556425109,-0.06905538690002797,0.4787283903324135,0.2521313105087845,0.0,0.086210401188004,-0.1805703235832515,0.6993174789653542,-0.0609020140113964,0.1948352760846018,-0.17948332936979736,0.3206241181557568,-0.20100009899095067,0.0,0.22351797282812746,-0.44019616850124255,-0.42311055519032237,0.0,0.12801108983588896,-0.2659857873765663,0.0,0.19834556104538767,-0.10931961627174538,0.6428080202305497,0.0,0.0,0.0,0.0,0.0,0.0,0.021307999294714927,0.0,0.0,0.0,-0.24352633680298336,0.0,0.17853203815009594,0.07951435945212905,0.20695391535880145,0.42727965361674236,0.5771557501433503,0.01664294821952853,-0.2175260219370657,0.30378848383759605,0.508500739198333,0.14781325945271917,0.2095094905290699,0.08200143545341859,0.9710609461065564,0.4483816310380788,0.03975028614976588,0.14927138111779112,0.6008686832156007,0.2185236359121238,0.0,0.0,-0.021569423500277355,0.25205629163390847,0.0,0.0,0.0,0.0,0.2944688950279285,0.0,0.0,0.12336048999571544,0.0,0.0,0.0,0.0,0.0,-0.051224989528193675,0.0,0.0,0.0,0.0,0.0,0.0,-0.1756149942888348,-0.09956843535707323],"BG":[[-7.566,-3.05,-2.772,-3.243,-5.18,-4.719,-3.398,-5.354,-3.625,-6.65,-4.591,-1.944,-3.172,-2.0,-7.131,-3.167,-6.745,-2.138,-2.891,-1.82,-3.987,-4.334,-4.94,-5.399,-4.465,-5.315],[-1.96,-3.359,-5.444,-5.139,-2.101,-6.306,-7.053,-6.255,-1.919,-5.299,-7.171,-1.684,-5.537,-6.031,-2.064,-6.206,-9.25,-2.413,-3.713,-5.002,-2.573,-6.159,-6.36,-8.152,-4.398,-8.557],[-1.823,-9.319,-4.112,-7.24,-2.184,-9.319,-9.319,-2.033,-2.533,-10.012,-2.812,-3.174,-7.933,-7.122,-1.803,-7.933,-6.754,-2.773,-4.906,-2.581,-2.885,-8.914,-8.403,-10.012,-3.639,-7.614],[-2.521,-4.736,-5.227,-3.536,-1.266,-5.212,-4.206,-5.04,-1.484,-5.609,-7.291,-3.541,-4.526,-4.177,-2.35,-5.499,-7.761,-2.706,-3.902,-5.657,-3.001,-5.136,-4.716,-9.37,-3.653,-7.761],[-2.945,-4.573,-3.075,-2.81,-3.569,-4.276,-4.15,-5.401,-4.391,-6.833,-6.15,-2.865,-3.261,-1.969,-4.028,-3.606,-5.7,-1.492,-2.135,-2.742,-4.541,-4.409,-4.604,-3.862,-5.066,-6.414],[-2.298,-6.084,-6.713,-7.183,-2.043,-2.497,-7.183,-6.307,-1.741,-7.693,-8.099,-2.156,-7.183,-6.713,-1.988,-6.846,-8.792,-2.563,-5.902,-3.235,-2.298,-8.792,-6.713,-8.792,-3.593,-8.792],[-2.212,-5.599,-7.04,-6.193,-1.589,-5.941,-3.097,-2.835,-2.1,-8.544,-9.237,-2.83,-4.339,-3.246,-2.608,-6.752,-9.237,-1.983,-4.519,-5.548,-2.822,-8.544,-5.574,-9.237,-3.039,-7.445],[-1.89,-5.141,-6.163,-6.281,-1.518,-5.698,-6.751,-6.463,-1.88,-9.459,-7.513,-4.161,-4.482,-4.335,-1.683,-5.875,-8.766,-3.062,-3.516,-3.341,-3.45,-8.766,-5.141,-9.459,-2.501,-8.766],[-2.939,-4.048,-2.102,-3.24,-3.689,-3.919,-3.568,-6.889,-6.846,-7.945,-5.361,-2.764,-3.439,-1.705,-2.461,-3.748,-6.252,-3.596,-2.166,-2.366,-4.791,-3.544,-7.582,-5.881,-8.01,-3.753],[-1.476,-6.795,-6.101,-6.795,-1.745,-6.795,-6.101,-6.795,-2.62,-5.408,-6.795,-6.795,-6.795,-6.101,-1.522,-6.795,-6.795,-6.101,-6.795,-6.101,-1.297,-6.795,-6.795,-6.795,-6.795,-6.795],[-2.366,-3.881,-4.937,-5.551,-1.146,-4.478,-5.813,-4.021,-1.577,-6.506,-4.783,-2.974,-4.505,-3.072,-3.583,-4.65,-8.116,-4.145,-3.034,-4.427,-4.09,-5.813,-4.055,-8.116,-3.034,-8.116],[-1.911,-5.33,-4.969,-4.13,-1.558,-4.969,-5.38,-6.283,-1.658,-9.44,-4.963,-2.29,-4.787,-5.097,-2.12,-5.052,-8.342,-6.578,-4.969,-3.697,-3.112,-5.103,-6.202,-7.426,-2.607,-9.035],[-1.591,-3.038,-6.767,-7.298,-1.527,-5.75,-7.991,-6.828,-1.757,-8.214,-7.521,-5.668,-3.09,-4.659,-2.051,-2.501,-8.907,-6.509,-5.068,-6.961,-3.075,-7.035,-6.71,-9.6,-3.7,-8.907],[-2.422,-5.693,-2.689,-2.553,-1.769,-4.294,-2.246,-5.408,-2.397,-6.273,-4.355,-5.342,-5.408,-3.862,-2.587,-5.519,-6.171,-5.393,-3.033,-1.867,-4.012,-4.956,-5.755,-7.163,-4.457,-6.108],[-4.103,-3.951,-3.242,-3.578,-4.687,-4.747,-2.973,-5.849,-3.956,-7.586,-4.753,-2.566,-2.706,-1.655,-3.304,-2.985,-6.523,-2.039,-2.925,-2.942,-2.532,-3.829,-3.83,-4.989,-5.36,-5.977],[-2.15,-6.171,-6.562,-6.807,-1.779,-6.171,-7.395,-2.019,-2.347,-7.906,-6.807,-2.661,-6.009,-5.587,-2.173,-3.054,-9.698,-2.132,-3.699,-3.224,-3.321,-8.599,-6.264,-9.698,-3.977,-9.005],[-5.74,-6.838,-6.838,-6.838,-6.145,-6.838,-6.838,-6.838,-4.892,-6.838,-6.838,-6.145,-6.838,-6.838,-5.74,-6.838,-5.74,-5.74,-6.838,-5.452,-0.049,-6.838,-6.145,-6.838,-6.838,-6.838],[-1.8,-4.142,-3.722,-3.546,-1.781,-4.927,-4.114,-5.041,-1.905,-7.01,-4.44,-4.501,-3.463,-3.859,-1.997,-4.158,-7.116,-3.582,-3.552,-3.159,-3.511,-4.806,-5.355,-10.411,-3.046,-7.416],[-3.062,-5.898,-2.897,-6.455,-2.24,-5.821,-6.502,-2.664,-2.317,-7.383,-4.519,-4.222,-3.027,-3.954,-3.021,-3.019,-5.318,-6.689,-2.021,-1.591,-2.982,-7.913,-4.556,-10.216,-3.972,-8.83],[-2.301,-5.693,-4.589,-6.897,-1.576,-5.558,-6.502,-2.531,-1.468,-8.784,-7.996,-4.387,-5.363,-5.534,-2.29,-6.283,-9.701,-2.31,-4.795,-3.359,-3.295,-8.784,-5.056,-10.394,-2.986,-6.204],[-3.31,-3.214,-3.196,-3.586,-3.474,-4.72,-3.695,-7.15,-3.327,-7.304,-5.764,-2.161,-2.474,-2.107,-4.665,-3.251,-8.403,-2.111,-1.814,-2.48,-7.486,-5.526,-8.69,-5.711,-6.899,-5.819],[-1.85,-7.85,-8.543,-7.445,-0.672,-8.543,-7.85,-7.85,-1.511,-8.543,-8.543,-7.445,-8.543,-6.751,-2.547,-8.543,-8.543,-6.145,-7.85,-6.934,-4.213,-5.978,-8.543,-8.543,-5.017,-7.85],[-1.504,-4.224,-5.869,-4.26,-1.907,-4.9,-5.964,-2.495,-1.972,-7.168,-4.935,-3.756,-4.741,-2.939,-1.668,-5.131,-8.267,-3.384,-3.897,-4.866,-5.559,-8.267,-5.702,-8.267,-4.935,-6.475],[-2.48,-5.516,-2.589,-6.209,-2.331,-5.111,-6.615,-3.67,-1.54,-7.308,-7.308,-5.228,-5.922,-6.209,-2.786,-2.01,-6.209,-5.922,-4.743,-1.901,-3.376,-4.475,-5.516,-3.874,-3.004,-7.308],[-2.867,-3.687,-2.553,-3.063,-2.915,-4.964,-3.746,-4.805,-3.716,-6.945,-6.722,-2.355,-2.365,-2.693,-3.074,-2.238,-8.331,-2.802,-2.288,-2.774,-4.999,-6.252,-3.987,-5.153,-7.638,-5.073],[-1.611,-6.476,-6.476,-6.881,-0.813,-7.575,-6.476,-6.881,-2.416,-7.575,-5.965,-3.861,-5.495,-6.881,-2.227,-6.476,-7.575,-7.575,-6.881,-7.575,-4.579,-6.188,-6.188,-7.575,-3.132,-2.804]],"SUF":["tion","sion","ment","ness","ous","ive","ity","ize","ise","ate","ence","ance","ical","ogy","ism","ist","able","ible","ure","ant","ent","al","ic","ify","ary","ory","ward","ful","less","ship","hood","dom","ee","eer","ette","esque","phy","graph","meter","scope","cide","cracy","crat","phobia","oid","itis"],"PRE":["con","com","dis","pre","pro","inter","trans","sub","de","re","un","in","im","ex","ab","ad","ob","per","syn","sym","anti","auto","bio","geo","micro","tele","mono","poly","hyper","hypo","circum","contra","extra","intra","mal","mis","omni","pseudo","retro","semi","super","ultra"]}};
+const EN = (() => {
+  const IRR = {};
+  const add = (base, forms) => forms.split(' ').forEach(f => { if (f && f !== base) IRR[f] = base; });
+  `arise arose arisen|awake awoke awoken|bear bore borne born|beat beaten|become became|begin began begun|bend bent|bet|bind bound|bite bit bitten|bleed bled|blow blew blown|break broke broken|breed bred|bring brought|build built|burn burnt|burst|buy bought|cast|catch caught|choose chose chosen|cling clung|come came|cost|creep crept|cut|deal dealt|dig dug|do did done does|draw drew drawn|dream dreamt|drink drank drunk|drive drove driven|eat ate eaten|fall fell fallen|feed fed|feel felt|fight fought|find found|flee fled|fling flung|fly flew flown|forbid forbade forbidden|forget forgot forgotten|forgive forgave forgiven|freeze froze frozen|get got gotten|give gave given|go went gone goes|grind ground|grow grew grown|hang hung|have has had|hear heard|hide hid hidden|hit|hold held|hurt|keep kept|kneel knelt|know knew known|lay laid|lead led|leap leapt|learn learnt|leave left|lend lent|let|lie lay lain|light lit|lose lost|make made|mean meant|meet met|mislead misled|mistake mistook mistaken|overcome overcame|pay paid|put|quit|read|rid|ride rode ridden|ring rang rung|rise rose risen|run ran|say said|see saw seen|seek sought|sell sold|send sent|set|sew sewn|shake shook shaken|shed|shine shone|shoot shot|show shown|shrink shrank shrunk|shut|sing sang sung|sink sank sunk|sit sat|slay slew slain|sleep slept|slide slid|sling slung|speak spoke spoken|speed sped|spell spelt|spend spent|spin spun|spit spat|split|spread|spring sprang sprung|stand stood|steal stole stolen|stick stuck|sting stung|stink stank stunk|stride strode stridden|strike struck stricken|string strung|strive strove striven|swear swore sworn|sweep swept|swell swollen|swim swam swum|swing swung|take took taken|teach taught|tear tore torn|tell told|think thought|throw threw thrown|thrust|tread trod trodden|understand understood|undergo underwent undergone|undertake undertook undertaken|upset|wake woke woken|wear wore worn|weave wove woven|weep wept|win won|wind wound|withdraw withdrew withdrawn|withhold withheld|withstand withstood|wring wrung|write wrote written|be was were been being|child children|man men|woman women|foot feet|tooth teeth|mouse mice|goose geese|person people|ox oxen|life lives|wife wives|knife knives|leaf leaves|half halves|shelf shelves|wolf wolves|thief thieves|loaf loaves|calf calves|crisis crises|analysis analyses|hypothesis hypotheses|thesis theses|phenomenon phenomena|criterion criteria|potato potatoes|tomato tomatoes|hero heroes|echo echoes|good better best|bad worse worst|far farther further farthest furthest|little less least|many more most`
+    .split('|').forEach(g => { const p = g.split(' '); add(p[0], p.slice(1).join(' ')); });
+  const INFL = 'SDGJRTZ';
+  let stems = null, sfx = [], pfx = [], M = null;
+  function init(text, rules, model) {
+    stems = new Map();
+    for (const l of text.split('\n')) { const i = l.indexOf('/'); if (i < 0) stems.set(l, ''); else stems.set(l.slice(0, i), l.slice(i + 1)); }
+    for (const [t, fl, strip, add, cond, cross] of rules) {
+      const r = { fl, strip, add, cross: cross === 'Y', re: cond === '.' ? null : new RegExp(t === 'S' ? cond + '$' : '^' + cond) };
+      (t === 'S' ? sfx : pfx).push(r);
+    }
+    M = model;
+  }
+  const ok = (stem, r) => { const f = stems.get(stem); return f != null && f.includes(r.fl) && (!r.re || r.re.test(stem)); };
+  // returns {stem, infl} or null
+  function lookup(w) {
+    if (!stems) return null;
+    if (stems.has(w)) return { stem: w, infl: true };
+    for (const r of sfx) if (w.endsWith(r.add) && w.length > r.add.length) {
+      const st = w.slice(0, w.length - r.add.length) + r.strip;
+      if (ok(st, r)) return { stem: st, infl: INFL.includes(r.fl) };
+    }
+    for (const p of pfx) if (w.startsWith(p.add) && w.length > p.add.length) {
+      const mid = p.strip + w.slice(p.add.length);
+      if (ok(mid, p)) return { stem: mid, infl: false };
+      if (!p.cross) continue;
+      for (const s of sfx) if (s.cross && mid.endsWith(s.add) && mid.length > s.add.length) {
+        const st = mid.slice(0, mid.length - s.add.length) + s.strip;
+        if (ok(st, s) && ok(st, p)) return { stem: st, infl: false };
+      }
+    }
+    return null;
+  }
+  function syl(w) { const w2 = w.length > 3 && !w.endsWith('le') ? w.replace(/e$/, '') : w; return Math.max(1, (w2.match(/[aeiouy]+/g) || []).length); }
+  function estimate(w) {
+    const f = [1, w.length, w.length * w.length / 10, syl(w), [...w].filter(c => 'jqxzkvwy'.includes(c)).length, /(.)\1/.test(w) ? 1 : 0];
+    for (const s of M.SUF) f.push(w.endsWith(s) ? 1 : 0);
+    for (const p of M.PRE) f.push(w.startsWith(p) && w.length > p.length + 3 ? 1 : 0);
+    const lp = []; for (let i = 0; i + 1 < w.length; i++) lp.push(M.BG[w.charCodeAt(i) - 97][w.charCodeAt(i + 1) - 97]);
+    f.push(lp.length ? lp.reduce((a, b) => a + b, 0) / lp.length : 0, lp.length ? Math.min(...lp) : 0);
+    let y = 0; for (let i = 0; i < f.length; i++) y += f[i] * M.W[i];
+    return Math.min(6, Math.max(1, Math.round(y)));
+  }
+  return { init, lookup, estimate, IRR, ready: () => !!stems };
+})();
+if (typeof module !== 'undefined') module.exports = EN;
+
+const LM = (() => {
+  const LV_PTS = [0, 0, 0, 1, 2, 3, 4];
+  const WILD = 26;
+  const ABC = 'abcdefghijklmnopqrstuvwxyz';
+  // letter counts per set (wilds added separately)
+  const DIST = { a: 11, b: 3, c: 4, d: 5, e: 15, f: 3, g: 4, h: 4, i: 10, j: 1, k: 2, l: 6, m: 4, n: 8, o: 10, p: 3, q: 1, r: 9, s: 7, t: 9, u: 5, v: 2, w: 3, x: 1, y: 3, z: 1 };
+  const N_WILD = 4;
+
+  // ---------- inflection ----------
+  const isV = ch => 'aeiou'.includes(ch);
+  function vowelGroups(w) { return (w.replace(/qu/g, 'q').match(/[aeiou]+/g) || []).length; }
+  function cvc(w) {
+    const n = w.length; if (n < 3) return false;
+    const a = w[n - 3], b = w[n - 2], c = w[n - 1];
+    if (isV(c) || 'wxy'.includes(c) || !isV(b)) return false;
+    if (b === 'u' && a === 'q') return false;
+    if (isV(a) && !(a === 'u' && w[n - 4] === 'q')) return false;
+    return true;
+  }
+  function sForm(w) {
+    if (/(s|x|z|ch|sh)$/.test(w)) return w + 'es';
+    if (/[^aeiou]y$/.test(w)) return w.slice(0, -1) + 'ies';
+    return w + 's';
+  }
+  const dbl = (w, D) => D || (cvc(w) && vowelGroups(w) === 1);
+  function edForm(w, D) {
+    if (/e$/.test(w)) return w + 'd';
+    if (/[^aeiou]y$/.test(w)) return w.slice(0, -1) + 'ied';
+    if (dbl(w, D)) return w + w[w.length - 1] + 'ed';
+    return w + 'ed';
+  }
+  function ingForm(w, D) {
+    if (/ie$/.test(w)) return w.slice(0, -2) + 'ying';
+    if (/[^eoy]e$/.test(w) && w.length > 2) return w.slice(0, -1) + 'ing';
+    if (dbl(w, D)) return w + w[w.length - 1] + 'ing';
+    return w + 'ing';
+  }
+  const IRREG = new Set('arise awake be bear beat become begin bend bet bind bite bleed blow break breed bring broadcast build burst buy cast catch choose cling come cost creep cut deal dig do draw drink drive eat fall feed feel fight find flee fling fly forbid forecast forget forgive freeze get give go grind grow hang have hear hide hit hold hurt keep kneel know lay lead leave lend let lie light lose make mean meet mislead mistake overcome overtake overhear oversleep pay put quit read rid ride ring rise run say see seek sell send set sew shake shed shine shoot show shrink shut sing sink sit slay sleep slide sling slit speak speed spend spin spit split spread spring stand steal stick sting stink stride strike string strive swear sweep swell swim swing take teach tear tell think throw thrust tread understand undergo undertake upset wake wear weave weep win wind withdraw withhold withstand wring write'.split(' '));
+  const DBL = new Set('admit commit submit permit omit emit transmit regret prefer refer confer infer defer deter occur recur incur control patrol compel expel propel repel excel equip acquit rebel transfer'.split(' '));
+  const NOPL = new Set('advice information furniture equipment luggage baggage homework housework knowledge news weather traffic music evidence research progress health wealth luck fun garbage trash rubbish scenery machinery jewelry clothing poetry vocabulary pollution electricity employment unemployment leisure software hardware feedback child foot tooth goose mouse person louse series species means medium datum bacterium curriculum stimulus cactus fungus radius criterion phenomenon sheep deer fish aircraft offspring'.split(' '));
+  function genForms(w, pos) {
+    const out = [];
+    const noPl = NOPL.has(w) || /[^f]fe?$/.test(w) || /man$/.test(w) || /(is|ics)$/.test(w) || /o$/.test(w);
+    if (pos.includes('n') && !noPl) out.push(sForm(w));
+    const verb = /[vVD]/.test(pos), D = pos.includes('D') || DBL.has(w);
+    const irr = pos.includes('V') || IRREG.has(w);
+    if (verb) {
+      out.push(/o$/.test(w) ? w + 'es' : sForm(w));
+      out.push(ingForm(w, D));
+      if (!irr) out.push(edForm(w, D));
+    }
+    return out;
+  }
+
+  // 大考中心參考詞彙表 PDF text: "broadcast v./n. 3", "agree(ment) v./(n.) 1", "advertise(ment)/ad v./(n.) 3"
+  const PT = '\\(?(?:n|v|adj|adv|prep|conj|pron|art|aux|int|interj|det|num)\\.\\)?';
+  const CEEC_RE = new RegExp("([A-Za-z][A-Za-z'\\u2019\\-]*(?:\\s?\\([A-Za-z'\\u2019\\-\\s,/]+\\))?(?:\\s*/\\s*[A-Za-z][A-Za-z'\\u2019\\-]*(?:\\s?\\([^)]*\\))?)*)\\s+(" + PT + "(?:\\s*/\\s*" + PT + ")*)\\s*([1-6])(?!\\d)", 'g');
+  const posOf = tags => { let p = ''; if (tags.includes('n')) p += 'n'; if (tags.includes('v')) p += 'v'; if (tags.includes('adj')) p += 'a'; if (tags.includes('adv')) p += 'd'; return p || 'p'; };
+  const SUFX = new Set(['ment', 's', 'es', 'ism', 'ness', 'ly', 'al', 'ion', 'ation', 'er']);
+  function parseCeec(text) {
+    const out = new Map(); let m;
+    text = text.replace(/\s+/g, ' ');
+    CEEC_RE.lastIndex = 0;
+    while ((m = CEEC_RE.exec(text))) {
+      const grp = m[1].toLowerCase(), lv = +m[3];
+      if (/-/.test(grp)) continue;
+      const toks = m[2].toLowerCase().split('/').map(t => t.trim()).filter(Boolean);
+      const plain = toks.filter(t => !t.startsWith('(')).map(t => t.replace(/[().]/g, ''));
+      const par = toks.filter(t => t.startsWith('(')).map(t => t.replace(/[().]/g, ''));
+      const put = (w, tags) => { if (/^[a-z]{3,}$/.test(w) && !out.has(w)) out.set(w, { w, lv, pos: posOf(tags), zh: '' }); };
+      for (const part of grp.split('/')) {
+        const pm = part.trim().match(/^([a-z']+)\s?(?:\(([a-z\s,']+)\)?)?$/);
+        if (!pm) continue;
+        const base = pm[1], inner = (pm[2] || '').split(/[\s,]+/).filter(Boolean);
+        put(base, plain.length ? plain : par);
+        if (inner.length === 1 && SUFX.has(inner[0])) put(base + inner[0], par.length ? par : plain);
+        else inner.forEach(x => put(x, plain.length ? plain : par));
+      }
+    }
+    return [...out.values()];
+  }
+
+  // ---------- word list parsing ----------
+  const POS_MAP = { 'n': 'n', 'v': 'v', 'adj': 'a', 'a': 'a', 'adv': 'd', 'prep': 'p', 'conj': 'p', 'pron': 'p', 'art': 'p', 'aux': 'p', 'int': 'p' };
+  function parseList(text) {
+    const out = []; let curLv = 3;
+    const zhLv = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
+    for (let raw of text.split(/\r?\n/)) {
+      const line = raw.trim(); if (!line) continue;
+      let m = line.match(/^(?:level|lv|第)\s*([1-6一二三四五六])\s*(?:級)?\s*$/i);
+      if (m) { curLv = zhLv[m[1]] || +m[1]; continue; }
+      let parts = line.split(/[\t|,，]/).map(s => s.trim()).filter(Boolean);
+      if (parts.length === 1) parts = line.split(/\s+/);
+      let words = (parts[0] || '').toLowerCase().replace(/\(.*?\)/g, '').split('/').map(s => s.trim()).filter(s => /^[a-z]{3,14}$/.test(s));
+      if (!words.length) continue;
+      let lv = curLv, pos = '', zh = [];
+      for (const p of parts.slice(1)) {
+        if (/^(?:l|lv)?[1-6]$/i.test(p)) { lv = +p.replace(/\D/g, ''); continue; }
+        if (/^[nvadpNVD]{1,4}$/.test(p) && !/[㐀-鿿]/.test(p)) { pos = p; continue; }
+        const pm = p.toLowerCase().replace(/\s/g, '').match(/^((?:n|v|adj|adv|prep|conj|pron|art|aux|int)\.?(?:\/)?)+$/);
+        if (pm) { p.toLowerCase().split(/[\.\/\s]+/).forEach(t => { if (POS_MAP[t]) pos += POS_MAP[t]; }); continue; }
+        if (/[㐀-鿿]/.test(p)) zh.push(p);
+      }
+      for (const w of words) out.push({ w, lv, pos, zh: zh.join('；') });
+    }
+    return out;
+  }
+
+  // ---------- dictionary ----------
+  function makeDict(entries) {
+    const base = new Map();
+    for (const e of entries) if (!base.has(e.w)) base.set(e.w, e);
+    const fmap = new Map();
+    for (const e of base.values()) fmap.set(e.w, { s: e.w, b: e.w, lv: e.lv });
+    for (const e of base.values()) for (const f of genForms(e.w, e.pos || '')) {
+      if (f.length < 3 || f.length > 14 || fmap.has(f)) continue;
+      fmap.set(f, { s: f, b: e.w, lv: e.lv });
+    }
+    const forms = [], byLetter = Array.from({ length: 26 }, () => []);
+    for (const f of fmap.values()) {
+      const c = new Uint8Array(26);
+      for (const ch of f.s) c[ch.charCodeAt(0) - 97]++;
+      const idx = []; for (let i = 0; i < 26; i++) if (c[i]) idx.push(i);
+      const o = { s: f.s, b: f.b, lv: f.lv, len: f.s.length, c, idx };
+      forms.push(o); for (const i of idx) byLetter[i].push(o);
+    }
+    for (const l of byLetter) l.sort((x, y) => y.len - x.len);
+    return { base, fmap, forms, byLetter, winMemo: new Map(), minLen: 4, req: 0 };
+  }
+
+  // ---------- counts helpers ----------
+  const empty = () => new Uint8Array(27);
+  function countsOf(tiles) { const c = empty(); for (const t of tiles) c[t]++; return c; }
+  const sumReal = c => { let s = 0; for (let i = 0; i < 26; i++) s += c[i]; return s; };
+
+  // does form fit in counts using wilds? returns wilds needed or -1
+  function fit(f, c) {
+    let need = 0;
+    for (const j of f.idx) if (f.c[j] > c[j]) need += f.c[j] - c[j];
+    return need <= c[WILD] ? need : -1;
+  }
+  function take(f, c, need) {
+    const n = c.slice();
+    for (const j of f.idx) n[j] -= Math.min(n[j], f.c[j]);
+    n[WILD] -= need; return n;
+  }
+  function pivot(D, c) {
+    let best = -1, bl = 1e9;
+    for (let i = 0; i < 26; i++) if (c[i] && D.byLetter[i].length < bl) { bl = D.byLetter[i].length; best = i; }
+    return best;
+  }
+
+  // can the multiset be split entirely into words (each >= minLen) worth >= req points?
+  function canWin(D, c, req = D.req || 0) {
+    const real = sumReal(c), tot = real + c[WILD];
+    if (tot === 0) return req <= 0;
+    if (real === 0 || tot < D.minLen) return false;
+    if (req < 0) req = 0;
+    const key = c.join(',') + '/' + req;
+    const m = D.winMemo.get(key); if (m !== undefined) return m;
+    if (D.winMemo.size > 400000) D.winMemo.clear();
+    let ok = false;
+    for (const f of D.byLetter[pivot(D, c)]) {
+      if (f.len > tot || f.len < D.minLen) continue;
+      const rest = tot - f.len; if (rest > 0 && rest < D.minLen) continue;
+      const need = fit(f, c); if (need < 0) continue;
+      if (canWin(D, take(f, c, need), req - wordPts(f))) { ok = true; break; }
+    }
+    D.winMemo.set(key, ok); return ok;
+  }
+
+  // win with a leftover "eye": one single tile, or a pair of the same letter.
+  // On a claimed discard t, the claimed tile itself may not be part of the eye.
+  function eyes(c, t) {
+    const out = [];
+    for (let i = 0; i < 27; i++) {
+      const spare = c[i] - (i === t ? 1 : 0);
+      if (spare >= 1) out.push([i]);
+      if (spare >= 2) out.push([i, i]);
+    }
+    return out;
+  }
+  function canWinEye(D, c, t = -1, req) {
+    if (canWin(D, c, req)) return true;
+    for (const e of eyes(c, t)) { const d = c.slice(); e.forEach(i => d[i]--); if (canWin(D, d, req)) return true; }
+    return false;
+  }
+  function bestSplitEye(D, c, mistakes, t = -1) {
+    const full = bestSplit(D, c, mistakes);
+    if (full) return Object.assign(full, { eye: [] });
+    let best = null;
+    for (const e of eyes(c, t)) {
+      const d = c.slice(); e.forEach(i => d[i]--);
+      const b = bestSplit(D, d, mistakes);
+      if (b && (!best || b.score > best.score)) best = Object.assign(b, { eye: e });
+    }
+    return best;
+  }
+  function wordPts(f, mistakes) {
+    const lvp = LV_PTS[f.lv] || 0;
+    return lvp * (mistakes && mistakes[f.b] ? 2 : 1) + (f.len >= 9 ? 2 : f.len >= 7 ? 1 : 0);
+  }
+  // best-scoring split; returns {score, words:[{f, wild:[letters]}]} or null
+  function bestSplit(D, c, mistakes) {
+    const memo = new Map();
+    const go = c => {
+      const real = sumReal(c), tot = real + c[WILD];
+      if (tot === 0) return { score: 0, words: [] };
+      if (real === 0 || tot < D.minLen) return null;
+      const key = c.join(','); if (memo.has(key)) return memo.get(key);
+      let best = null;
+      for (const f of D.byLetter[pivot(D, c)]) {
+        if (f.len > tot || f.len < D.minLen) continue;
+        const rest = tot - f.len; if (rest > 0 && rest < D.minLen) continue;
+        const need = fit(f, c); if (need < 0) continue;
+        const sub = go(take(f, c, need)); if (!sub) continue;
+        const sc = sub.score + wordPts(f, mistakes) + f.len * 0.01;
+        if (!best || sc > best.score) {
+          const wild = []; for (const j of f.idx) for (let k = c[j]; k < f.c[j]; k++) wild.push(ABC[j]);
+          best = { score: sc, words: [{ f, wild }, ...sub.words] };
+        }
+      }
+      memo.set(key, best); return best;
+    };
+    return go(c);
+  }
+
+  // all words that can be spelled from counts (for hints / AI)
+  function spellable(D, c, minLen = 3) {
+    const out = [], tot = sumReal(c) + c[WILD];
+    for (const f of D.forms) if (f.len >= minLen && f.len <= tot && fit(f, c) >= 0) out.push(f);
+    return out;
+  }
+
+  // claim options: words containing letter L, made from concealed + L
+  function claimOptions(D, conc, L, maxLen) {
+    const c = conc.slice(); c[L]++;
+    const out = [];
+    for (const f of (L === WILD ? D.forms : D.byLetter[L])) {
+      if (f.len > maxLen) continue;
+      const need = fit(f, c); if (need < 0) continue;
+      if (L !== WILD && f.c[L] === 0) continue;
+      if (L === WILD && need === 0) continue; // wild must be used
+      out.push(f);
+    }
+    return out;
+  }
+
+  // AI: choose discard index from tile array
+  function aiDiscard(D, tiles) {
+    const c = countsOf(tiles);
+    const words = spellable(D, c);
+    const use = new Float64Array(26);
+    for (const f of words) { const w = f.len ** 1.6; for (const j of f.idx) use[j] += w * f.c[j]; }
+    let bi = -1, bv = Infinity;
+    tiles.forEach((t, i) => {
+      if (t === WILD) return;
+      const v = use[t] / c[t] + Math.random() * 0.5;
+      if (v < bv) { bv = v; bi = i; }
+    });
+    return bi < 0 ? 0 : bi;
+  }
+
+  function newWall() {
+    const w = [];
+    for (const ch in DIST) for (let k = 0; k < DIST[ch]; k++) w.push(ch.charCodeAt(0) - 97);
+    for (let k = 0; k < N_WILD; k++) w.push(WILD);
+    for (let i = w.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [w[i], w[j]] = [w[j], w[i]]; }
+    return w;
+  }
+
+  return { DIST, N_WILD, LV_PTS, WILD, ABC, parseList, parseCeec, makeDict, countsOf, canWin, canWinEye, bestSplitEye, bestSplit, spellable, claimOptions, aiDiscard, newWall, wordPts, genForms, sumReal };
+})();
+if (typeof module !== 'undefined') module.exports = LM;
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const { ABC, WILD } = LM;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const DIFF = {
+  A1: { cap: 2, n: 45, rp: 0.3, claim: 0, name: 'A1', desc: '只認得 L1–2 的簡單字，不吃牌' },
+  A2: { cap: 3, n: 60, rp: 0.35, claim: 0, name: 'A2', desc: '認得到 L3，偶爾胡你打的牌' },
+  B1: { cap: 4, n: 80, rp: 0.5, claim: 0.3, name: 'B1', desc: '認得到 L4，開始會吃牌' },
+  B2: { cap: 5, n: 135, rp: 0.65, claim: 0.5, name: 'B2', desc: '認得到 L5，常吃牌、常胡別人的牌' },
+  C1: { cap: 6, n: 170, rp: 0.8, claim: 0.7, name: 'C1', desc: '六級字都認得，很少放過能胡的牌' },
+  C2: { cap: 6, n: 230, rp: 1, claim: 0.9, name: 'C2', desc: '字彙量最大，能胡一定胡，見字就吃' }
+};
+const REQ = 1, RESERVE = 10, REL = ['你', '下家', '對家', '上家'];
+const START = 2000, BASE = 100, PER = 20, WINDS = '東南西北';
+const MATCH = { one: { n: 1, name: '一局' }, round: { n: 4, name: '一圈' }, game: { n: 16, name: '一將' } };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let cfg = Object.assign({ diff: 'normal', minLen: 4, wait: 3, match: 'round' }, store.get('lm_cfg', {}));
+if (!MATCH[cfg.match]) cfg.match = 'round';
+cfg.diff = { easy: 'A2', normal: 'B1', hard: 'B2' }[cfg.diff] || (DIFF[cfg.diff] ? cfg.diff : 'B1');
+let mistakes = store.get('lm_mistakes', {});
+let myName = store.get('lm_name', '');
+
+// ================= dictionaries =================
+let entries = [], D = null;
+const ZH = new Map();
+function loadDict() {
+  const custom = store.get('lm_dict', null);
+  entries = LM.parseList(custom || document.getElementById('wl').textContent);
+  D = LM.makeDict(entries); D.minLen = cfg.minLen; D.req = REQ; infoCache.clear();
+}
+const infoCache = new Map();
+loadDict();
+let enState = 'loading';
+fetch('zh.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+  for (const l of t.split('\n')) { const i = l.indexOf('|'); if (i > 0) ZH.set(l.slice(0, i), l.slice(i + 1).trim()); }
+  infoCache.clear(); render();
+}).catch(() => {});
+fetch('en.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => { EN.init(t, EN_DATA.rules, EN_DATA.model); enState = 'ok'; infoCache.clear(); render(); })
+  .catch(() => { enState = 'fail'; });
+const meaningOf = b => ZH.get(b) || (D.base.get(b) || {}).zh || '';
+const POSRE = /^(n|v|adj|adv|prep|conj|pron|art|aux|int)\./;
+const senses = m => m ? m.split(/\s+(?=(?:n|v|adj|adv|prep|conj|pron|art|aux|int)\.)/) : [];
+const shortMeaning = m => { const g = senses(m)[0] || ''; return g.replace(POSRE, '').split('；').slice(0, 2).join('；'); };
+function listBase(w) {
+  const c = [];
+  const cut = (suf, add = '') => { if (w.endsWith(suf) && w.length > suf.length + 1) c.push(w.slice(0, -suf.length) + add); };
+  cut('s'); cut('es'); cut('ies', 'y'); cut('d'); cut('ed'); cut('ied', 'y'); cut('ing'); cut('ing', 'e'); cut('er'); cut('est'); cut('ier', 'y'); cut('iest', 'y'); cut('ly'); cut('ily', 'y');
+  const m = w.match(/^(.*?)([b-df-hj-np-tv-z])\2(ed|ing|er|est)$/); if (m) c.push(m[1] + m[2]);
+  return c.find(x => D.base.has(x)) || null;
+}
+function wordInfo(w) {
+  if (infoCache.has(w)) return infoCache.get(w);
+  const r = wordInfo0(w); if (r || EN.ready()) infoCache.set(w, r); return r;
+}
+function wordInfo0(w) {
+  const f = D.fmap.get(w);
+  if (f) return { w, b: f.b, lv: f.lv, zh: meaningOf(f.b), src: 'list' };
+  if (!EN.ready()) return null;
+  const fromBase = b => { const e = D.base.get(b); return e ? { lv: e.lv, zh: meaningOf(b), src: 'list' } : { lv: EN.estimate(b), zh: meaningOf(b), src: 'est' }; };
+  if (EN.IRR[w]) return { w, b: EN.IRR[w], ...fromBase(EN.IRR[w]) };
+  const r = EN.lookup(w); if (!r) return null;
+  const lb = listBase(w); if (lb) return { w, b: lb, ...fromBase(lb) };
+  if (r.infl) { const b = EN.IRR[r.stem] || r.stem; return { w, b, ...fromBase(b) }; }
+  const s = fromBase(r.stem);
+  return { w, b: w, lv: Math.max(s.lv, EN.estimate(w)), zh: '', src: 'est' };
+}
+const canLook = () => !V || (V.ph === 'end' && !(V.res && V.res.pending));
+const ptsOf = (x, len) => LM.wordPts({ lv: x.lv, b: x.b, len }, mistakes);
+
+// ================= HOST: the authoritative game =================
+let H = null, hT = null, hBeat = null;
+const enc = arr => arr.map(t => t === WILD ? '*' : ABC[t]).join('');
+const dec = s => [...s].map(c => c === '*' ? WILD : c.charCodeAt(0) - 97);
+function makeAIDict() {
+  const d = DIFF[cfg.diff];
+  const pool = shuffle(entries.filter(e => e.w.length >= cfg.minLen && e.lv <= d.cap));
+  const AD = LM.makeDict(pool.slice(0, d.n)); AD.minLen = cfg.minLen; AD.req = REQ; return AD;
+}
+function hostStart(seats, net) {
+  clearTimeout(hT); clearInterval(hBeat);
+  H = { seats, net, scores: [START, START, START, START], mlen: MATCH[cfg.match].n, round: 0, seq: 0, ack: [0, 0, 0, 0], rej: null, rejN: 0, ml: cfg.minLen, wait: cfg.wait };
+  if (net) hBeat = setInterval(() => netSend('st', snap()), 3000);
+  hostRound();
+}
+function hostRound() {
+  clearTimeout(hT);
+  H.deal = (H.deal || 0) + 1;
+  const wall = LM.newWall();
+  H.ml = cfg.minLen; H.wait = cfg.wait;
+  Object.assign(H, { wall, rivers: [[], [], [], []], hands: [0, 1, 2, 3].map(() => wall.splice(0, 13)), exposed: [[], [], [], []],
+    dealer: H.round % 4, cur: -1, phase: 'deal', last: null, claim: null, claimDone: null, res: null, passed: [], deadline: 0, shows: [null, null, null, null],
+    log: [], msg: `${roundName(H.round, H.mlen)}開始，${H.seats[H.round % 4].name}當莊先摸牌。` });
+  H.aiDict = H.seats.map(s => s.kind === 'ai' ? makeAIDict() : null);
+  pub(); hT = setTimeout(() => hDraw(H.dealer), 700);
+}
+const roundName = (r, n) => n === 1 ? '這局' : `${WINDS[Math.floor(r / 4) % 4]}風圈第 ${r % 4 + 1} 局`;
+const handFull = p => H.hands[p].length + H.exposed[p].reduce((s, g) => s + g.t.length, 0);
+const letter = t => t === WILD ? '萬用牌' : ABC[t].toUpperCase();
+function hDraw(p) {
+  if (!H || H.phase === 'end') return;
+  if (H.wall.length <= RESERVE) { H.phase = 'end'; H.res = { draw: true, delta: [0, 0, 0, 0], last: H.round + 1 >= H.mlen }; H.log.push({ k: 'draw' }); H.msg = '流局'; return pub(); }
+  const t = H.wall.pop(); H.hands[p].push(t);
+  Object.assign(H, { cur: p, phase: 'turn', claimDone: null, claim: null, deadline: 0, drawn: t });
+  H.msg = `輪到${H.seats[p].name}。`;
+  pub();
+  if (H.seats[p].kind === 'ai') hT = setTimeout(() => hAI(p), 750);
+}
+function hAI(p) {
+  if (!H || H.phase !== 'turn' || H.cur !== p) return;
+  if (LM.canWinEye(H.aiDict[p], LM.countsOf(H.hands[p]))) return hWinAI(p, -1);
+  hDiscard(p, H.hands[p][LM.aiDiscard(H.aiDict[p], H.hands[p])]);
+}
+function hDiscard(p, t) {
+  const i = H.hands[p].indexOf(t); H.hands[p].splice(i, 1);
+  H.rivers[p].push(t); H.last = { p, t }; H.claimDone = null; H.passed = [];
+  H.msg = `${H.seats[p].name}打出 ${letter(t)}`;
+  const humans = [0, 1, 2, 3].filter(q => q !== p && H.seats[q].kind === 'human');
+  H.phase = 'window';
+  if (!humans.length) { H.deadline = 0; pub(); hT = setTimeout(() => hResolve(p), 500); return; }
+  H.deadline = H.wait ? Date.now() + H.wait * 1000 : 0; pub();
+  if (H.wait) hT = setTimeout(() => hResolve(p), H.wait * 1000 + 150);
+}
+function hResolve(p) {
+  if (!H || H.phase !== 'window') return;
+  clearTimeout(hT);
+  const t = H.last.t, rp = DIFF[cfg.diff].rp;
+  for (let k = 1; k < 4; k++) {
+    const q = (p + k) % 4; if (H.seats[q].kind !== 'ai') continue;
+    const c = LM.countsOf(H.hands[q]); c[t]++;
+    if (Math.random() < rp && LM.canWinEye(H.aiDict[q], c, t)) { H.rivers[p].pop(); H.hands[q].push(t); return hWinAI(q, p); }
+  }
+  for (let k = 1; k < 4; k++) { const q = (p + k) % 4; if (H.seats[q].kind === 'ai' && aiClaim(q, p, t)) return; }
+  hDraw((p + 1) % 4);
+}
+// computer claims a discard when it can make a long word with it
+function aiClaim(q, p, t) {
+  const d = DIFF[cfg.diff];
+  if (!d.claim || Math.random() > d.claim || t === WILD) return false;
+  const hand = H.hands[q], conc = LM.countsOf(hand);
+  const opts = LM.claimOptions(H.aiDict[q], conc, t, 9).filter(f => f.len >= 5 && hand.length - (f.len - 1) >= H.ml);
+  if (!opts.length) return false;
+  opts.sort((a, b) => (LM.wordPts(b) - LM.wordPts(a)) || (b.len - a.len));
+  const f = opts[0], left = hand.slice(), tiles = []; let usedT = false;
+  for (const ch of f.s) {
+    const code = ch.charCodeAt(0) - 97;
+    if (!usedT && code === t) { tiles.push(t); usedT = true; continue; }
+    const i = left.indexOf(code);
+    if (i >= 0) { left.splice(i, 1); tiles.push(code); } else { left.splice(left.indexOf(WILD), 1); tiles.push(WILD); }
+  }
+  H.rivers[p].pop(); H.hands[q] = left;
+  H.exposed[q].push({ w: f.s, t: tiles, f: p, c: t });
+  H.log.push({ k: 'eat', p: q, f: p, t, w: f.s });
+  Object.assign(H, { claimDone: { from: p, t }, claim: null, cur: q, phase: 'turn', deadline: 0 });
+  H.msg = `${H.seats[q].name}吃了 ${letter(t)}，亮出 ${f.s.toUpperCase()}。`;
+  pub();
+  hT = setTimeout(() => {
+    if (!H || H.phase !== 'turn' || H.cur !== q) return;
+    if (H.hands[q].length && LM.canWinEye(H.aiDict[q], LM.countsOf(H.hands[q]))) return hWinAI(q, p);
+    hDiscard(q, H.hands[q][LM.aiDiscard(H.aiDict[q], H.hands[q])]);
+  }, 900);
+  return true;
+}
+function scoreLines(ws, ok, info) {
+  const lines = [];
+  ws.forEach((x, i) => { if (x.pts && ok[i]) lines.push([x.w.toUpperCase(), x.pts]); });
+  if (info.full) lines.push(['全字胡（沒有剩牌）', 1]);
+  if (info.tsumo) lines.push(['自摸', 1]);
+  if (info.menqing) lines.push(['門清', 1]);
+  const lvs = ws.map(x => x.lv);
+  if (ws.length >= 2 && lvs.every(l => l === lvs[0] && l >= 3)) lines.push(['清一色（同一等級）', 3]);
+  if (info.hints) lines.push(['用了提示', -info.hints]);
+  return { lines, total: Math.max(0, lines.reduce((s, l) => s + l[1], 0)) };
+}
+const wordsOut = list => list.map(w => { const x = wordInfo(w) || { w, b: w, lv: 1, src: 'est' }; return { w, b: x.b, lv: x.lv, src: x.src, pts: ptsOf(x, w.length) }; });
+function hWinAI(q, from) {
+  clearTimeout(hT);
+  const wt = from < 0 ? H.drawn : H.last.t;
+  const sp = LM.bestSplitEye(H.aiDict[q], LM.countsOf(H.hands[q]), null, from < 0 ? -1 : wt);
+  const ws = wordsOut([...H.exposed[q].map(g => g.w), ...sp.words.map(x => x.f.s)]);
+  const { lines, total } = scoreLines(ws, ws.map(() => true), { tsumo: from < 0, menqing: !H.exposed[q].length, full: !sp.eye.length });
+  const hand = [...H.exposed[q].map(g => ({ w: g.w, t: enc(g.t), x: 1 })), ...sp.words.map(x => { const wl = x.wild.slice(); return { w: x.f.s, t: [...x.f.s].map(ch => { const i = wl.indexOf(ch); if (i >= 0) { wl.splice(i, 1); return '*'; } return ch; }).join('') }; }), ...(sp.eye.length ? [{ w: '', t: enc(sp.eye), eye: 1 }] : [])];
+  H.phase = 'end'; H.res = { winner: q, from, words: ws, lines, total, pending: false, tsumo: from < 0, wt, hand, ...pay(q, from, total), last: H.round + 1 >= H.mlen };
+  H.log.push({ k: 'win', p: q, f: from, t: wt });
+  H.msg = `${H.seats[q].name}${from < 0 ? '自摸' : '胡了'}！`; pub();
+}
+function pay(w, from, tai) {
+  const amt = BASE + PER * tai, delta = [0, 0, 0, 0];
+  if (from >= 0) { delta[from] -= amt; delta[w] += amt; }
+  else for (let q = 0; q < 4; q++) if (q !== w) { delta[q] -= amt; delta[w] += amt; }
+  delta.forEach((d, i) => H.scores[i] += d);
+  return { amt, delta };
+}
+function reject(seat, m) { H.rej = { s: seat, m, n: ++H.rejN }; pub(); }
+function fitsTiles(word, tiles) { return tiles.length === word.length && tiles.every((t, i) => t === WILD || ABC[t] === word[i]); }
+function takeFrom(hand, tiles) {
+  const h = hand.slice();
+  for (const t of tiles) { const i = h.indexOf(t); if (i < 0) return null; h.splice(i, 1); }
+  return h;
+}
+function hAct(seat, a) {
+  if (!H || !a || typeof a.type !== 'string') return;
+  const s = H.seats[seat]; if (!s || s.kind !== 'human') return;
+  const ph = H.phase;
+  if (a.type === 'discard') {
+    if (ph !== 'turn' || H.cur !== seat || handFull(seat) !== 14 || !H.hands[seat].includes(a.t)) return reject(seat, '現在不能打這張');
+    return hDiscard(seat, a.t);
+  }
+  if (a.type === 'take') {
+    if (ph !== 'window' || H.last.p === seat || H.passed.includes(seat)) return;
+    clearTimeout(hT);
+    const t = H.rivers[H.last.p].pop(); H.hands[seat].push(t);
+    H.claim = { by: seat, from: H.last.p, t }; H.phase = 'claim'; H.deadline = 0;
+    H.msg = `${s.name}拿了 ${letter(t)}，正在拼字…`; pub();
+    hT = setTimeout(() => { if (H.phase === 'claim' && H.claim.by === seat) hAct(seat, { type: 'cancel' }); }, 120000);
+    return;
+  }
+  if (a.type === 'pass') {
+    if (ph !== 'window' || H.passed.includes(seat)) return;
+    H.passed.push(seat);
+    const humans = [0, 1, 2, 3].filter(q => q !== H.last.p && H.seats[q].kind === 'human');
+    if (humans.every(q => H.passed.includes(q))) hResolve(H.last.p); else pub();
+    return;
+  }
+  if (a.type === 'cancel') {
+    if (ph !== 'claim' || H.claim.by !== seat) return;
+    clearTimeout(hT);
+    const { from, t } = H.claim; H.hands[seat].splice(H.hands[seat].lastIndexOf(t), 1); H.rivers[from].push(t);
+    H.claim = null; H.phase = 'window'; H.passed = [0, 1, 2, 3]; H.msg = `${s.name}放棄這張。`;
+    return hResolve(from);
+  }
+  if (a.type === 'meld') {
+    if (ph !== 'claim' || H.claim.by !== seat) return;
+    const w = String(a.w || ''), tiles = Array.isArray(a.t) ? a.t.map(Number) : [];
+    if (w.length < H.ml || !wordInfo(w) || !fitsTiles(w, tiles) || !tiles.includes(H.claim.t)) return reject(seat, `「${w.toUpperCase()}」不能亮出`);
+    const rest = takeFrom(H.hands[seat], tiles); if (!rest) return reject(seat, '手牌不符');
+    if (rest.length && rest.length - 1 < H.ml - 1) return reject(seat, '亮出之後手上剩的牌太少');
+    clearTimeout(hT);
+    H.hands[seat] = rest; H.exposed[seat].push({ w, t: tiles, f: H.claim.from, c: H.claim.t });
+    H.log.push({ k: 'eat', p: seat, f: H.claim.from, t: H.claim.t, w });
+    H.claimDone = { from: H.claim.from, t: H.claim.t }; H.claim = null; H.phase = 'turn'; H.cur = seat;
+    H.msg = `${s.name}亮出 ${w.toUpperCase()}。`; return pub();
+  }
+  if (a.type === 'win') {
+    const ron = ph === 'claim' && H.claim.by === seat;
+    if (!(ron || (ph === 'turn' && H.cur === seat))) return reject(seat, '現在不能胡');
+    const groups = Array.isArray(a.g) ? a.g : [];
+    let hand = H.hands[seat].slice();
+    for (const g of groups) {
+      const w = String(g.w || ''), tiles = Array.isArray(g.t) ? g.t.map(Number) : [];
+      if (w.length < H.ml || !wordInfo(w) || !fitsTiles(w, tiles)) return reject(seat, `「${w.toUpperCase()}」不算數`);
+      hand = takeFrom(hand, tiles); if (!hand) return reject(seat, '手牌不符');
+    }
+    if (hand.length > 2 || (hand.length === 2 && hand[0] !== hand[1])) return reject(seat, '最多只能剩一張，或一對相同字母當眼，其他都要組成單字');
+    if (ron && !groups.some(g => (g.t || []).map(Number).includes(H.claim.t))) return reject(seat, '吃來的那張要拼進單字裡，不能當眼');
+    const ws = wordsOut([...H.exposed[seat].map(g => g.w), ...groups.map(g => String(g.w))]);
+    if (ws.reduce((x, y) => x + y.pts, 0) < REQ) return reject(seat, '起胡至少 1 台：需要 Level 3 以上、或 7 個字母以上的字');
+    clearTimeout(hT);
+    const from = ron ? H.claim.from : H.claimDone ? H.claimDone.from : -1;
+    const menqing = H.exposed[seat].length === 0 || (H.claimDone && H.exposed[seat].length === 1);
+    const wt = ron ? H.claim.t : H.claimDone ? H.claimDone.t : H.drawn;
+    const shown = [...H.exposed[seat].map(g => ({ w: g.w, t: enc(g.t), x: 1 })), ...groups.map(g => ({ w: String(g.w), t: enc(g.t.map(Number)) })), ...(hand.length ? [{ w: '', t: enc(hand), eye: 1 }] : [])];
+    H.phase = 'end'; H.claim = null;
+    H.res = { winner: seat, from, words: ws, pending: true, tsumo: from < 0, menqing, full: hand.length === 0, wt, hand: shown, hints: Math.max(0, Math.min(3, +a.hints || 0)), last: H.round + 1 >= H.mlen };
+    H.log.push({ k: 'win', p: seat, f: from, t: wt });
+    H.msg = `${s.name}胡了！正在確認單字意思…`; return pub();
+  }
+  if (a.type === 'show') {
+    if (ph !== 'end' || H.shows[seat]) return;
+    const g = (Array.isArray(a.g) ? a.g : []).slice(0, 7).map(w => String(w).toLowerCase().replace(/[^a-z]/g, '').slice(0, 14)).filter(Boolean);
+    H.shows[seat] = { g: [...H.exposed[seat].map(x => x.w), ...g], r: String(a.r || '').replace(/[^a-z*]/g, '').slice(0, 14) };
+    return pub();
+  }
+  if (a.type === 'settle') {
+    const r = H.res; if (ph !== 'end' || !r || r.winner !== seat || !r.pending) return;
+    const ok = r.words.map((x, i) => !!(Array.isArray(a.ok) ? a.ok[i] : true));
+    const { lines, total } = scoreLines(r.words, ok, r);
+    Object.assign(r, { pending: false, ok, lines, total, ...pay(seat, r.from, total) });
+    H.msg = `${s.name}${r.tsumo ? '自摸' : '胡了'}，${total} 台。`; return pub();
+  }
+}
+function hNext() {
+  if (!H || H.phase !== 'end' || (H.res && H.res.pending)) return;
+  if (H.res && H.res.last) { H.scores = [START, START, START, START]; H.round = 0; H.mlen = MATCH[cfg.match].n; } else H.round++;
+  hostRound();
+}
+function snap() {
+  return { v: ++H.seq, g: H.deal, r: H.round, d: H.dealer, sc: H.scores, wl: Math.max(0, H.wall.length - RESERVE), rv: H.rivers.map(enc), h: H.hands.map(enc),
+    ex: H.exposed.map(g => g.map(x => ({ w: x.w, t: enc(x.t), f: x.f, c: x.c }))), mn: H.mlen, log: H.log.slice(-6), cur: H.cur, ph: H.phase, last: H.last, cl: H.claim, cd: !!H.claimDone,
+    msg: H.msg, res: H.res, seats: H.seats.map(s => ({ n: s.name, k: s.kind, p: s.peer || null })), ack: H.ack, pa: H.passed,
+    dl: H.deadline ? Math.max(0, H.deadline - Date.now()) : 0, ml: H.ml, rej: H.rej, sh: H.shows };
+}
+function arrangeAI(p) {
+  const c = LM.countsOf(H.hands[p]), g = [];
+  for (;;) {
+    const opts = LM.spellable(D, c, H.ml); if (!opts.length) break;
+    opts.sort((a, b) => (b.len - a.len) || (LM.wordPts(b) - LM.wordPts(a)));
+    const f = opts[Math.floor(Math.random() * Math.min(3, opts.length))];
+    for (const j of f.idx) { const use = Math.min(c[j], f.c[j]); c[j] -= use; c[WILD] -= f.c[j] - use; }
+    g.push(f.s);
+  }
+  return { g, r: enc(Array.from(c).flatMap((n, t) => Array(n).fill(t))) };
+}
+function revealAll() {
+  for (let p = 0; p < 4; p++) {
+    if (H.res && H.res.winner === p) { H.shows[p] = { g: H.res.words.map(x => x.w), r: '' }; continue; }
+    if (H.seats[p].kind === 'ai') { const a = arrangeAI(p); H.shows[p] = { g: [...H.exposed[p].map(x => x.w), ...a.g], r: a.r }; }
+  }
+}
+function pub() { if (H.phase === 'end' && !H.revealed) { H.revealed = true; revealAll(); } if (H.phase !== 'end') H.revealed = false; const S = snap(); onSnap(S); if (H.net) netSend('st', S); }
+
+// ================= CLIENT: what this screen shows =================
+let V = null, me = 0, amHost = true, uid = 0;
+let L = { loose: [], comp: [], groups: [], pending: [], round: -1, hints: 3, quizRound: -1, shownRound: -1, rejN: 0 };
+const tile = t => ({ id: ++uid, t, as: null });
+const letterOf = o => o.t === WILD ? (o.as == null ? '?' : ABC[o.as]) : ABC[o.t];
+function onSnap(S) {
+  if (V && S.g === V.g && S.v <= V.v && !amHost) return;
+  const prev = V; V = S; V.recv = Date.now();
+  if (!amHost) me = V.seats.findIndex(s => s.p && s.p === net.myPeer);
+  if (me >= 0) reconcile(prev);
+  if (V.rej && V.rej.s === me && V.rej.n !== L.rejN) { L.rejN = V.rej.n; toast(V.rej.m); }
+  render(); endFlow();
+}
+function reconcile(prev) {
+  const hand = dec(V.h[me]);
+  if (!prev || prev.g !== V.g || L.round !== V.g) {
+    L = Object.assign(L, { loose: hand.map(tile), comp: [], groups: [], pending: [], round: V.g, hints: 3 });
+    return;
+  }
+  const cnt = new Array(27).fill(0); hand.forEach(t => cnt[t]++);
+  const keep = o => cnt[o.t] > 0 ? (cnt[o.t]--, true) : false;
+  const loose = [];
+  L.groups = L.groups.filter(g => { const ks = g.tiles.map(keep); if (ks.every(Boolean)) return true; g.tiles.forEach((o, i) => { if (ks[i]) { if (o.t === WILD) o.as = null; loose.push(o); } }); return false; });
+  L.comp = L.comp.filter(keep);
+  L.loose = L.loose.filter(keep).concat(loose);
+  L.pending.filter(keep).forEach(o => { if (o.t === WILD) o.as = null; L.loose.push(o); }); L.pending = [];
+  const added = []; cnt.forEach((n, t) => { for (let k = 0; k < n; k++) added.push(tile(t)); });
+  L.loose.push(...added);
+  const claimMine = V.ph === 'claim' && V.cl && V.cl.by === me;
+  if (!claimMine) [...L.comp, ...L.loose].forEach(o => o.claimed = false);
+  if (claimMine && ![...L.comp, ...L.loose].some(o => o.claimed)) {
+    const o = added.find(x => x.t === V.cl.t) || L.loose.slice().reverse().find(x => x.t === V.cl.t);
+    if (o) { L.loose = L.loose.filter(x => x !== o); o.claimed = true; L.comp.unshift(o); if (o.t === WILD) setTimeout(() => pickWild(o), 50); }
+  }
+  if (V.ph === 'turn' && V.cur === me && added.length === 1 && !V.cd) L.drawnId = added[0].id;
+  else if (V.ph !== 'turn' || V.cur !== me) L.drawnId = null;
+}
+// ----- sending actions -----
+let mySeq = 0, pendingAct = null;
+function send(a) {
+  if (amHost) return hAct(me, a);
+  pendingAct = { seq: ++mySeq, a, tries: 0 };
+  netSend('act', { s: me, q: pendingAct.seq, a });
+}
+setInterval(() => {
+  if (amHost || !pendingAct || !V) return;
+  if ((V.ack || [])[me] >= pendingAct.seq) { pendingAct = null; return; }
+  if (++pendingAct.tries > 6) { pendingAct = null; toast('連線不穩，動作沒有送達'); return; }
+  netSend('act', { s: me, q: pendingAct.seq, a: pendingAct.a });
+}, 1500);
+const myTotal = () => V ? dec(V.h[me]).length + V.ex[me].reduce((s, g) => s + g.t.length, 0) : 0;
+const myTurn = () => V && V.ph === 'turn' && V.cur === me;
+const myClaim = () => V && V.ph === 'claim' && V.cl && V.cl.by === me;
+const eyeOK = ts => ts.length <= 1 || (ts.length === 2 && ts[0].t === ts[1].t);
+function statusHTML() {
+  if (!V || me < 0 || V.ph === 'end' || V.ph === 'deal') return '';
+  const words = [...V.ex[me].map(g => g.w), ...L.groups.map(g => g.word)];
+  const pts = words.reduce((s, w) => { const x = wordInfo(w); return s + (x ? ptsOf(x, w.length) : 0); }, 0);
+  const left = [...L.loose, ...L.comp], n = left.length, grouped = myTotal() - n;
+  const ptsNote = pts >= REQ ? '' : '，但還不到 1 台（要有一個 L3 以上、或 7 個字母以上的字）';
+  if ((myTurn() || myClaim()) && myTotal() === 14) {
+    if (L.comp.some(o => o.claimed)) return `<span>拿來的牌要拼進單字裡。已組好 ${grouped - 1} 張。</span>`;
+    if (eyeOK(left)) return pts >= REQ ? '<span class="ok">可以胡了！</span>' : `<span class="warn">牌型已經可以胡${ptsNote}。</span>`;
+    return `<span>已組好 ${grouped} 張，還有 ${n} 張沒成字。胡牌時最多剩 1 張，或一對相同字母當眼。</span>`;
+  }
+  if (n === 0) return `<span class="ok">聽牌：13 張都組好了，摸到任何一張都能自摸${ptsNote}。</span>`;
+  if (n === 1) { const c = left[0].t === WILD ? '萬用牌' : ABC[left[0].t].toUpperCase(); return `<span class="ok">聽 ${c}：摸到 ${c} 湊成一對當眼就能胡${ptsNote}。</span>`; }
+  return `<span>已組好 ${grouped} 張，還有 ${n} 張沒成字。</span>`;
+}
+function ungroupToComp(i) {
+  const g = L.groups[i]; if (!g) return;
+  L.comp.push(...g.tiles); L.groups.splice(i, 1); hideModal(); render();
+}
+function compWord() { return L.comp.map(letterOf).join(''); }
+function makeGroup() {
+  const w = compWord(), ml = V.ml;
+  if (L.comp.some(o => o.t === WILD && o.as == null)) return toast('先替萬用牌選一個字母');
+  if (w.length < ml) return toast(`單字至少要 ${ml} 個字母`);
+  const info = wordInfo(w);
+  if (!info) { shake(); return toast(enState === 'ok' ? `「${w.toUpperCase()}」不是英文單字` : enState === 'loading' ? `英文字典還在載入，目前只認學測詞庫：沒有「${w.toUpperCase()}」` : `詞庫裡沒有「${w.toUpperCase()}」`); }
+  const hasClaim = myClaim() && L.comp.some(o => o.claimed);
+  if (hasClaim) {
+    if (eyeOK(L.loose)) {
+      // everything else is grouped (a single or a pair may stay as the eye): this word completes the hand -> win directly
+      const groups = [...L.groups.map(g => ({ w: g.word, t: g.tiles.map(o => o.t) })), { w, t: L.comp.map(o => o.t) }];
+      L.pending.push(...L.comp); L.comp = [];
+      send({ type: 'win', g: groups, hints: 3 - L.hints }); return render();
+    }
+    send({ type: 'meld', w, t: L.comp.map(o => o.t) });
+    L.pending.push(...L.comp); L.comp = []; return render();
+  }
+  L.groups.push({ tiles: L.comp, word: w }); L.comp = [];
+  render();
+}
+function ungroup(i) {
+  const g = L.groups[i]; if (!g) return;
+  g.tiles.forEach(o => { if (o.t === WILD) o.as = null; });
+  L.loose.push(...g.tiles); L.groups.splice(i, 1); hideModal(); render();
+}
+function tapLoose(id) {
+  const i = L.loose.findIndex(o => o.id === id); if (i < 0) return;
+  const o = L.loose.splice(i, 1)[0]; L.comp.push(o);
+  if (o.t === WILD && L.comp.length > 1) return pickWild(o);
+  render();
+}
+function tapComp(id) {
+  const o = L.comp.find(x => x.id === id); if (!o) return;
+  if (o.claimed) return toast('拿來的牌要用掉，或按「放棄這張」');
+  L.comp = L.comp.filter(x => x.id !== id); if (o.t === WILD) o.as = null;
+  L.loose.push(o); render();
+}
+function clearComp() { L.comp.filter(o => !o.claimed).forEach(o => { if (o.t === WILD) o.as = null; L.loose.push(o); }); L.comp = L.comp.filter(o => o.claimed); render(); }
+function myDiscard() {
+  if (!myTurn() || L.comp.length !== 1 || myTotal() !== 14 || L.comp[0].claimed) return;
+  const o = L.comp.pop(); L.pending.push(o); send({ type: 'discard', t: o.t }); render();
+}
+function tryWin() {
+  if (L.comp.some(o => o.claimed)) return toast('吃來的那張要先拼進單字裡');
+  if (!eyeOK([...L.loose, ...L.comp])) return toast('最多只能剩一張，或一對相同字母當眼，其他都要組成單字');
+  if (!(myTurn() || myClaim())) return;
+  const groups = L.groups.map(g => ({ w: g.word, t: g.tiles.map(o => o.t) }));
+  const ws = [...V.ex[me].map(x => x.w), ...groups.map(g => g.w)].map(w => { const x = wordInfo(w); return x ? ptsOf(x, w.length) : 0; });
+  if (ws.reduce((a, b) => a + b, 0) < REQ) return toast('起胡至少 1 台：需要 Level 3 以上、或 7 個字母以上的字');
+  send({ type: 'win', g: groups, hints: 3 - L.hints });
+}
+function sortLoose() { L.loose.sort((a, b) => a.t - b.t); render(); }
+function hint() {
+  if (L.hints <= 0) return toast('這局的提示用完了');
+  const pool = [...L.loose, ...L.comp];
+  const opts = LM.spellable(D, LM.countsOf(pool.map(o => o.t)), V.ml).filter(f => !myClaim() || f.c[V.cl.t] || V.cl.t === WILD);
+  if (!opts.length) return toast('目前拼不出學測詞庫的字，考慮換牌');
+  opts.sort((a, b) => (LM.wordPts(b) - LM.wordPts(a)) || (b.len - a.len));
+  const top = opts.slice(0, 6), f = top[Math.floor(Math.random() * top.length)];
+  L.hints--; toast(`提示：可以拼 ${f.s.toUpperCase()}（L${f.lv}）。這局還剩 ${L.hints} 次`, 4000); render();
+}
+
+// ----- end of round: quiz, results -----
+let showRound = -1;
+function endFlow() {
+  if (V && V.ph === 'end' && me >= 0 && showRound !== V.g && !(V.res && V.res.winner === me) && !(V.sh && V.sh[me])) {
+    showRound = V.g;
+    send({ type: 'show', g: L.groups.map(g => g.word), r: [...L.comp, ...L.loose].map(o => o.t === WILD ? '*' : ABC[o.t]).join('') });
+  }
+  if (!V || V.ph !== 'end') { if ($('#mbody').dataset.kind === 'end') hideModal(); return; }
+  const r = V.res;
+  if (r && r.draw) { if (L.shownRound !== V.g) { L.shownRound = V.g; showModal(`<h2>流局</h2><p class="sub">牌摸完了，沒有人胡，籌碼不變。</p>${standingsHTML(null)}<div id="reveal">${revealHTML()}</div>${r.last ? finalHTML() : ''}${nextBtn()}`, 'end'); } return; }
+  if (!r) return;
+  if (r.pending) {
+    if (r.winner === me && L.quizRound !== V.g) { L.quizRound = V.g; quizFlow(r.words); }
+    else if (r.winner !== me) showModal(`<h2>${esc(V.seats[r.winner].n)}胡了！</h2><p class="sub">正在確認單字意思，等一下…</p>`, 'end');
+    return;
+  }
+  if (L.shownRound === V.g) return;
+  L.shownRound = V.g;
+  const who = r.winner === me ? '你' : esc(seatName(r.winner));
+  const how = r.tsumo ? `自摸 ${tileHTML(r.wt, 'sm hl')}` : `胡 ${r.from === me ? '你' : esc(seatName(r.from))}打出的 ${tileHTML(r.wt, 'sm hl')}`;
+  const marks = r.ok ? r.words.map((x, i) => x.pts && meaningOf(x.b) ? (r.ok[i] ? ' <span class="okm">✓</span>' : ' <span class="badm">✗</span>') : '') : null;
+  const tai = r.total;
+  showModal(`<h2>${who}${r.tsumo ? '自摸' : '胡了'}！</h2>
+    <p class="sub big">${how}${r.tsumo ? '，三家各付' : `，${r.from === me ? '你' : esc(seatName(r.from))}放槍`}</p>
+    ${handHTML(r)}
+    <table class="sc"><tbody>${r.lines.map(l => `<tr><td>${esc(l[0])}</td><td>${l[1] > 0 ? '+' : ''}${l[1]} 台</td></tr>`).join('')}<tr class="tot"><td>合計</td><td>${tai} 台</td></tr></tbody></table>
+    <p class="note">每家付：底 ${BASE} ＋ ${tai} 台 × ${PER} ＝ <b>${r.amt}</b> 籌碼${r.tsumo ? '（自摸三家都付）' : ''}</p>
+    ${standingsHTML(r.delta)}
+    <h3>胡牌的字</h3>${wordTable(r.words, marks)}<div id="reveal">${revealHTML()}</div>${r.last ? finalHTML() : ''}${nextBtn()}`, 'end');
+}
+function handHTML(r) {
+  if (!r.hand) return '';
+  let marked = false;
+  const rows = r.hand.map(g => {
+    let t = g.t; const wc = r.wt === WILD ? '*' : ABC[r.wt];
+    const cells = [...t].map(ch => { let cls = 'md'; if (!marked && ch === wc && !g.x) { cls += ' hl'; marked = true; } return tileHTML(ch === '*' ? WILD : ch.charCodeAt(0) - 97, cls); }).join('');
+    return `<div class="hw">${cells}<span class="hwl">${g.eye ? '眼' : esc(g.w.toUpperCase())}${g.x ? ' · 吃' : ''}</span></div>`;
+  }).join('');
+  return `<div class="hand-show">${rows}</div>`;
+}
+function ranks(sc) { const order = [0, 1, 2, 3].sort((a, b) => sc[b] - sc[a]); const rk = []; order.forEach((p, i) => rk[p] = i > 0 && sc[p] === sc[order[i - 1]] ? rk[order[i - 1]] : i + 1); return rk; }
+function standingsHTML(delta) {
+  const rk = ranks(V.sc), order = [0, 1, 2, 3].sort((a, b) => V.sc[b] - V.sc[a]);
+  return `<table class="st"><thead><tr><th>名次</th><th>玩家</th>${delta ? '<th>這局</th>' : ''}<th>籌碼</th></tr></thead><tbody>${order.map(p => `<tr class="${p === me ? 'me' : ''}"><td>第 ${rk[p]} 名</td><td>${esc(p === me ? '你' : seatName(p))}</td>${delta ? `<td class="${delta[p] > 0 ? 'up' : delta[p] < 0 ? 'dn' : ''}">${delta[p] > 0 ? '+' : ''}${delta[p].toLocaleString()}</td>` : ''}<td>${V.sc[p].toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
+}
+function finalHTML() {
+  const rk = ranks(V.sc), win = [0, 1, 2, 3].filter(p => rk[p] === 1);
+  const name = Object.values(MATCH).find(m => m.n === V.mn) || { name: '' };
+  return `<div class="final"><h3>${esc(name.name)}結束：最終排名</h3><p class="big">${win.map(p => p === me ? '你' : esc(seatName(p))).join('、')} 第一名！</p>${standingsHTML(null)}</div>`;
+}
+function revealHTML() {
+  if (!V || !V.sh) return '';
+  const rows = [0, 1, 2, 3].filter(p => !(V.res && V.res.winner === p)).map(p => {
+    const s = V.sh[p];
+    const body = s ? `${s.g.map(w => `<button class="xw" data-w="${esc(w)}">${esc(w.toUpperCase())}${lvBadge(wordInfo(w))}</button>`).join('')}${s.r ? `<span class="rest">${strTiles(s.r, 'sm')}</span>` : ''}${!s.g.length && !s.r ? '<span class="note">（沒有資料）</span>' : ''}` : '<span class="note">等待攤牌…</span>';
+    return `<div class="rv"><b>${esc(p === me ? '你' : seatName(p))}</b><div class="rvb">${body}</div></div>`;
+  }).join('');
+  return `<h3>攤牌：其他人排了什麼</h3><p class="note">已拼好的字（點一下看意思）＋還沒用到的牌。</p>${rows}`;
+}
+const nextBtn = () => { const last = V && V.res && V.res.last; const m = MATCH[cfg.match].name; return amHost ? `<div class="acts"><button class="btn pri" data-act="next">${last ? `再來${m}` : '下一局'}</button></div>` : `<p class="note">等房主${last ? '開新的一場' : '開下一局'}。</p>`; };
+const links = w => `<a href="https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(w)}" target="_blank" rel="noopener">劍橋</a> · <a href="https://www.collinsdictionary.com/dictionary/english/${encodeURIComponent(w)}" target="_blank" rel="noopener">柯林斯</a>`;
+const lvBadge = x => x ? `<span class="lv l${x.lv}${x.src === 'est' ? ' es' : ''}">${x.src === 'est' ? '估' : ''}L${x.lv}</span>` : '';
+function meaningHTML(m) { return m ? senses(m).map(s => { const p = s.match(POSRE); return `<div class="sn">${p ? `<i>${p[0]}</i>` : ''}${esc(s.replace(POSRE, ''))}</div>`; }).join('') : '<div class="sn mute">（沒有中文釋義，請查字典）</div>'; }
+function wordTable(ws, marks) {
+  return (ws.some(x => x.src === 'est') ? '<p class="note">「估」是學測詞表以外的字，等級是程式依拼法估計的。</p>' : '') +
+    `<table class="wt"><tbody>${ws.map((x, i) => `<tr><td><b>${esc(x.w.toUpperCase())}</b>${x.b !== x.w ? `<small> ← ${esc(x.b)}</small>` : ''}</td><td>${lvBadge(x)}</td><td>${meaningHTML(meaningOf(x.b))}${marks ? marks[i] : ''}</td><td class="lk">${links(x.b)}</td></tr>`).join('')}</tbody></table>`;
+}
+function quizFlow(ws) {
+  const qs = ws.map((x, i) => i).filter(i => ws[i].pts > 0 && shortMeaning(meaningOf(ws[i].b)));
+  const ok = ws.map(() => true);
+  let k = 0;
+  const ask = () => {
+    if (k >= qs.length) { showModal('<h2>計算台數中…</h2>', 'end'); return send({ type: 'settle', ok }); }
+    const x = ws[qs[k]], right = shortMeaning(meaningOf(x.b));
+    const pool = entries.filter(e => Math.abs(e.lv - x.lv) <= 1 && e.w !== x.b);
+    const opts = new Set([right]);
+    for (let n = 0; opts.size < 4 && n < 300; n++) { const e = pool[Math.floor(Math.random() * pool.length)]; const m = e && shortMeaning(meaningOf(e.w)); if (m) opts.add(m); }
+    const list = shuffle([...opts]);
+    showModal(`<h2>胡牌確認 ${k + 1}/${qs.length}</h2><p class="sub">選對中文意思，這個字的台數才算數。</p>
+      <div class="qw">${esc(x.w.toUpperCase())}${x.b !== x.w ? `<small>（${esc(x.b)}）</small>` : ''}</div>
+      <div class="opts">${list.map((o, i) => `<button class="btn opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`, 'quiz');
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const pick = list[+b.dataset.i], good = pick === right; ok[qs[k]] = good;
+      document.querySelectorAll('.opt').forEach(z => { z.disabled = true; if (list[+z.dataset.i] === right) z.classList.add('ok'); });
+      if (!good) { b.classList.add('bad'); mistakes[x.b] = (mistakes[x.b] || 0) + 1; }
+      else if (mistakes[x.b]) { if (--mistakes[x.b] <= 0) delete mistakes[x.b]; }
+      store.set('lm_mistakes', mistakes);
+      k++; setTimeout(ask, good ? 650 : 1600);
+    });
+  };
+  ask();
+}
+
+// ----- wild picker / word card -----
+function pickWild(o) {
+  showModal(`<h2>萬用牌要當哪個字母？</h2><div class="abc">${ABC.split('').map((ch, i) => `<button class="btn kl" data-i="${i}">${ch.toUpperCase()}</button>`).join('')}</div>`, 'wild');
+  document.querySelectorAll('.kl').forEach(b => b.onclick = () => { o.as = +b.dataset.i; hideModal(); render(); });
+}
+function wordCard(w, gi) {
+  const x = wordInfo(w);
+  showModal(`<div class="wc"><div class="qw">${esc(w.toUpperCase())}</div>
+    <p class="sub">${x ? lvBadge(x) + (x.b !== w ? ` 原形 <b>${esc(x.b)}</b>` : '') + (x.src === 'est' ? ' · 學測詞表外，等級為估計' : ' · 學測參考詞彙') : '不在字典裡'}</p>
+    ${canLook() ? `${x ? meaningHTML(meaningOf(x.b)) : ''}<p class="lk">${links(x ? x.b : w)}</p>` : '<p class="note">中文意思和字典連結要等這局結算後才能看。</p>'}
+    <div class="acts">${gi != null ? `<button class="btn" data-act="tocomp" data-gi="${gi}">拆到拼字區（可以加字母）</button><button class="btn" data-act="ungroup" data-gi="${gi}">拆回手牌</button>` : ''}<button class="btn pri" data-act="close">好</button></div></div>`, 'card');
+}
+
+// ================= render =================
+function tileHTML(o, cls = '') {
+  const t = typeof o === 'number' ? { t: o, as: null } : o;
+  const w = t.t === WILD;
+  const txt = w ? (t.as != null ? ABC[t.as].toUpperCase() : '★') : ABC[t.t].toUpperCase();
+  return `<span class="tl ${w ? 'wd' : 'aeiou'.includes(ABC[t.t]) ? 'vw' : ''} ${cls}">${txt}${w ? '<i>萬</i>' : ''}</span>`;
+}
+const strTiles = (s, cls = 'sm') => dec(s).map(t => tileHTML(t, cls)).join('');
+const relName = p => p === me ? '你' : REL[(p - me + 4) % 4];
+const seatName = p => {
+  if (!V) return REL[p];
+  const rel = REL[(p - me + 4) % 4], s = V.seats[p];
+  return s.k === 'human' ? `${rel}·${s.n}` : (net ? `${rel}·電腦` : rel);
+};
+function render() {
+  if (!V || me < 0) { $('#msg').textContent = V ? '你在觀戰。' : '載入中…'; return; }
+  const rk = ranks(V.sc);
+  const opp = [3, 2, 1].map(k => {
+    const p = (me + k) % 4;
+    const ex = V.ex[p].map(g => `<button class="xw" data-w="${esc(g.w)}">${esc(g.w.toUpperCase())}${lvBadge(wordInfo(g.w))}${g.f != null ? `<small>吃${esc(relName(g.f))}${tileHTML(g.c, 'xs')}</small>` : ''}</button>`).join('');
+    return `<div class="opp${(V.ph === 'turn' || V.ph === 'claim') && (V.cur === p || (V.cl && V.cl.by === p)) ? ' on' : ''}"><div class="oh"><b>${esc(seatName(p))}${p === V.d ? '<em class="dl">莊</em>' : ''}</b><span class="cnt">${V.h[p].length} 張</span></div><div class="chip">第 ${rk[p]} 名 · ${V.sc[p].toLocaleString()}</div>${ex ? `<div class="exr">${ex}</div>` : ''}<div class="riv">${strTiles(V.rv[p], 'sm')}</div></div>`;
+  }).join('');
+  $('#opps').innerHTML = opp;
+  const mname = (Object.values(MATCH).find(m => m.n === V.mn) || {}).name || '';
+  $('#info').innerHTML = `${net ? `<span class="room">房間 ${esc(net.code)}</span>` : ''}<span>${esc(roundName(V.r, V.mn))}${V.mn > 1 ? `（${mname}第 ${V.r + 1}/${V.mn} 局）` : ''}</span><span>牌牆 ${V.wl}</span><span>你：第 ${rk[me]} 名 · ${V.sc[me].toLocaleString()}${me === V.d ? ' · 莊' : ''}</span><span>提示 ${L.hints}</span>`;
+  $('#msg').textContent = V.msg;
+  $('#log').innerHTML = (V.log || []).filter(e => e.k === 'eat').slice(-3).map(e => `<div>${esc(e.p === me ? '你' : relName(e.p))}吃了${esc(e.f === me ? '你' : relName(e.f))}的 ${tileHTML(e.t, 'xs')}，亮出 <b>${esc(e.w.toUpperCase())}</b></div>`).join('');
+  $('#pool').innerHTML = poolHTML();
+  const win = V.ph === 'window' && V.last && V.last.p !== me && !(V.pa || []).includes(me);
+  $('#claim').hidden = !win;
+  if (win) { $('#claimBtn').innerHTML = `拿 ${tileHTML(V.last.t, 'sm')} 來拼字／胡`; if (V.dl) startBar(Math.max(0, V.dl - (Date.now() - V.recv))); else $('#bar').style.width = '0'; }
+  $('#myriv').innerHTML = strTiles(V.rv[me], 'sm') || '<em>（還沒打牌）</em>';
+  const exMine = V.ex[me].map(g => `<button class="grp ex" data-w="${esc(g.w)}">${strTiles(g.t, 'sm')}<span>${lvBadge(wordInfo(g.w))}${g.f != null ? ` 吃${esc(relName(g.f))}` : ''}</span></button>`).join('');
+  $('#groups').innerHTML = exMine + L.groups.map((g, i) => `<button class="grp" data-g="${i}">${g.tiles.map(o => tileHTML(o, 'sm')).join('')}<span>${lvBadge(wordInfo(g.word))}</span></button>`).join('') || '<em>組好的字會放在這裡，點一下可以拆開</em>';
+  $('#comp').innerHTML = L.comp.map(o => `<button class="tb" data-c="${o.id}">${tileHTML(o, o.claimed ? 'cl' : '')}</button>`).join('') || '<em>點下面的牌依序拼字；只選一張就能打出</em>';
+  const cw = compWord(), ci = cw.length >= V.ml && !L.comp.some(o => o.t === WILD && o.as == null) ? wordInfo(cw) : null;
+  $('#compw').innerHTML = cw ? `<b>${esc(cw.toUpperCase())}</b>${ci ? `<span class="pv">${lvBadge(ci)}${canLook() ? ' ' + esc(shortMeaning(meaningOf(ci.b))) : ''}</span>` : cw.length >= V.ml ? '<span class="pv mute">不是單字</span>' : ''}` : '';
+  $('#hand').innerHTML = L.loose.map(o => `<button class="tb" data-l="${o.id}">${tileHTML(o, o.id === L.drawnId ? 'nw' : '')}</button>`).join('');
+  const turn = myTurn(), claim = myClaim(), acts = [];
+  if (L.comp.length >= V.ml) acts.push(`<button class="btn pri" data-act="group">組字</button>`);
+  if (turn && L.comp.length === 1 && !L.comp[0].claimed && myTotal() === 14) acts.push(`<button class="btn dis" data-act="discard">打出 ${L.comp[0].t === WILD ? '萬用' : letterOf(L.comp[0]).toUpperCase()}</button>`);
+  const leftT = [...L.loose, ...L.comp], left = leftT.length;
+  if ((turn || claim) && eyeOK(leftT) && !L.comp.some(o => o.claimed) && myTotal() === 14) acts.push(`<button class="btn win" data-act="win">胡！${left === 2 ? '（一對當眼）' : left ? '（剩一張當眼）' : '（全字胡）'}</button>`);
+  $('#status').innerHTML = statusHTML();
+  if (L.comp.some(o => !o.claimed)) acts.push(`<button class="btn" data-act="clear">清除</button>`);
+  if (claim) acts.push(`<button class="btn" data-act="cancel">放棄這張</button>`);
+  acts.push(`<button class="btn ghost" data-act="sort">排序</button>`, `<button class="btn ghost" data-act="hint">提示</button>`);
+  $('#acts').innerHTML = acts.join('');
+  document.body.dataset.phase = V.ph;
+  const rvEl = document.getElementById('reveal'); if (rvEl) rvEl.innerHTML = revealHTML();
+}
+function poolHTML() {
+  const left = {}; for (const ch in LM.DIST) left[ch] = LM.DIST[ch]; left['*'] = LM.N_WILD;
+  const seen = s => { for (const c of s) if (c in left) left[c]--; };
+  V.rv.forEach(seen); V.ex.forEach(gs => gs.forEach(g => seen(g.t))); seen(V.h[me]);
+  const cells = [...'abcdefghijklmnopqrstuvwxyz*'].map(c => { const n = Math.max(0, left[c]); return `<span class="pc${n ? '' : ' z'}${'aeiou'.includes(c) ? ' v' : ''}"><b>${c === '*' ? '萬' : c.toUpperCase()}</b>${n}</span>`; }).join('');
+  return `<summary>剩餘字母（還沒看到的張數）</summary><div class="pg">${cells}</div><p class="note">扣掉所有人打出的牌、亮出的字和你的手牌；包含牌牆和別人手上的牌。</p>`;
+}
+let barKey = '';
+function startBar(ms) {
+  const k = V.v + ':' + V.last.p; if (barKey === k) return; barKey = k;
+  const b = $('#bar'); b.style.transition = 'none'; b.style.width = '100%';
+  requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = `width ${ms}ms linear`; b.style.width = '0%'; }));
+}
+let toastT;
+function toast(s, ms = 2600) { const t = $('#toast'); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); }
+function shake() { const c = $('#compRow'); c.classList.remove('shk'); void c.offsetWidth; c.classList.add('shk'); }
+function showModal(html, kind) { const b = $('#mbody'); b.dataset.kind = kind || ''; b.innerHTML = html; $('#modal').hidden = false; $('#mclose').hidden = ['end', 'quiz', 'wild'].includes(kind); }
+function hideModal() { $('#modal').hidden = true; $('#mbody').dataset.kind = ''; }
+
+// ================= panels =================
+function panel(name) {
+  let h = '';
+  if (name === 'rules') h = `<h2>怎麼玩</h2><ol class="rl">
+    <li>每人 13 張字母牌，輪到你時先摸一張（14 張）。</li>
+    <li><b>拼字：</b>依序點牌拼出一個字，按「組字」。字至少 ${cfg.minLen} 個字母。拼的時候會即時顯示等級；組好的字點一下可以拆開。中文意思和查字要等這局結算後才能看。</li>
+    <li><b>算哪些字：</b>大考中心參考詞彙表的 6,000 多字照官方等級；它們的變化形（-s、-ed、-ing、不規則變化）算原形等級；其他真的英文字也能用，等級由程式估計，標成「估」。</li>
+    <li><b>打牌：</b>只點一張牌，按「打出」。</li>
+    <li><b>胡：</b>最多剩 1 張單牌、或一對相同字母當「眼」，其他牌都要組成單字，而且至少 1 台。14 張全部成字叫「全字胡」，多 1 台。吃別人的牌胡時，吃來的那張要拼進單字，不能當眼。手牌上方會一直顯示還差幾張、聽哪張牌。想把字母加到組好的字後面（PLAN→PLANE、加 S），點那個字選「拆到拼字區」。</li>
+    <li><b>拿別人的牌：</b>別人打牌後有幾秒可以按「拿」，用那張拼一個字（會亮出來），或直接拼完整手牌胡牌。</li>
+    <li><b>萬用牌（萬）：</b>可以當任何字母。</li>
+    <li><b>籌碼：</b>每人起始 2,000。胡牌時放槍的人付「底 100 ＋ 台數 × 20」，自摸則三家都付。一場可以打一局、一圈（4 局）或一將（4 圈 16 局），結束時依籌碼排名。</li>
+    <li><b>台數：</b>每個字 L3=1、L4=2、L5=3、L6=4，7 字母以上 +1、9 字母以上 +2；錯題本裡的字加倍；自摸 +1、門清 +1、全部同一等級 +3；每用一次提示 −1。</li>
+    <li><b>胡牌確認：</b>每個計台的字都要選出正確中文意思，選錯就不算台並加入錯題本。</li>
+    <li><b>電腦程度：</b>分 A1 到 C2 六級（設定裡改）。A1 只認得簡單字；B1 以上會吃牌，吃了就會亮出單字。</li>
+    <li><b>剩餘字母：</b>牌桌上的「剩餘字母」表列出每個字母還有幾張沒出現過。</li>
+    <li><b>攤牌：</b>一局結束後，每家的牌都會攤開，看得到別人拼了哪些字。</li>
+    <li><b>真人對戰：</b>按「對戰」建立房間，把房號給朋友，2–4 人都能開，空位由電腦補上。</li></ol>`;
+  if (name === 'look' && !canLook()) h = `<h2>查字</h2><p>這局結算後才能查字。現在只看得到等級：拼字時會即時顯示，組好的字也會標出來。</p>`;
+  else if (name === 'look') h = `<h2>查字</h2><input id="q" type="search" placeholder="輸入英文單字" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="qr"></div>
+    <h3>牌桌上的字</h3>${tableWords().map(w => wordRow(w)).join('') || '<p class="note">還沒有人組字。</p>'}`;
+  if (name === 'book') {
+    const ks = Object.keys(mistakes).sort();
+    h = `<h2>錯題本（${ks.length}）</h2><p class="sub">這些字拼進胡牌裡，台數加倍；答對一次就減少一次。</p>` +
+      (ks.length ? (canLook() ? '' : '<p class="note">牌局進行中先不顯示意思，結算後再複習。</p>') + ks.map(w => canLook() ? wordRow(w, `×${mistakes[w]}`) : `<div class="wr"><div class="wh"><b>${esc(w.toUpperCase())}</b> ${lvBadge(wordInfo(w))} <small>×${mistakes[w]}</small></div></div>`).join('') + `<div class="acts"><button class="btn" data-act="clearbook">清空錯題本</button></div>` : '<p>還沒有錯題。</p>');
+  }
+  if (name === 'dict') {
+    const byLv = [1, 2, 3, 4, 5, 6].map(l => entries.filter(e => e.lv === l).length);
+    const custom = !!store.get('lm_dict', null);
+    h = `<h2>詞庫</h2><p class="sub">${custom ? '自訂詞庫' : '大考中心高中英文參考詞彙表（111 學年度起適用）'}：${D.base.size} 字，含變化形共 ${D.forms.length}。<br>${byLv.map((n, i) => `L${i + 1}：${n}`).join('　')}</p>
+      <p class="note">詞表來源：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，著作權屬大考中心，僅供非營利目的使用。</p>
+      <p class="note">官方詞表已經內建，不用再匯入。中文釋義是 Claude 整理的參考解釋，有疑問請點劍橋或柯林斯連結確認。下面可以加入自己的字：每行一個，例如 <code>abandon|4|v|放棄</code>。</p>
+      <textarea id="imp" rows="5" placeholder="貼上單字表…"></textarea>
+      <label class="file">或選擇 PDF／.txt／.csv 檔 <input type="file" id="impf" accept=".pdf,application/pdf,.txt,.csv,.tsv,text/plain"></label><p class="note" id="impst" aria-live="polite"></p>
+      <div class="acts"><button class="btn pri" data-act="imp-merge">合併</button><button class="btn" data-act="imp-replace">取代</button>${custom ? '<button class="btn ghost" data-act="imp-reset">恢復官方詞表</button>' : ''}</div>`;
+  }
+  if (name === 'set') h = `<h2>設定</h2>
+    <div class="fld"><span>一場打多久</span>${Object.entries(MATCH).map(([k, m]) => `<button class="btn ${cfg.match === k ? 'pri' : ''}" data-set="match" data-v="${k}">${m.name}（${m.n} 局）</button>`).join('')}</div>
+    <div class="fld"><span>電腦程度</span>${Object.entries(DIFF).map(([k, d]) => `<button class="btn ${cfg.diff === k ? 'pri' : ''}" data-set="diff" data-v="${k}">${d.name}</button>`).join('')}</div>
+    <p class="note">${esc(DIFF[cfg.diff].name)}：${esc(DIFF[cfg.diff].desc)}。程度越高，電腦認得的字越多、越難，也越快胡。</p>
+    <div class="fld"><span>最短字長</span>${[3, 4].map(n => `<button class="btn ${cfg.minLen === n ? 'pri' : ''}" data-set="minLen" data-v="${n}">${n} 個字母</button>`).join('')}</div>
+    <div class="fld"><span>拿牌等待</span>${[[2, '2 秒'], [3, '3 秒'], [5, '5 秒'], [0, '每張都停']].map(([v, t]) => `<button class="btn ${cfg.wait === v ? 'pri' : ''}" data-set="wait" data-v="${v}">${t}</button>`).join('')}</div>
+    <p class="note">難度、字長、等待時間從下一局開始生效；場的長度從下一場開始生效。籌碼：每人起始 2,000，底 100、每台 20。真人對戰以房主的設定為準。</p>`;
+  if (name === 'net') h = lobbyHTML();
+  $('#mbody').dataset.kind = 'panel:' + name; $('#mbody').innerHTML = h; $('#modal').hidden = false; $('#mclose').hidden = false;
+  const q = $('#q'); if (q) { q.oninput = () => { const w = q.value.trim().toLowerCase().replace(/[^a-z]/g, ''); $('#qr').innerHTML = w ? (wordInfo(w) ? wordRow(w) : `<p class="note">${enState === 'ok' ? '查不到這個字。' : '英文字典載入中，目前只能查學測詞庫。'}</p>`) : ''; }; setTimeout(() => q.focus(), 50); }
+  const f = $('#impf'); if (f) f.onchange = importFile;
+  const nm = $('#nick'); if (nm) nm.oninput = () => { myName = nm.value.slice(0, 12); store.set('lm_name', myName); if (R) R.presence({ name: myName || '玩家' }).catch(() => {}); };
+}
+function tableWords() {
+  if (!V) return [];
+  const s = new Set();
+  L.groups.forEach(g => s.add(g.word)); V.ex.forEach(gs => gs.forEach(g => s.add(g.w)));
+  if (V.res && V.res.words) V.res.words.forEach(x => s.add(x.w));
+  return [...s];
+}
+function wordRow(w, extra = '') {
+  const x = wordInfo(w);
+  return `<div class="wr"><div class="wh"><b>${esc(w.toUpperCase())}</b> ${lvBadge(x)}${x && x.b !== w ? ` <small>← ${esc(x.b)}</small>` : ''} <small>${esc(extra)}</small><span class="lk">${links(x ? x.b : w)}</span></div>${meaningHTML(x ? meaningOf(x.b) : '')}</div>`;
+}
+async function importFile() {
+  const file = $('#impf').files[0]; if (!file) return;
+  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
+    try {
+      $('#impst').textContent = '載入 PDF 工具…';
+      const text = await pdfText(file, (i, n) => $('#impst').textContent = `讀取第 ${i}/${n} 頁…`);
+      const list = LM.parseCeec(text);
+      if (!list.length) { $('#impst').textContent = '這個 PDF 裡找不到「單字 詞性 等級」格式的內容。'; return; }
+      $('#imp').value = list.map(e => [e.w, e.lv, e.pos].join('|')).join('\n');
+      $('#impst').textContent = `讀到 ${list.length} 個字，按「合併」。`;
+    } catch (err) { $('#impst').textContent = '讀取 PDF 失敗：' + (err && err.message || err); }
+  } else $('#imp').value = await file.text();
+}
+function importWords(mode) {
+  const add = LM.parseList($('#imp').value);
+  if (!add.length) return toast('沒有讀到任何單字，檢查一下格式');
+  let lines;
+  if (mode === 'replace') lines = add;
+  else { const m = new Map(entries.map(e => [e.w, e])); add.forEach(e => { const o = m.get(e.w) || {}; m.set(e.w, { w: e.w, lv: e.lv, pos: o.pos || e.pos || '', zh: e.zh || o.zh || '' }); }); lines = [...m.values()]; }
+  store.set('lm_dict', lines.map(e => [e.w, e.lv, e.pos || '', e.zh || ''].join('|')).join('\n')); loadDict();
+  toast(`讀進 ${add.length} 個字，詞庫共 ${D.base.size} 字`); panel('dict');
+}
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('無法載入 ' + src)); document.head.appendChild(s); }); }
+async function pdfText(file, prog) {
+  if (!window.pdfjsLib) { await loadScript(PDFJS + 'pdf.min.js'); await loadScript(PDFJS + 'pdf.worker.min.js'); }
+  const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+  const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true }).promise;
+  const parts = [];
+  for (let i = 1; i <= doc.numPages; i++) { prog(i, doc.numPages); const tc = await doc.getPage(i).then(pg => pg.getTextContent()); parts.push(tc.items.map(it => it.str + (it.hasEOL ? '\n' : ' ')).join('')); }
+  return parts.join('\n');
+}
+
+// ================= network (live rooms) =================
+let room = null, R = null, net = null, roomState = 'loading';
+(async () => {
+  const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+  try { room = inClaude ? await window.claude.use('room') : PeerRoom; } catch (e) { room = null; }
+  roomState = room ? 'ok' : 'none';
+  if ($('#mbody').dataset.kind === 'panel:net') panel('net');
+})();
+function netSend(topic, data) { if (R) R.emit(topic, data).catch(() => {}); }
+const peersHere = () => R ? R.peers().filter(p => p.kind === 'viewer') : [];
+function lobbyHTML() {
+  if (roomState === 'loading') return '<h2>真人對戰</h2><p>連線中…</p>';
+  if (!room) return `<h2>真人對戰</h2><p>這個畫面沒辦法連線對戰。對戰需要在 Claude 裡打開這個頁面，而且每個人都要被分享成「協作者」以上的權限（只能檢視的人或公開連結無法加入）。</p>`;
+  const peerMode = room.kind === 'peer';
+  const nick = `<label class="fld"><span>你的暱稱</span><input id="nick" maxlength="12" value="${esc(myName)}" placeholder="例如：小明"></label>`;
+  if (!net) return `<h2>真人對戰</h2>${nick}
+    <div class="acts"><button class="btn pri" data-act="mk">建立房間</button></div>
+    <p class="note">或輸入朋友給你的房號：</p><div class="fld"><input id="code" maxlength="6" placeholder="房號" autocapitalize="off"><button class="btn" data-act="jn">加入</button></div>
+    <p class="note">2–4 人都能開，空位由電腦補上。${peerMode ? '朋友打開同一個網址就能加入。連線是瀏覽器之間直接連（PeerJS），少數公司或學校網路可能擋住，換成手機網路通常就能連。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
+  const ps = peersHere(), hostP = ps.find(p => p.presence && p.presence.host);
+  const list = ps.slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0)).map(p => `<li>${esc((p.presence && p.presence.name) || '玩家')}${p.sameTab ? '（你）' : ''}${p === hostP ? ' · 房主' : ''}</li>`).join('');
+  const started = amHost ? !!(H && H.net) : !!V;
+  return `<h2>房間 ${esc(net.code)}</h2>${nick}<p class="sub">把房號 <b>${esc(net.code)}</b> 給朋友。</p><ul class="pl">${list || '<li>等待中…</li>'}</ul>
+    <div class="acts">${net.role === 'host' && !started ? `<button class="btn pri" data-act="go">開始對局（${Math.min(4, ps.length)} 人＋${Math.max(0, 4 - ps.length)} 電腦）</button>` : ''}${net.role === 'client' && !started ? '<span class="note">等房主開始…</span>' : ''}<button class="btn" data-act="leave">離開房間</button></div>`;
+}
+async function openRoom(code, role) {
+  if (!room) return;
+  try {
+    R = await room.join('lm-' + code, { create: role === 'host' });
+    const myPeer = (R.peers().find(p => p.sameTab) || {}).peer || null;
+    net = { code, role, myPeer, hostPeer: null };
+    R.presence({ name: myName || '玩家', host: role === 'host', t: Date.now() }).catch(() => {});
+    R.onPeers(ch => {
+      if (!net.myPeer) net.myPeer = (R.peers().find(p => p.sameTab) || {}).peer || null;
+      if (net.role === 'host' && H && H.net) {
+        ch.left.forEach(p => { const i = H.seats.findIndex(s => s.peer === p.peer); if (i > 0) seatToAI(i); });
+        if (ch.joined.length) netSend('st', snap());
+      }
+      if (net.role === 'client' && net.hostPeer && ch.left.some(p => p.peer === net.hostPeer)) { toast('房主離線了，回到單人模式', 4000); leaveRoom(); }
+      if ($('#mbody').dataset.kind === 'panel:net') panel('net');
+    });
+    if (role === 'host') R.on('act', m => {
+      if (!H || !H.net || !m.data) return;
+      const { s, q, a } = m.data; const seat = H.seats[s];
+      if (!seat || seat.peer !== m.peer || !(q > H.ack[s])) return;
+      H.ack[s] = q; hAct(s, a);
+    });
+    if (role === 'host') R.on('hello', () => { if (H && H.net) netSend('st', snap()); });
+    if (role === 'client') {
+      R.on('st', m => {
+        if (!m.data || m.isMe) return;
+        if (!net.hostPeer) { const hp = R.peers().find(p => p.peer === m.peer); if (!hp || !(hp.presence && hp.presence.host)) return; net.hostPeer = m.peer; }
+        if (m.peer !== net.hostPeer) return;
+        if (amHost) { amHost = false; clearTimeout(hT); clearInterval(hBeat); H = null; V = null; }
+        if ($('#mbody').dataset.kind === 'panel:net') hideModal();
+        onSnap(m.data);
+      });
+      netSend('hello', {});
+    }
+    panel('net');
+  } catch (e) { toast('連不上房間：' + (e && e.message || e)); R = null; net = null; }
+}
+function seatToAI(i) {
+  const s = H.seats[i]; s.kind = 'ai'; s.peer = null; s.name += '（電腦接手）'; H.aiDict[i] = makeAIDict();
+  if (H.phase === 'claim' && H.claim.by === i) { const { from, t } = H.claim; H.hands[i].splice(H.hands[i].lastIndexOf(t), 1); H.rivers[from].push(t); H.claim = null; H.phase = 'window'; H.passed = [0, 1, 2, 3]; return hResolve(from); }
+  if (H.phase === 'turn' && H.cur === i) { if (H.hands[i].length + H.exposed[i].reduce((a, g) => a + g.t.length, 0) === 14) hT = setTimeout(() => hAI(i), 600); }
+  if (H.phase === 'window') { const humans = [0, 1, 2, 3].filter(q => q !== H.last.p && H.seats[q].kind === 'human'); if (humans.every(q => H.passed.includes(q))) hResolve(H.last.p); }
+  if (H.phase === 'end' && H.res && H.res.pending && H.res.winner === i) { hAct0settle(i); }
+  pub();
+}
+function hAct0settle(i) { const r = H.res; const { lines, total } = scoreLines(r.words, r.words.map(() => true), r); Object.assign(r, { pending: false, lines, total, ...pay(i, r.from, total) }); }
+function startNetGame() {
+  const ps = peersHere().slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0));
+  const mine = ps.find(p => p.sameTab), others = ps.filter(p => !p.sameTab && p.peer !== (mine && mine.peer)).slice(0, 3);
+  const seats = [{ kind: 'human', name: myName || '房主', peer: mine ? mine.peer : null }];
+  others.forEach(p => seats.push({ kind: 'human', name: ((p.presence && p.presence.name) || '玩家').slice(0, 12), peer: p.peer }));
+  while (seats.length < 4) seats.push({ kind: 'ai', name: '電腦' + seats.length });
+  amHost = true; me = 0; V = null; hideModal(); hostStart(seats, true);
+}
+function leaveRoom() { if (R) R.leave().catch(() => {}); R = null; net = null; amHost = true; me = 0; V = null; newSolo(); }
+function newSolo() { amHost = true; me = 0; V = null; hostStart([{ kind: 'human', name: '你' }, { kind: 'ai', name: '下家' }, { kind: 'ai', name: '對家' }, { kind: 'ai', name: '上家' }], false); }
+
+// ================= events =================
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,[data-act]'); if (!b) return;
+  if (b.dataset.l) return tapLoose(+b.dataset.l);
+  if (b.dataset.c) return tapComp(+b.dataset.c);
+  if (b.dataset.g != null && b.classList.contains('grp')) return wordCard(L.groups[+b.dataset.g].word, +b.dataset.g);
+  if (b.dataset.w) return wordCard(b.dataset.w, null);
+  if (b.dataset.panel) return panel(b.dataset.panel);
+  if (b.dataset.set) { const k = b.dataset.set; cfg[k] = (k === 'diff' || k === 'match') ? b.dataset.v : +b.dataset.v; store.set('lm_cfg', cfg); if (k === 'minLen') D.minLen = cfg.minLen; return panel('set'); }
+  const a = b.dataset.act;
+  if (a === 'group') makeGroup(); else if (a === 'discard') myDiscard(); else if (a === 'win') tryWin();
+  else if (a === 'clear') clearComp(); else if (a === 'cancel') { L.comp.filter(o => !o.claimed).forEach(o => L.loose.push(o)); L.comp = []; send({ type: 'cancel' }); }
+  else if (a === 'sort') sortLoose(); else if (a === 'hint') hint();
+  else if (a === 'take') send({ type: 'take' }); else if (a === 'pass') send({ type: 'pass' });
+  else if (a === 'ungroup') ungroup(+b.dataset.gi);
+  else if (a === 'tocomp') ungroupToComp(+b.dataset.gi);
+  else if (a === 'next') { hideModal(); hNext(); }
+  else if (a === 'close') hideModal();
+  else if (a === 'clearbook') { mistakes = {}; store.set('lm_mistakes', mistakes); panel('book'); }
+  else if (a === 'imp-merge') importWords('merge'); else if (a === 'imp-replace') importWords('replace');
+  else if (a === 'imp-reset') { try { localStorage.removeItem('lm_dict'); } catch (x) {} loadDict(); toast('已恢復官方詞表'); panel('dict'); }
+  else if (a === 'mk') openRoom(Math.random().toString(36).slice(2, 6), 'host');
+  else if (a === 'jn') { const c = ($('#code').value || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (c) openRoom(c, 'client'); }
+  else if (a === 'go') startNetGame();
+  else if (a === 'leave') { hideModal(); leaveRoom(); }
+});
+/*TESTHOOK*/
+newSolo();
+}
+
+</script>
+</body>
+</html>
