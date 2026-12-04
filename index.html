@@ -6800,7 +6800,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261204.1032';
+const APP_VERSION = '20261204.1055';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -6844,8 +6844,15 @@ fetch('zh.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
   for (const l of t.split('\n')) { const i = l.indexOf('|'); if (i > 0) ZH.set(l.slice(0, i), l.slice(i + 1).trim()); }
   infoCache.clear(); render();
 }).catch(() => {});
-fetch('en.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => { EN.init(t, EN_DATA.rules); enState = 'ok'; infoCache.clear(); render(); })
+fetch('en.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => { EN.init(t, EN_DATA.rules); enState = 'ok'; infoCache.clear(); render(); loadZh2(); })
   .catch(() => { enState = 'fail'; });
+// Chinese meanings for words outside the official list (bigger file, loaded after everything else)
+function loadZh2() {
+  fetch('zh2.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    for (const l of t.split('\n')) { if (l[0] === '#') continue; const i = l.indexOf('|'); if (i > 0 && !ZH.has(l.slice(0, i))) ZH.set(l.slice(0, i), l.slice(i + 1).trim()); }
+    infoCache.clear();
+  }).catch(() => {});
+}
 const meaningOf = b => ZH.get(b) || (D.base.get(b) || {}).zh || '';
 const POSRE = /^(n|v|adj|adv|prep|conj|pron|art|aux|int)\./;
 const senses = m => m ? m.split(/\s+(?=(?:n|v|adj|adv|prep|conj|pron|art|aux|int)\.)/) : [];
@@ -6872,7 +6879,7 @@ function wordInfo0(w) {
   if (r.infl) { const b = EN.IRR[r.stem] || r.stem; return { w, b, ...fromBase(b) }; }
   // derived word (un-, -ness, -ly…): at least as hard as its root, one level harder if we know nothing else about it
   const s = fromBase(r.stem), own = EN.level(w);
-  return { w, b: w, lv: own != null ? Math.max(s.lv, own) : Math.min(6, s.lv + 1), zh: '', src: 'est' };
+  return { w, b: w, lv: own != null ? Math.max(s.lv, own) : Math.min(6, s.lv + 1), zh: meaningOf(w), src: 'est' };
 }
 const canLook = () => !V || (V.ph === 'end' && !(V.res && V.res.pending));
 const ptsOf = (x, len) => LM.wordPts({ lv: x.lv, b: x.b, len }, mistakes);
@@ -7514,7 +7521,7 @@ function panel(name) {
     <li><b>牌：</b>母音 A E I O U 各 8 張，常見子音 R T N S L C 各 6 張，其他字母各 4 張，另外有 ${LM.N_WILD} 張萬用牌（萬），可以當任何字母。每種還剩幾張可以在「公牌」裡看。</li>
     <li><b>籌碼：</b>每人起始 2,000。胡牌時放槍的人付「底 ${BASE} ＋ 台數 × ${PER}」，自摸則三家都付。一場可以打一局、一圈（4 局）或一將（4 圈 16 局），結束時依籌碼排名。</li>
     <li><b>台數：</b>每個字 L3=1、L4=2、L5=3、L6=4，7 字母以上 +1、9 字母以上 +2；錯題本裡的字加倍；自摸 +1、門清 +1、3 個字以上全部同一等級（L3 以上）+3；每用一次提示 −1。</li>
-    <li><b>胡牌確認：</b>每個計台的字都要選出正確中文意思，選錯就不算台並加入錯題本。</li>
+    <li><b>胡牌確認：</b>每個計台的字都要選出正確中文意思（表外字也要），選錯就不算台並加入錯題本。</li>
     <li><b>電腦程度：</b>分 A1 到 C2 六級（設定裡改）。等級越高認得的字越多（C1、C2 會整份 6000 字，還會表外字）；不過電腦跟人一樣會看漏，每回合只注意到它會的字裡的一部分。A2 以上會吃牌，吃了就會亮出單字。</li>
     <li><b>剩餘字母：</b>牌桌上的「剩餘字母」表列出每個字母還有幾張沒出現過。</li>
     <li><b>攤牌：</b>一局結束後，每家的牌都會攤開，看得到別人拼了哪些字。</li>
@@ -7532,7 +7539,7 @@ function panel(name) {
     const custom = !!store.get('lm_dict', null);
     h = `<h2>詞庫</h2><p class="sub">${custom ? '自訂詞庫' : '大考中心高中英文參考詞彙表（111 學年度起適用）'}：${D.base.size} 字，含變化形共 ${D.forms.length}。<br>${byLv.map((n, i) => `L${i + 1}：${n}`).join('　')}</p>
       <p class="note">詞表來源：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，著作權屬大考中心，僅供非營利目的使用。</p>
-      <p class="note">表外英文字：字典用 Hunspell en_US（SCOWL）；難度等級依 wordfreq 詞頻資料（Robyn Speer 等，CC BY-SA 4.0）換算。</p>
+      <p class="note">表外英文字：字典用 Hunspell en_US（SCOWL）；難度等級依 wordfreq 詞頻資料（Robyn Speer 等，CC BY-SA 4.0）換算；中文意思取自 ECDICT（skywind3000，MIT 授權），以 OpenCC 轉成台灣繁體，品質不如大考中心詞表，僅供參考。</p>
       <p class="note">官方詞表已經內建，不用再匯入。中文釋義是 Claude 整理的參考解釋，有疑問請點劍橋或柯林斯連結確認。下面可以加入自己的字：每行一個，例如 <code>abandon|4|v|放棄</code>。</p>
       <textarea id="imp" rows="5" placeholder="貼上單字表…"></textarea>
       <label class="file">或選擇 PDF／.txt／.csv 檔 <input type="file" id="impf" accept=".pdf,application/pdf,.txt,.csv,.tsv,text/plain"></label><p class="note" id="impst" aria-live="polite"></p>
