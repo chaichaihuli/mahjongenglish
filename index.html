@@ -6513,7 +6513,9 @@ const EN = (() => {
   // difficulty of a stem: from word frequency (not length), so a short but uncommon word like DILL counts as hard
   function estimate(w) { return LV.get(w) || 6; }
   const level = w => LV.get(w);
-  return { init, lookup, estimate, level, IRR, ready: () => !!stems };
+  // every stem in the file up to a level (for computer players' extra vocabulary)
+  const words = (cap, minLen) => { const out = []; for (const [w, lv] of LV) if (lv <= cap && w.length >= minLen && /^[a-z]+$/.test(w)) out.push({ w, lv, pos: '' }); return out; };
+  return { init, lookup, estimate, level, words, IRR, ready: () => !!stems };
 })();
 if (typeof module !== 'undefined') module.exports = EN;
 
@@ -6798,22 +6800,26 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261204.0904';
+const APP_VERSION = '20261204.1032';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
+// voc = how many official-list words it knows (up to level cap), x = extra words outside the list (by frequency),
+// att = how many of those it notices on any one turn (a fresh random handful each time, so it sometimes overlooks a word)
 const DIFF = {
-  A1: { cap: 2, n: 45, rp: 0.3, claim: 0, name: 'A1', desc: '只認得 L1–2 的簡單字，不吃牌' },
-  A2: { cap: 3, n: 60, rp: 0.35, claim: 0, name: 'A2', desc: '認得到 L3，偶爾胡你打的牌' },
-  B1: { cap: 4, n: 80, rp: 0.5, claim: 0.3, name: 'B1', desc: '認得到 L4，開始會吃牌' },
-  B2: { cap: 5, n: 135, rp: 0.65, claim: 0.5, name: 'B2', desc: '認得到 L5，常吃牌、常胡別人的牌' },
-  C1: { cap: 6, n: 170, rp: 0.8, claim: 0.7, name: 'C1', desc: '六級字都認得，很少放過能胡的牌' },
-  C2: { cap: 6, n: 230, rp: 1, claim: 0.9, name: 'C2', desc: '字彙量最大，能胡一定胡，見字就吃' }
+  A1: { cap: 2, voc: 300, x: 0, att: 60, rp: 0.4, claim: 0, name: 'A1', desc: '只認得 L1–2 的簡單字，常看漏，不吃牌' },
+  A2: { cap: 3, voc: 600, x: 0, att: 90, rp: 0.5, claim: 0.1, name: 'A2', desc: '認得到 L3，偶爾胡你打的牌' },
+  B1: { cap: 4, voc: 1200, x: 0, att: 130, rp: 0.65, claim: 0.35, name: 'B1', desc: '認得到 L4，會吃牌' },
+  B2: { cap: 5, voc: 2500, x: 100, att: 200, rp: 0.8, claim: 0.55, name: 'B2', desc: '認得到 L5，也會少數表外字，常胡別人的牌' },
+  C1: { cap: 6, voc: 7000, x: 800, att: 300, rp: 0.9, claim: 0.75, name: 'C1', desc: '6000 字全會，加上不少表外字' },
+  C2: { cap: 6, voc: 7000, x: 3000, att: 450, rp: 1, claim: 0.9, name: 'C2', desc: '6000 字全會，表外字也很多，很少看漏' }
 };
 const REQ = 1, RESERVE = 10, REL = ['你', '下家', '對家', '上家'];
 const START = 2000, BASE = 100, PER = 50, WINDS = '東南西北';
-const MATCH = { one: { n: 1, name: '一局' }, round: { n: 4, name: '一圈' }, game: { n: 16, name: '一將' } };
+const MATCH = { one: { per: 0, name: '一局' }, round: { per: 1, name: '一圈' }, game: { per: 4, name: '一將' } };
+// 一局 = 1 deal; 一圈 = every seated player deals once (n deals); 一將 = 4 圈
+const matchLen = (k, n) => MATCH[k].per ? MATCH[k].per * n : 1;
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 let cfg = Object.assign({ diff: 'normal', minLen: 4, wait: 3, match: 'round' }, store.get('lm_cfg', {}));
@@ -6875,14 +6881,26 @@ const ptsOf = (x, len) => LM.wordPts({ lv: x.lv, b: x.b, len }, mistakes);
 let H = null, hT = null, hBeat = null;
 const enc = arr => arr.map(t => t === WILD ? '*' : ABC[t]).join('');
 const dec = s => [...s].map(c => c === '*' ? WILD : c.charCodeAt(0) - 97);
+// a computer player's vocabulary for this deal
 function makeAIDict() {
   const d = DIFF[cfg.diff];
-  const pool = shuffle(entries.filter(e => e.w.length >= cfg.minLen && e.lv <= d.cap));
-  const AD = LM.makeDict(pool.slice(0, d.n)); AD.minLen = cfg.minLen; AD.req = REQ; return AD;
+  let pool = shuffle(entries.filter(e => e.w.length >= cfg.minLen && e.lv <= d.cap)).slice(0, d.voc);
+  if (d.x && EN.ready && EN.ready()) {
+    const known = new Set(entries.map(e => e.w));
+    pool = pool.concat(shuffle(EN.words(d.cap, cfg.minLen).filter(e => !known.has(e.w))).slice(0, d.x));
+  }
+  return { pool, att: d.att, full: null };
 }
+// what it notices this turn: a random handful of the words it knows
+function aiLook(q) {
+  const m = H.aiDict[q]; if (!m) return null;
+  const D = LM.makeDict(m.pool.length > m.att ? shuffle(m.pool.slice()).slice(0, m.att) : m.pool); D.minLen = H.ml; D.req = REQ; return D;
+}
+function aiFull(q) { const m = H.aiDict[q]; if (!m.full) { m.full = LM.makeDict(m.pool); m.full.minLen = H.ml; m.full.req = REQ; } return m.full; }
 function hostStart(seats, net) {
   clearTimeout(hT); clearInterval(hBeat);
-  H = { seats, net, scores: [START, START, START, START], mlen: MATCH[cfg.match].n, round: 0, seq: 0, ack: [0, 0, 0, 0], rej: null, rejN: 0, ml: cfg.minLen, wait: cfg.wait };
+  const np = seats.filter(s => s.kind !== 'off').length;
+  H = { seats, net, np, mt: cfg.match, scores: seats.map(s => s.kind === 'off' ? 0 : START), mlen: matchLen(cfg.match, np), round: 0, seq: 0, ack: [0, 0, 0, 0], rej: null, rejN: 0, ml: cfg.minLen, wait: cfg.wait };
   if (net) hBeat = setInterval(() => netSend('st', snap()), 3000);
   hostRound();
 }
@@ -6891,13 +6909,17 @@ function hostRound() {
   H.deal = (H.deal || 0) + 1;
   const wall = LM.newWall();
   H.ml = cfg.minLen; H.wait = cfg.wait;
-  Object.assign(H, { wall, rivers: [[], [], [], []], hands: [0, 1, 2, 3].map(() => wall.splice(0, 13)), exposed: [[], [], [], []],
-    dealer: H.round % 4, cur: -1, phase: 'deal', last: null, claim: null, claimDone: null, res: null, passed: [], deadline: 0, shows: [null, null, null, null],
-    log: [], msg: `${roundName(H.round, H.mlen)}開始，${H.seats[H.round % 4].name}當莊先摸牌。` });
+  const act = actSeats(), dealer = act[H.round % act.length];
+  Object.assign(H, { wall, rivers: [[], [], [], []], hands: [0, 1, 2, 3].map(q => H.seats[q].kind === 'off' ? [] : wall.splice(0, 13)), exposed: [[], [], [], []],
+    dealer, cur: -1, phase: 'deal', last: null, claim: null, claimDone: null, res: null, passed: [], deadline: 0, shows: [null, null, null, null],
+    log: [], msg: `${roundName(H.round, H.mlen, H.np)}開始，${H.seats[dealer].name}當莊先摸牌。` });
   H.aiDict = H.seats.map(s => s.kind === 'ai' ? makeAIDict() : null);
   pub(); hT = setTimeout(() => hDraw(H.dealer), 700);
 }
-const roundName = (r, n) => n === 1 ? '這局' : `${WINDS[Math.floor(r / 4) % 4]}風圈第 ${r % 4 + 1} 局`;
+const roundName = (r, n, np = 4) => n === 1 ? '這局' : `${WINDS[Math.floor(r / np) % 4]}風圈第 ${r % np + 1} 局`;
+// seats in play (an empty seat has kind 'off' when the host chose not to fill it with a computer)
+const actSeats = () => [0, 1, 2, 3].filter(q => H.seats[q].kind !== 'off');
+const nextSeat = p => { for (let k = 1; k <= 4; k++) { const q = (p + k) % 4; if (H.seats[q].kind !== 'off') return q; } return p; };
 const handFull = p => H.hands[p].length + H.exposed[p].reduce((s, g) => s + g.t.length, 0);
 const letter = t => t === WILD ? '萬用牌' : ABC[t].toUpperCase();
 function hDraw(p) {
@@ -6911,8 +6933,9 @@ function hDraw(p) {
 }
 function hAI(p) {
   if (!H || H.phase !== 'turn' || H.cur !== p || H.seats[p].kind !== 'ai') return;
-  if (LM.canWinEye(H.aiDict[p], LM.countsOf(H.hands[p]))) return hWinAI(p, -1);
-  hDiscard(p, H.hands[p][LM.aiDiscard(H.aiDict[p], H.hands[p])]);
+  const D = aiLook(p);
+  if (LM.canWinEye(D, LM.countsOf(H.hands[p]))) return hWinAI(p, -1, D);
+  hDiscard(p, H.hands[p][LM.aiDiscard(D, H.hands[p])]);
 }
 function hDiscard(p, t) {
   const i = H.hands[p].indexOf(t); H.hands[p].splice(i, 1);
@@ -6931,17 +6954,20 @@ function hResolve(p) {
   for (let k = 1; k < 4; k++) {
     const q = (p + k) % 4; if (H.seats[q].kind !== 'ai') continue;
     const c = LM.countsOf(H.hands[q]); c[t]++;
-    if (Math.random() < rp && LM.canWinEye(H.aiDict[q], c, t)) { H.rivers[p].pop(); H.hands[q].push(t); return hWinAI(q, p); }
+    if (Math.random() >= rp) continue;
+    const D = aiLook(q);
+    if (LM.canWinEye(D, c, t)) { H.rivers[p].pop(); H.hands[q].push(t); return hWinAI(q, p, D); }
   }
   for (let k = 1; k < 4; k++) { const q = (p + k) % 4; if (H.seats[q].kind === 'ai' && aiClaim(q, p, t)) return; }
-  hDraw((p + 1) % 4);
+  hDraw(nextSeat(p));
 }
 // computer claims a discard when it can make a long word with it
 function aiClaim(q, p, t) {
   const d = DIFF[cfg.diff];
   if (!d.claim || Math.random() > d.claim || t === WILD) return false;
   const hand = H.hands[q], conc = LM.countsOf(hand);
-  const opts = LM.claimOptions(H.aiDict[q], conc, t, 9).filter(f => f.len >= 5 && hand.length - (f.len - 1) >= H.ml);
+  const D = aiLook(q);
+  const opts = LM.claimOptions(D, conc, t, 9).filter(f => f.len >= 5 && hand.length - (f.len - 1) >= H.ml);
   if (!opts.length) return false;
   opts.sort((a, b) => (LM.wordPts(b) - LM.wordPts(a)) || (b.len - a.len));
   const f = opts[0], left = hand.slice(), tiles = []; let usedT = false;
@@ -6959,8 +6985,8 @@ function aiClaim(q, p, t) {
   pub();
   hT = setTimeout(() => {
     if (!H || H.phase !== 'turn' || H.cur !== q || H.seats[q].kind !== 'ai') return;
-    if (H.hands[q].length && LM.canWinEye(H.aiDict[q], LM.countsOf(H.hands[q]))) return hWinAI(q, p);
-    hDiscard(q, H.hands[q][LM.aiDiscard(H.aiDict[q], H.hands[q])]);
+    if (H.hands[q].length && LM.canWinEye(D, LM.countsOf(H.hands[q]))) return hWinAI(q, p, D);
+    hDiscard(q, H.hands[q][LM.aiDiscard(D, H.hands[q])]);
   }, 900);
   return true;
 }
@@ -6976,10 +7002,10 @@ function scoreLines(ws, ok, info) {
   return { lines, total: Math.max(0, lines.reduce((s, l) => s + l[1], 0)) };
 }
 const wordsOut = list => list.map(w => { const x = wordInfo(w) || { w, b: w, lv: 1, src: 'est' }; return { w, b: x.b, lv: x.lv, src: x.src, pts: ptsOf(x, w.length) }; });
-function hWinAI(q, from) {
+function hWinAI(q, from, D) {
   clearTimeout(hT);
   const wt = from < 0 ? H.drawn : H.last.t;
-  const sp = LM.bestSplitEye(H.aiDict[q], LM.countsOf(H.hands[q]), null, from < 0 ? -1 : wt);
+  const sp = LM.bestSplitEye(D || aiFull(q), LM.countsOf(H.hands[q]), null, from < 0 ? -1 : wt) || LM.bestSplitEye(aiFull(q), LM.countsOf(H.hands[q]), null, from < 0 ? -1 : wt);
   const ws = wordsOut([...H.exposed[q].map(g => g.w), ...sp.words.map(x => x.f.s)]);
   const { lines, total } = scoreLines(ws, ws.map(() => true), { tsumo: from < 0, menqing: !H.exposed[q].length, full: !sp.eye.length });
   const hand = [...H.exposed[q].map(g => ({ w: g.w, t: enc(g.t), x: 1 })), ...sp.words.map(x => { const wl = x.wild.slice(); return { w: x.f.s, t: [...x.f.s].map(ch => { const i = wl.indexOf(ch); if (i >= 0) { wl.splice(i, 1); return '*'; } return ch; }).join('') }; }), ...(sp.eye.length ? [{ w: '', t: enc(sp.eye), eye: 1 }] : [])];
@@ -6990,7 +7016,7 @@ function hWinAI(q, from) {
 function pay(w, from, tai) {
   const amt = BASE + PER * tai, delta = [0, 0, 0, 0];
   if (from >= 0) { delta[from] -= amt; delta[w] += amt; }
-  else for (let q = 0; q < 4; q++) if (q !== w) { delta[q] -= amt; delta[w] += amt; }
+  else for (let q = 0; q < 4; q++) if (q !== w && H.seats[q].kind !== 'off') { delta[q] -= amt; delta[w] += amt; }
   delta.forEach((d, i) => H.scores[i] += d);
   return { amt, delta };
 }
@@ -7084,12 +7110,12 @@ function hAct(seat, a) {
 }
 function hNext() {
   if (!H || H.phase !== 'end' || (H.res && H.res.pending)) return;
-  if (H.res && H.res.last) { H.scores = [START, START, START, START]; H.round = 0; H.mlen = MATCH[cfg.match].n; } else H.round++;
+  if (H.res && H.res.last) { H.scores = H.seats.map(s => s.kind === 'off' ? 0 : START); H.round = 0; H.mt = cfg.match; H.mlen = matchLen(cfg.match, H.np); } else H.round++;
   hostRound();
 }
 function snap() {
   return { v: ++H.seq, g: H.deal, r: H.round, d: H.dealer, sc: H.scores, wl: Math.max(0, H.wall.length - RESERVE), rv: H.rivers.map(enc), h: H.hands.map(enc),
-    ex: H.exposed.map(g => g.map(x => ({ w: x.w, t: enc(x.t), f: x.f, c: x.c }))), mn: H.mlen, log: H.log.slice(-6), cur: H.cur, ph: H.phase, last: H.last, cl: H.claim, cd: !!H.claimDone,
+    ex: H.exposed.map(g => g.map(x => ({ w: x.w, t: enc(x.t), f: x.f, c: x.c }))), mn: H.mlen, mt: H.mt, np: H.np, log: H.log.slice(-6), cur: H.cur, ph: H.phase, last: H.last, cl: H.claim, cd: !!H.claimDone,
     msg: H.msg, res: H.res, seats: H.seats.map(s => ({ n: s.name, k: s.kind, p: s.peer || null })), ack: H.ack, pa: H.passed,
     dl: H.deadline ? Math.max(0, H.deadline - Date.now()) : 0, ml: H.ml, rej: H.rej, sh: H.shows, ver: APP_VERSION };
 }
@@ -7107,7 +7133,7 @@ function arrangeAI(p) {
 function revealAll() {
   for (let p = 0; p < 4; p++) {
     if (H.res && H.res.winner === p) { H.shows[p] = { g: H.res.words.map(x => x.w), r: '' }; continue; }
-    if (H.seats[p].kind === 'ai') { const a = arrangeAI(p); H.shows[p] = { g: [...H.exposed[p].map(x => x.w), ...a.g], r: a.r }; }
+    if (H.seats[p].kind === 'ai' && H.aiDict[p]) { const a = arrangeAI(p); H.shows[p] = { g: [...H.exposed[p].map(x => x.w), ...a.g], r: a.r }; }
   }
 }
 function pub() { if (H.phase === 'end' && !H.revealed) { H.revealed = true; revealAll(); } if (H.phase !== 'end') H.revealed = false; const S = snap(); onSnap(S); if (H.net) netSend('st', S); }
@@ -7309,19 +7335,20 @@ function handHTML(r) {
   }).join('');
   return `<div class="hand-show">${rows}</div>`;
 }
-function ranks(sc) { const order = [0, 1, 2, 3].sort((a, b) => sc[b] - sc[a]); const rk = []; order.forEach((p, i) => rk[p] = i > 0 && sc[p] === sc[order[i - 1]] ? rk[order[i - 1]] : i + 1); return rk; }
+const inPlay = p => !V || !V.seats[p] || V.seats[p].k !== 'off';
+function ranks(sc) { const order = [0, 1, 2, 3].filter(inPlay).sort((a, b) => sc[b] - sc[a]); const rk = []; order.forEach((p, i) => rk[p] = i > 0 && sc[p] === sc[order[i - 1]] ? rk[order[i - 1]] : i + 1); return rk; }
 function standingsHTML(delta) {
-  const rk = ranks(V.sc), order = [0, 1, 2, 3].sort((a, b) => V.sc[b] - V.sc[a]);
+  const rk = ranks(V.sc), order = [0, 1, 2, 3].filter(inPlay).sort((a, b) => V.sc[b] - V.sc[a]);
   return `<table class="st"><thead><tr><th>名次</th><th>玩家</th>${delta ? '<th>這局</th>' : ''}<th>籌碼</th></tr></thead><tbody>${order.map(p => `<tr class="${p === me ? 'me' : ''}"><td>第 ${rk[p]} 名</td><td>${esc(p === me ? '你' : seatName(p))}</td>${delta ? `<td class="${delta[p] > 0 ? 'up' : delta[p] < 0 ? 'dn' : ''}">${delta[p] > 0 ? '+' : ''}${delta[p].toLocaleString()}</td>` : ''}<td>${V.sc[p].toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
 }
 function finalHTML() {
-  const rk = ranks(V.sc), win = [0, 1, 2, 3].filter(p => rk[p] === 1);
-  const name = Object.values(MATCH).find(m => m.n === V.mn) || { name: '' };
+  const rk = ranks(V.sc), win = [0, 1, 2, 3].filter(p => inPlay(p) && rk[p] === 1);
+  const name = MATCH[V.mt] || { name: '' };
   return `<div class="final"><h2>🏁 ${esc(name.name)}打完了，比賽結束</h2><h3>最終排名</h3><p class="big">${win.map(p => p === me ? '你' : esc(seatName(p))).join('、')} 第一名！</p>${standingsHTML(null)}</div>`;
 }
 function revealHTML() {
   if (!V || !V.sh) return '';
-  const rows = [0, 1, 2, 3].filter(p => !(V.res && V.res.winner === p)).map(p => {
+  const rows = [0, 1, 2, 3].filter(p => inPlay(p) && !(V.res && V.res.winner === p)).map(p => {
     const s = V.sh[p];
     const body = s ? `${s.g.map(w => `<button class="xw" data-w="${esc(w)}">${esc(w.toUpperCase())}${lvBadge(wordInfo(w))}</button>`).join('')}${s.r ? `<span class="rest">${strTiles(s.r, 'sm')}</span>` : ''}${!s.g.length && !s.r ? '<span class="note">（沒有資料）</span>' : ''}` : '<span class="note">等待攤牌…</span>';
     return `<div class="rv"><b>${esc(p === me ? '你' : seatName(p))}</b><div class="rvb">${body}</div></div>`;
@@ -7330,9 +7357,10 @@ function revealHTML() {
 }
 const nextBtn = () => {
   const last = V && V.res && V.res.last, m = (MATCH[cfg.match] || {}).name || '';
+  const nm = V && V.np ? matchLen(cfg.match, V.np) : 0;
   if (!last) return amHost ? `<div class="acts"><button class="btn pri" data-act="next">下一局</button></div>` : `<p class="note">等房主開下一局。</p>`;
   // the match is over: nothing starts until the host explicitly asks for a brand-new match
-  return amHost ? `<div class="acts"><button class="btn" data-act="closeend">看一下桌面</button><button class="btn pri" data-act="newmatch">開新的一場（${esc(m)}，籌碼重算）</button></div>` : `<p class="note">比賽結束！等房主決定要不要再開一場。</p>`;
+  return amHost ? `<div class="acts"><button class="btn" data-act="closeend">看一下桌面</button><button class="btn pri" data-act="newmatch">開新的一場（${esc(m)}${nm > 1 ? ` ${nm} 局` : ''}，籌碼重算）</button></div>` : `<p class="note">比賽結束！等房主決定要不要再開一場。</p>`;
 };
 const links = w => `<a href="https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(w)}" target="_blank" rel="noopener">劍橋</a> · <a href="https://www.collinsdictionary.com/dictionary/english/${encodeURIComponent(w)}" target="_blank" rel="noopener">柯林斯</a>`;
 const lvBadge = x => x ? `<span class="lv l${x.lv}${x.src === 'est' ? ' es' : ''}">${x.src === 'est' ? '估' : ''}L${x.lv}</span>` : '';
@@ -7397,14 +7425,14 @@ const seatName = p => {
 function render() {
   if (!V || me < 0) { $('#msg').textContent = V ? '你在觀戰：這一場的四個位置都是真人玩家，下一場房主重新開局時再加入。' : '載入中…'; return; }
   const rk = ranks(V.sc);
-  const opp = [3, 2, 1].map(k => {
+  const opp = [3, 2, 1].filter(k => inPlay((me + k) % 4)).map(k => {
     const p = (me + k) % 4;
     const ex = V.ex[p].map(g => `<button class="xw" data-w="${esc(g.w)}">${esc(g.w.toUpperCase())}${lvBadge(wordInfo(g.w))}${g.f != null ? `<small>吃${esc(relName(g.f))}${tileHTML(g.c, 'xs')}</small>` : ''}</button>`).join('');
     return `<div class="opp${(V.ph === 'turn' || V.ph === 'claim') && (V.cur === p || (V.cl && V.cl.by === p)) ? ' on' : ''}"><div class="oh"><b>${esc(seatName(p))}${p === V.d ? '<em class="dl">莊</em>' : ''}</b><span class="cnt">${V.h[p].length} 張</span></div><div class="chip">第 ${rk[p]} 名 · ${V.sc[p].toLocaleString()}</div>${ex ? `<div class="exr">${ex}</div>` : ''}<div class="riv">${strTiles(V.rv[p], 'sm')}</div></div>`;
   }).join('');
-  $('#opps').innerHTML = opp;
-  const mname = (Object.values(MATCH).find(m => m.n === V.mn) || {}).name || '';
-  $('#info').innerHTML = `${net ? `<span class="room">房間 ${esc(net.code)}</span>` : ''}<span>${esc(roundName(V.r, V.mn))}${V.mn > 1 ? `（${mname}第 ${V.r + 1}/${V.mn} 局${V.r + 1 === V.mn ? '・最後一局' : ''}）` : ''}</span><span>牌牆 ${V.wl}</span><span>你：第 ${rk[me]} 名 · ${V.sc[me].toLocaleString()}${me === V.d ? ' · 莊' : ''}</span><span>提示 ${L.hints}</span>`;
+  $('#opps').innerHTML = opp; $('#opps').style.gridTemplateColumns = `repeat(${Math.max(1, (opp.match(/class="opp/g) || []).length)},minmax(0,1fr))`;
+  const mname = (MATCH[V.mt] || {}).name || '';
+  $('#info').innerHTML = `${net ? `<span class="room">房間 ${esc(net.code)}</span>` : ''}<span>${esc(roundName(V.r, V.mn, V.np || 4))}${V.mn > 1 ? `（${mname}第 ${V.r + 1}/${V.mn} 局${V.r + 1 === V.mn ? '・最後一局' : ''}）` : ''}</span><span>牌牆 ${V.wl}</span><span>你：第 ${rk[me]} 名 · ${V.sc[me].toLocaleString()}${me === V.d ? ' · 莊' : ''}</span><span>提示 ${L.hints}</span>`;
   $('#msg').textContent = V.msg;
   $('#log').innerHTML = (V.log || []).filter(e => e.k === 'eat').slice(-3).map(e => `<div>${esc(e.p === me ? '你' : relName(e.p))}吃了${esc(e.f === me ? '你' : relName(e.f))}的 ${tileHTML(e.t, 'xs')}，亮出 <b>${esc(e.w.toUpperCase())}</b></div>`).join('');
   $('#pool').innerHTML = poolHTML();
@@ -7487,10 +7515,10 @@ function panel(name) {
     <li><b>籌碼：</b>每人起始 2,000。胡牌時放槍的人付「底 ${BASE} ＋ 台數 × ${PER}」，自摸則三家都付。一場可以打一局、一圈（4 局）或一將（4 圈 16 局），結束時依籌碼排名。</li>
     <li><b>台數：</b>每個字 L3=1、L4=2、L5=3、L6=4，7 字母以上 +1、9 字母以上 +2；錯題本裡的字加倍；自摸 +1、門清 +1、3 個字以上全部同一等級（L3 以上）+3；每用一次提示 −1。</li>
     <li><b>胡牌確認：</b>每個計台的字都要選出正確中文意思，選錯就不算台並加入錯題本。</li>
-    <li><b>電腦程度：</b>分 A1 到 C2 六級（設定裡改）。A1 只認得簡單字；B1 以上會吃牌，吃了就會亮出單字。</li>
+    <li><b>電腦程度：</b>分 A1 到 C2 六級（設定裡改）。等級越高認得的字越多（C1、C2 會整份 6000 字，還會表外字）；不過電腦跟人一樣會看漏，每回合只注意到它會的字裡的一部分。A2 以上會吃牌，吃了就會亮出單字。</li>
     <li><b>剩餘字母：</b>牌桌上的「剩餘字母」表列出每個字母還有幾張沒出現過。</li>
     <li><b>攤牌：</b>一局結束後，每家的牌都會攤開，看得到別人拼了哪些字。</li>
-    <li><b>真人對戰：</b>按「對戰」建立房間，把房號給朋友，2–4 人都能開，空位由電腦補上。</li></ol><div class="acts"><button class="btn" data-act="tut">看新手教學</button></div>`;
+    <li><b>真人對戰：</b>按「對戰」建立房間，把房號給朋友，2–4 人都能開；2、3 人時可以選空位補電腦，或只有真人打（一圈＝每人當一次莊，所以 3 人一圈是 3 局）。</li></ol><div class="acts"><button class="btn" data-act="tut">看新手教學</button></div>`;
   if (name === 'look' && !canLook()) h = `<h2>查字</h2><p>這局結算後才能查字。現在只看得到等級：拼字時會即時顯示，組好的字也會標出來。</p>`;
   else if (name === 'look') h = `<h2>查字</h2><input id="q" type="search" placeholder="輸入英文單字" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="qr"></div>
     <h3>牌桌上的字</h3>${tableWords().map(w => wordRow(w)).join('') || '<p class="note">還沒有人組字。</p>'}`;
@@ -7511,7 +7539,7 @@ function panel(name) {
       <div class="acts"><button class="btn pri" data-act="imp-merge">合併</button><button class="btn" data-act="imp-replace">取代</button>${custom ? '<button class="btn ghost" data-act="imp-reset">恢復官方詞表</button>' : ''}</div>`;
   }
   if (name === 'set') h = `<h2>設定</h2>
-    <div class="fld"><span>一場打多久</span>${Object.entries(MATCH).map(([k, m]) => `<button class="btn ${cfg.match === k ? 'pri' : ''}" data-set="match" data-v="${k}">${m.name}（${m.n} 局）</button>`).join('')}</div>
+    <div class="fld"><span>一場打多久</span>${Object.entries(MATCH).map(([k, m]) => `<button class="btn ${cfg.match === k ? 'pri' : ''}" data-set="match" data-v="${k}">${m.name}（${m.per ? `${m.per * 4} 局` : '1 局'}）</button>`).join('')}</div><p class="note">一圈＝每個人都當過一次莊，所以 4 人是 4 局、3 人是 3 局、2 人是 2 局；一將＝4 圈。</p>
     <div class="fld"><span>電腦程度</span>${Object.entries(DIFF).map(([k, d]) => `<button class="btn ${cfg.diff === k ? 'pri' : ''}" data-set="diff" data-v="${k}">${d.name}</button>`).join('')}</div>
     <p class="note">${esc(DIFF[cfg.diff].name)}：${esc(DIFF[cfg.diff].desc)}。程度越高，電腦認得的字越多、越難，也越快胡。</p>
     <div class="fld"><span>最短字長</span>${[3, 4].map(n => `<button class="btn ${cfg.minLen === n ? 'pri' : ''}" data-set="minLen" data-v="${n}">${n} 個字母</button>`).join('')}</div>
@@ -7599,13 +7627,13 @@ function lobbyHTML() {
     <div class="acts"><button class="btn pri" data-act="mk">建立房間</button></div>
     <p class="note">或輸入朋友給你的房號：</p><div class="fld"><input id="code" maxlength="6" placeholder="房號" autocapitalize="off" autocomplete="off"><button class="btn" data-act="jn">加入</button></div>
     <p class="note" id="netstep" aria-live="polite"></p>
-    <p class="note">2–4 人都能開，空位由電腦補上。${peerMode ? '朋友打開同一個網址就能加入。連線經過免費的公開中繼伺服器（MQTT）轉送，各種網路都能連；房號就是密碼，不要公開貼出來。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
+    <p class="note">2–4 人都能開。2、3 人時房主可以選空位補電腦，或只有真人打。${peerMode ? '朋友打開同一個網址就能加入。連線經過免費的公開中繼伺服器（MQTT）轉送，各種網路都能連；房號就是密碼，不要公開貼出來。' : '朋友要能開啟這個頁面，並且有「協作者」以上的權限。'}每個人的手機都會收到完整牌局資料，熟悉網頁開發工具的人可能看得到別人的牌。</p>`;
   const ps = peersHere(), hostP = ps.find(p => p.presence && p.presence.host);
   const nPlayers = Math.min(4, ps.filter(sameVer).length);
   const list = ps.slice().sort((a, b) => ((a.presence || {}).t || 0) - ((b.presence || {}).t || 0)).map(p => `<li>${esc((p.presence && p.presence.name) || '玩家')}${p.sameTab ? '（你）' : ''}${p === hostP ? ' · 房主' : ''}${sameVer(p) ? '' : ' <b class="badm">版本不同，請他重新整理頁面</b>'}</li>`).join('');
   const started = amHost ? !!(H && H.net) : !!V;
   return `<h2>房間 ${esc(net.code)}</h2>${nick}<p class="sub">把房號 <b>${esc(net.code)}</b> 給朋友。${R && R.relay ? `<br><small class="sub">中繼：${esc(R.relay)}</small>` : ''}</p><ul class="pl">${list || '<li>等待中…</li>'}</ul>
-    <div class="acts">${net.role === 'host' && !started ? `<button class="btn pri" data-act="go">開始對局（${nPlayers} 人＋${4 - nPlayers} 電腦）</button>` : ''}${net.role === 'client' && !started ? '<span class="note">等房主開始…</span>' : ''}<button class="btn" data-act="leave">離開房間</button></div>`;
+    <div class="acts">${net.role === 'host' && !started ? `${nPlayers > 1 && nPlayers < 4 ? `<button class="btn ${cfg.fill === false ? '' : 'pri'}" data-act="fill" data-v="1">空位補電腦</button><button class="btn ${cfg.fill === false ? 'pri' : ''}" data-act="fill" data-v="0">只有真人（${nPlayers} 人打）</button>` : ''}<button class="btn pri" data-act="go">開始對局（${nPlayers > 1 && cfg.fill === false ? `${nPlayers} 人，不補電腦` : `${nPlayers} 人＋${4 - nPlayers} 電腦`}）</button>` : ''}${net.role === 'client' && !started ? '<span class="note">等房主開始…</span>' : ''}<button class="btn" data-act="leave">離開房間</button></div>`;
 }
 async function openRoom(code, role) {
   if (!room) return;
@@ -7719,7 +7747,12 @@ function startNetGame() {
   const mine = ps.find(p => p.sameTab), others = ps.filter(p => !p.sameTab && p.peer !== (mine && mine.peer) && sameVer(p)).slice(0, 3);
   const seats = [{ kind: 'human', name: myName || '房主', peer: mine ? mine.peer : null, pid: myPid }];
   others.filter(p => !(p.presence && p.presence.pid === myPid)).forEach(p => seats.push({ kind: 'human', name: ((p.presence && p.presence.name) || '玩家').slice(0, 12), peer: p.peer, pid: (p.presence && p.presence.pid) || null }));
-  while (seats.length < 4) seats.push({ kind: 'ai', name: '電腦' + seats.length });
+  if (cfg.fill === false && seats.length >= 2) {
+    // no computers: 2 players sit across from each other, 3 players leave one seat empty
+    const off = () => ({ kind: 'off', name: '' });
+    if (seats.length === 2) seats.splice(1, 0, off()), seats.push(off());
+    while (seats.length < 4) seats.push(off());
+  } else while (seats.length < 4) seats.push({ kind: 'ai', name: '電腦' + seats.length });
   amHost = true; me = 0; V = null; hideModal(); hostStart(seats, true);
 }
 function leaveRoom() { if (R) R.leave().catch(() => {}); R = null; net = null; amHost = true; me = 0; V = null; newSolo(); }
@@ -7754,6 +7787,7 @@ document.addEventListener('click', e => {
   else if (a === 'mk') openRoom(Math.random().toString(36).slice(2, 6), 'host');
   else if (a === 'jn') { const c = ($('#code').value || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (c) openRoom(c, 'client'); else toast('先輸入房號'); }
   else if (a === 'go') startNetGame();
+  else if (a === 'fill') { cfg.fill = b.dataset.v === '1'; store.set('lm_cfg', cfg); panel('net'); }
   else if (a === 'leave') { hideModal(); leaveRoom(); }
   else if (a === 'tut') showTut(0);
   else if (a === 'tut-next') showTut(tutStep + 1);
