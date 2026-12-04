@@ -6521,8 +6521,8 @@ const LM = (() => {
   const LV_PTS = [0, 0, 0, 1, 2, 3, 4];
   const WILD = 26;
   const ABC = 'abcdefghijklmnopqrstuvwxyz';
-  // like real mahjong: 4 of every letter, and 4 wild tiles
-  const DIST = Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz'].map(ch => [ch, 4]));
+  // vowels 8 each, the most common consonants (R T N S L C) 6 each, every other letter 4; plus 4 wild tiles
+  const DIST = Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz'].map(ch => [ch, 'aeiou'.includes(ch) ? 8 : 'rtnslc'.includes(ch) ? 6 : 4]));
   const N_WILD = 4;
 
   // ---------- inflection ----------
@@ -6798,7 +6798,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261204.0811';
+const APP_VERSION = '20261204.0904';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -7483,7 +7483,7 @@ function panel(name) {
     <li><b>打牌：</b>只點一張牌，按「打出」。</li>
     <li><b>胡：</b>最多剩 1 張單牌、或一對相同字母當「眼」，其他牌都要組成單字，而且至少 1 台。14 張全部成字叫「全字胡」，多 1 台。吃別人的牌胡時，吃來的那張要拼進單字，不能當眼。手牌上方會一直顯示還差幾張、聽哪張牌。想把字母加到組好的字後面（PLAN→PLANE、加 S），點那個字選「拆到拼字區」。</li>
     <li><b>拿別人的牌：</b>別人打牌後有幾秒可以按「拿」，用那張拼一個字（會亮出來），或直接拼完整手牌胡牌。拿來的那張放在字的哪個位置都可以（拿 A 可以拼 CAT），不用放第一個。</li>
-    <li><b>牌：</b>跟麻將一樣，A 到 Z 每個字母各 4 張，萬用牌（萬）也是 ${LM.N_WILD} 張，萬用牌可以當任何字母。每種還剩幾張可以在「公牌」裡看。</li>
+    <li><b>牌：</b>母音 A E I O U 各 8 張，常見子音 R T N S L C 各 6 張，其他字母各 4 張，另外有 ${LM.N_WILD} 張萬用牌（萬），可以當任何字母。每種還剩幾張可以在「公牌」裡看。</li>
     <li><b>籌碼：</b>每人起始 2,000。胡牌時放槍的人付「底 ${BASE} ＋ 台數 × ${PER}」，自摸則三家都付。一場可以打一局、一圈（4 局）或一將（4 圈 16 局），結束時依籌碼排名。</li>
     <li><b>台數：</b>每個字 L3=1、L4=2、L5=3、L6=4，7 字母以上 +1、9 字母以上 +2；錯題本裡的字加倍；自摸 +1、門清 +1、3 個字以上全部同一等級（L3 以上）+3；每用一次提示 −1。</li>
     <li><b>胡牌確認：</b>每個計台的字都要選出正確中文意思，選錯就不算台並加入錯題本。</li>
