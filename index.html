@@ -77,6 +77,13 @@ font:800 calc(var(--w)*.62)/1 "Playfair Display",serif;color:var(--ink);margin-b
 .card .sub{margin:0 0 12px;color:#55606e;font-size:15px}
 .card .btn{border-color:#c9bfa6;color:var(--ink);background:#fff}
 .card .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tut .tstep{margin:0 0 2px;font-size:13px;color:#8a7a55;font-weight:700}
+.tut .tx{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0;padding:10px;background:#f6efdc;border-radius:10px}
+.tut .tw{display:inline-flex;gap:2px;white-space:nowrap}
+.tut .tx em{font-style:normal;color:#8a7a55;font-size:13px;margin:0 4px}
+.tut .tdots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.tut .tdots i{width:8px;height:8px;border-radius:50%;background:#ddd2b8}
+.tut .tdots i.on{background:#c0392b}
 #mclose{position:absolute;right:10px;top:10px;width:44px;height:44px;padding:0;font-size:22px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .wt{width:100%;border-collapse:collapse;font-size:15px}
@@ -6791,7 +6798,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261204.0758';
+const APP_VERSION = '20261204.0811';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -7446,6 +7453,26 @@ function shake() { const c = $('#compRow'); c.classList.remove('shk'); void c.of
 function showModal(html, kind) { const b = $('#mbody'); b.dataset.kind = kind || ''; b.innerHTML = html; $('#modal').hidden = false; $('#mclose').hidden = ['end', 'quiz', 'wild'].includes(kind); }
 function hideModal() { $('#modal').hidden = true; $('#mbody').dataset.kind = ''; }
 
+
+// ================= first-visit tutorial =================
+const tw = (s, cls = 'sm') => `<span class="tw">${[...s].map(ch => tileHTML(ch === '*' ? WILD : ch.charCodeAt(0) - 97, cls)).join('')}</span>`;
+const TUT = () => [
+  ['👋 歡迎來到字母麻將', `<p>用字母牌打麻將：把手上的牌拼成英文單字就能胡。</p><div class="tx">${tw('cat')}<span class="lv l1">L1</span></div><p>單字來自大考中心的學測 6,000 字，拼出來會馬上標出等級 L1–L6。</p>`],
+  ['🎯 怎樣算胡', `<p>摸到 14 張時，把牌全部組成單字（每個字至少 ${cfg.minLen} 個字母）。</p><div class="tx">${tw('water')}<em>＋</em>${tw('storm')}<em>＋</em>${tw('bird')}</div><p class="note">5＋5＋4＝14 張，全部成字。</p><p>也可以剩 1 張、或一對一樣的字母當「眼」。另外至少要有 1 台：有一個 L3 以上的字，或一個 7 個字母以上的字。</p>`],
+  ['👆 輪到你時', `<ol class="rl"><li>系統自動幫你摸一張。</li><li>依序點手牌拼字，拼字區會即時顯示是不是單字、幾級。</li><li>按「<b>組字</b>」。組好的字點一下可以拆開。</li><li>只點一張不要的牌，按「<b>打出</b>」。</li></ol><p class="note">卡住可以按「提示」，每局 3 次，每用一次少 1 台。</p>`],
+  ['🀄 拿別人的牌', `<p>別人打出牌後，有幾秒可以按黃色的「<b>拿</b>」。</p><div class="tx">${tw('ca')}${tw('k', 'sm cl')}${tw('e')}<em>拿來的 K 放中間也行</em></div><p>用那張拼一個字亮出來，放在字的哪個位置都可以；剛好湊滿就直接胡。不想要就按「過」。</p>`],
+  ['💰 台數和籌碼', `<p>每個字 L3＝1 台、L4＝2、L5＝3、L6＝4；7 個字母以上再 +1。自摸、門清、全部成字各 +1。</p><p>台數越多，別人付你越多籌碼：底 ${BASE}＋每台 ${PER}。</p><div class="tx">${tw('*')}<em>萬用牌可以當任何字母</em></div>`],
+  ['📚 胡了之後', `<p>胡牌時要選出每個計台單字的中文意思。選錯那個字就不算台，還會進「錯題本」，下次再拼到台數加倍。</p><p>一局結算後才能查字、看別人排了什麼。想跟朋友一起玩，按上面的「對戰」。</p><p class="note">這份教學之後可以在「規則」裡再打開。</p>`]
+];
+let tutStep = 0;
+function showTut(i = 0) {
+  const steps = TUT(); tutStep = Math.max(0, Math.min(steps.length - 1, i));
+  const [title, body] = steps[tutStep], last = tutStep === steps.length - 1;
+  const dots = steps.map((_, k) => `<i class="${k === tutStep ? 'on' : ''}"></i>`).join('');
+  showModal(`<div class="tut"><p class="tstep">新手教學 ${tutStep + 1} / ${steps.length}</p><h2>${title}</h2>${body}<div class="tdots">${dots}</div>
+    <div class="acts">${last ? '' : '<button class="btn ghost" data-act="tut-skip">略過教學</button>'}${tutStep ? '<button class="btn" data-act="tut-prev">上一步</button>' : ''}<button class="btn pri" data-act="${last ? 'tut-skip' : 'tut-next'}">${last ? '開始玩！' : '下一步'}</button></div></div>`, 'tut');
+}
+
 // ================= panels =================
 function panel(name) {
   let h = '';
@@ -7463,7 +7490,7 @@ function panel(name) {
     <li><b>電腦程度：</b>分 A1 到 C2 六級（設定裡改）。A1 只認得簡單字；B1 以上會吃牌，吃了就會亮出單字。</li>
     <li><b>剩餘字母：</b>牌桌上的「剩餘字母」表列出每個字母還有幾張沒出現過。</li>
     <li><b>攤牌：</b>一局結束後，每家的牌都會攤開，看得到別人拼了哪些字。</li>
-    <li><b>真人對戰：</b>按「對戰」建立房間，把房號給朋友，2–4 人都能開，空位由電腦補上。</li></ol>`;
+    <li><b>真人對戰：</b>按「對戰」建立房間，把房號給朋友，2–4 人都能開，空位由電腦補上。</li></ol><div class="acts"><button class="btn" data-act="tut">看新手教學</button></div>`;
   if (name === 'look' && !canLook()) h = `<h2>查字</h2><p>這局結算後才能查字。現在只看得到等級：拼字時會即時顯示，組好的字也會標出來。</p>`;
   else if (name === 'look') h = `<h2>查字</h2><input id="q" type="search" placeholder="輸入英文單字" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="qr"></div>
     <h3>牌桌上的字</h3>${tableWords().map(w => wordRow(w)).join('') || '<p class="note">還沒有人組字。</p>'}`;
@@ -7728,9 +7755,15 @@ document.addEventListener('click', e => {
   else if (a === 'jn') { const c = ($('#code').value || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (c) openRoom(c, 'client'); else toast('先輸入房號'); }
   else if (a === 'go') startNetGame();
   else if (a === 'leave') { hideModal(); leaveRoom(); }
+  else if (a === 'tut') showTut(0);
+  else if (a === 'tut-next') showTut(tutStep + 1);
+  else if (a === 'tut-prev') showTut(tutStep - 1);
+  else if (a === 'tut-skip') hideModal();
 });
 /*TESTHOOK*/
 newSolo();
+// first visit: show the tutorial once (it can be skipped, and reopened from 規則)
+if (!store.get('lm_tut', false)) { store.set('lm_tut', true); setTimeout(() => { if ($('#modal').hidden) showTut(0); }, 400); }
 }
 
 </script>
