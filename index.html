@@ -6800,7 +6800,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261206.1107';
+const APP_VERSION = '20261206.1152';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -6883,7 +6883,13 @@ function wordInfo0(w) {
   return { w, b: w, lv: own != null ? Math.max(s.lv, own) : Math.min(6, s.lv + 1), zh: meaningOf(w), src: 'est' };
 }
 const canLook = () => !V || (V.ph === 'end' && !(V.res && V.res.pending));
-const ptsOf = (x, len) => LM.wordPts({ lv: x.lv, b: x.b, len }, mistakes);
+// one 3-letter word is allowed per hand (when the minimum is 4+), so three leftover tiles are not a dead end; it scores 0
+const SHORT = 3;
+const curMl = () => (H && H.ml) || (V && V.ml) || cfg.minLen;
+const shortOK = ml => ml > SHORT;
+const ptsOf = (x, len) => len < curMl() ? 0 : LM.wordPts({ lv: x.lv, b: x.b, len }, mistakes);
+// a wild tile can pair with anything
+const isPair = (a, b) => a === b || a === WILD || b === WILD;
 
 // ================= HOST: the authoritative game =================
 let H = null, hT = null, hBeat = null;
@@ -7083,12 +7089,15 @@ function hAct(seat, a) {
     if (!(ron || (ph === 'turn' && H.cur === seat))) return reject(seat, '現在不能胡');
     const groups = Array.isArray(a.g) ? a.g : [];
     let hand = H.hands[seat].slice();
+    let shorts = 0;
     for (const g of groups) {
       const w = String(g.w || ''), tiles = Array.isArray(g.t) ? g.t.map(Number) : [];
-      if (w.length < H.ml || !wordInfo(w) || !fitsTiles(w, tiles)) return reject(seat, `「${w.toUpperCase()}」不算數`);
+      const short = w.length === SHORT && shortOK(H.ml); if (short) shorts++;
+      if ((w.length < H.ml && !short) || !wordInfo(w) || !fitsTiles(w, tiles)) return reject(seat, `「${w.toUpperCase()}」不算數`);
+      if (shorts > 1) return reject(seat, '3 個字母的字一手牌只能有一個');
       hand = takeFrom(hand, tiles); if (!hand) return reject(seat, '手牌不符');
     }
-    if (hand.length > 2 || (hand.length === 2 && hand[0] !== hand[1])) return reject(seat, '最多只能剩一張，或一對相同字母當眼，其他都要組成單字');
+    if (hand.length > 2 || (hand.length === 2 && !isPair(hand[0], hand[1]))) return reject(seat, '最多只能剩一張，或一對相同字母當眼，其他都要組成單字');
     if (ron && !groups.some(g => (g.t || []).map(Number).includes(H.claim.t))) return reject(seat, '吃來的那張要拼進單字裡，不能當眼');
     const ws = wordsOut([...H.exposed[seat].map(g => g.w), ...groups.map(g => String(g.w))]);
     if (ws.reduce((x, y) => x + y.pts, 0) < REQ) return reject(seat, '起胡至少 1 台：需要 Level 3 以上、或 7 個字母以上的字');
@@ -7211,7 +7220,7 @@ setInterval(() => {
 const myTotal = () => V ? dec(V.h[me]).length + V.ex[me].reduce((s, g) => s + g.t.length, 0) : 0;
 const myTurn = () => V && V.ph === 'turn' && V.cur === me;
 const myClaim = () => V && V.ph === 'claim' && V.cl && V.cl.by === me;
-const eyeOK = ts => ts.length <= 1 || (ts.length === 2 && ts[0].t === ts[1].t);
+const eyeOK = ts => ts.length <= 1 || (ts.length === 2 && isPair(ts[0].t, ts[1].t));
 function statusHTML() {
   if (!V || me < 0 || V.ph === 'end' || V.ph === 'deal') return '';
   const words = [...V.ex[me].map(g => g.w), ...L.groups.map(g => g.word)];
@@ -7222,10 +7231,12 @@ function statusHTML() {
     if (L.comp.some(o => o.claimed)) return `<span>拿來的牌（黃框）要拼進單字裡，放在字的哪個位置都可以。點它可以移到最後面；按「組成單字」時也會自動找對的位置。</span>`;
     if (eyeOK(left) && pts < REQ) return `<span class="warn">牌型已經可以胡${ptsNote}，現在不能胡。${n ? '點一張剩下的牌打出去' : '按「拆開一個字」，再打出一張'}，之後換成難一點的字。</span>`;
     if (eyeOK(left)) return '<span class="ok">可以胡了！</span>';
+    if (n >= 3 && n < V.ml) return `<span class="warn">剩下 ${n} 張不夠拼成 ${V.ml} 個字母的字，這樣胡不了。${n === SHORT && shortOK(V.ml) && !L.groups.some(g => g.word.length === SHORT) ? '可以拼成一個 3 個字母的字（0 台）、' : ''}把一個字拆開跟剩下的牌重組、或把字加長（例如 PLANE → PLANES），不然就打一張出去。</span>`;
     return `<span>已組好 ${grouped} 張，還有 ${n} 張沒成字。胡牌時最多剩 1 張，或一對相同字母當眼。</span>`;
   }
   if (n === 0) return `<span class="ok">聽牌：13 張都組好了，摸到任何一張都能自摸${ptsNote}。</span>`;
   if (n === 1) { const c = left[0].t === WILD ? '萬用牌' : ABC[left[0].t].toUpperCase(); return `<span class="ok">聽 ${c}：摸到 ${c} 湊成一對當眼就能胡${ptsNote}。</span>`; }
+  if (n === 2 && !isPair(left[0].t, left[1].t)) return `<span class="warn">已組好 ${grouped} 張，剩 2 張不成對：再摸一張會剩 3 張，要嘛${shortOK(V.ml) && !L.groups.some(g => g.word.length === SHORT) ? '拼成一個 3 個字母的字（0 台），要嘛' : ''}拆字重組，或湊成一對。</span>`;
   return `<span>已組好 ${grouped} 張，還有 ${n} 張沒成字。</span>`;
 }
 function ungroupToComp(i) {
@@ -7247,7 +7258,10 @@ function makeGroup() {
   placeClaimed();
   const w = compWord(), ml = V.ml;
   if (L.comp.some(o => o.t === WILD && o.as == null)) return toast('先替萬用牌選一個字母');
-  if (w.length < ml) return toast(`單字至少要 ${ml} 個字母`);
+  const short = w.length === SHORT && shortOK(ml);
+  if (w.length < ml && !short) return toast(`單字至少要 ${ml} 個字母${shortOK(ml) ? '（3 個字母的字一手牌可以有一個，0 台）' : ''}`);
+  if (short && myClaim() && L.comp.some(o => o.claimed)) return toast(`吃牌拼的字至少要 ${ml} 個字母`);
+  if (short && L.groups.some(g => g.word.length === SHORT)) return toast('3 個字母的字一手牌只能有一個');
   const info = wordInfo(w);
   if (!info) { shake(); return toast(enState === 'ok' ? `字典裡沒有「${w.toUpperCase()}」（太罕見的字也不收）` : enState === 'loading' ? `英文字典還在載入，目前只認學測詞庫：沒有「${w.toUpperCase()}」` : `詞庫裡沒有「${w.toUpperCase()}」`); }
   const hasClaim = myClaim() && L.comp.some(o => o.claimed);
@@ -7465,12 +7479,13 @@ function render() {
   const exMine = V.ex[me].map(g => `<button class="grp ex" data-w="${esc(g.w)}">${strTiles(g.t, 'sm')}<span>${lvBadge(wordInfo(g.w))}${g.f != null ? ` 吃${esc(relName(g.f))}` : ''}</span></button>`).join('');
   $('#groups').innerHTML = exMine + L.groups.map((g, i) => `<button class="grp" data-g="${i}">${g.tiles.map(o => tileHTML(o, 'sm')).join('')}<span>${lvBadge(wordInfo(g.word))}</span></button>`).join('') || '<em>組好的字會放在這裡，點一下可以拆開</em>';
   $('#comp').innerHTML = L.comp.map(o => `<button class="tb" data-c="${o.id}">${tileHTML(o, o.claimed ? 'cl' : '')}</button>`).join('') || '<em>點下面的牌依序拼字；只選一張就能打出</em>';
-  const cw = compWord(), ci = cw.length >= V.ml && !L.comp.some(o => o.t === WILD && o.as == null) ? wordInfo(cw) : null;
-  $('#compw').innerHTML = cw ? `<b>${esc(cw.toUpperCase())}</b>${ci ? `<span class="pv">${lvBadge(ci)}${canLook() ? ' ' + esc(shortMeaning(meaningOf(ci.b))) : ''}</span>` : cw.length >= V.ml ? '<span class="pv mute">不是單字</span>' : ''}` : '';
+  const minW = shortOK(V.ml) && !L.groups.some(g => g.word.length === SHORT) && !L.comp.some(o => o.claimed) ? SHORT : V.ml;
+  const cw = compWord(), ci = cw.length >= minW && !L.comp.some(o => o.t === WILD && o.as == null) ? wordInfo(cw) : null;
+  $('#compw').innerHTML = cw ? `<b>${esc(cw.toUpperCase())}</b>${ci ? `<span class="pv">${lvBadge(ci)}${cw.length < V.ml ? ' <small>3 字母・0 台</small>' : ''}${canLook() ? ' ' + esc(shortMeaning(meaningOf(ci.b))) : ''}</span>` : cw.length >= minW ? '<span class="pv mute">不是單字</span>' : ''}` : '';
   $('#hand').innerHTML = L.loose.map(o => `<button class="tb" data-l="${o.id}">${tileHTML(o, o.id === L.drawnId ? 'nw' : '')}</button>`).join('');
   const turn = myTurn(), claim = myClaim(), acts = [];
   if (V && V.ph === 'end' && V.res && !V.res.pending) acts.push(`<button class="btn pri" data-act="showend">${V.res.last ? '看最終排名' : '看這局結果'}</button>`);
-  if (L.comp.length >= V.ml) acts.push(`<button class="btn pri" data-act="group">組字</button>`);
+  if (L.comp.length >= minW) acts.push(`<button class="btn pri" data-act="group">組字</button>`);
   if (turn && L.comp.length === 1 && !L.comp[0].claimed && myTotal() === 14) acts.push(`<button class="btn dis" data-act="discard">打出 ${L.comp[0].t === WILD ? '萬用' : letterOf(L.comp[0]).toUpperCase()}</button>`);
   const leftT = [...L.loose, ...L.comp], left = leftT.length;
   const myPts = [...V.ex[me].map(g => g.w), ...L.groups.map(g => g.word)].reduce((s, w) => { const x = wordInfo(w); return s + (x ? ptsOf(x, w.length) : 0); }, 0);
@@ -7528,10 +7543,10 @@ function panel(name) {
   let h = '';
   if (name === 'rules') h = `<h2>怎麼玩</h2><ol class="rl">
     <li>每人 13 張字母牌，輪到你時先摸一張（14 張）。</li>
-    <li><b>拼字：</b>依序點牌拼出一個字，按「組字」。字至少 ${cfg.minLen} 個字母。拼的時候會即時顯示等級；組好的字點一下可以拆開。中文意思和查字要等這局結算後才能看。</li>
+    <li><b>拼字：</b>依序點牌拼出一個字，按「組字」。字至少 ${cfg.minLen} 個字母${cfg.minLen > 3 ? '，不過一手牌可以有一個 3 個字母的字（0 台，不能用在吃牌）' : ''}。拼的時候會即時顯示等級；組好的字點一下可以拆開。中文意思和查字要等這局結算後才能看。</li>
     <li><b>算哪些字：</b>大考中心參考詞彙表的 6,000 多字照官方等級；它們的變化形（-s、-ed、-ing、不規則變化）算原形等級；其他英文字也能用，等級看這個字在英文裡有多常見（不是看長短，所以 DILL 這種少見的字是 L6），標成「估」；太罕見的字不收。</li>
     <li><b>打牌：</b>只點一張牌，按「打出」。</li>
-    <li><b>胡：</b>最多剩 1 張單牌、或一對相同字母當「眼」，其他牌都要組成單字，而且至少 1 台。14 張全部成字叫「全字胡」，多 1 台。吃別人的牌胡時，吃來的那張要拼進單字，不能當眼。手牌上方會一直顯示還差幾張、聽哪張牌。想把字母加到組好的字後面（PLAN→PLANE、加 S），點那個字選「拆到拼字區」。</li>
+    <li><b>胡：</b>最多剩 1 張單牌、或一對相同字母當「眼」（萬用牌可以跟任何字母配成一對），其他牌都要組成單字，而且至少 1 台。14 張全部成字叫「全字胡」，多 1 台。吃別人的牌胡時，吃來的那張要拼進單字，不能當眼。手牌上方會一直顯示還差幾張、聽哪張牌。想把字母加到組好的字後面（PLAN→PLANE、加 S），點那個字選「拆到拼字區」。</li>
     <li><b>拿別人的牌：</b>別人打牌後有幾秒可以按「拿」，用那張拼一個字（會亮出來），或直接拼完整手牌胡牌。拿來的那張放在字的哪個位置都可以（拿 A 可以拼 CAT），不用放第一個。</li>
     <li><b>牌：</b>母音 A E I O U 各 8 張，常見子音 R T N S L C 各 6 張，其他字母各 4 張，另外有 ${LM.N_WILD} 張萬用牌（萬），可以當任何字母。每種還剩幾張可以在「公牌」裡看。</li>
     <li><b>籌碼：</b>每人起始 2,000。胡牌時放槍的人付「底 ${BASE} ＋ 台數 × ${PER}」，自摸則三家都付。一場可以打一局、一圈（4 局）或一將（4 圈 16 局），結束時依籌碼排名。</li>
