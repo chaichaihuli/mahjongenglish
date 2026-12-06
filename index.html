@@ -6800,7 +6800,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261206.1101';
+const APP_VERSION = '20261206.1104';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -7112,7 +7112,7 @@ function hAct(seat, a) {
     const r = H.res; if (ph !== 'end' || !r || r.winner !== seat || !r.pending) return;
     const ok = r.words.map((x, i) => !!(Array.isArray(a.ok) ? a.ok[i] : true));
     // fewer than 75% of the meaning questions right: the win does not stand and the deal is a draw
-    const asked = (Array.isArray(a.q) ? a.q : []).map(Number).filter(i => r.words[i] && r.words[i].pts > 0);
+    const asked = [...new Set((Array.isArray(a.q) ? a.q : []).map(Number))].filter(i => r.words[i]);
     const right = asked.filter(i => ok[i]).length;
     if (asked.length && right < asked.length * PASS) {
       H.shows[seat] = { g: r.words.map(x => x.w), r: '' };
@@ -7387,7 +7387,7 @@ function wordTable(ws, marks) {
     `<table class="wt"><tbody>${ws.map((x, i) => `<tr><td><b>${esc(x.w.toUpperCase())}</b>${x.b !== x.w ? `<small> ← ${esc(x.b)}</small>` : ''}</td><td>${lvBadge(x)}</td><td>${meaningHTML(meaningOf(x.b))}${marks ? marks[i] : ''}</td><td class="lk">${links(x.b)}</td></tr>`).join('')}</tbody></table>`;
 }
 function quizFlow(ws) {
-  const qs = ws.map((x, i) => i).filter(i => ws[i].pts > 0 && shortMeaning(meaningOf(ws[i].b)));
+  const qs = ws.map((x, i) => i).filter(i => shortMeaning(meaningOf(ws[i].b))); // every word, L1–L2 too
   const ok = ws.map(() => true);
   let k = 0;
   const ask = () => {
@@ -7398,7 +7398,7 @@ function quizFlow(ws) {
     for (let n = 0; opts.size < 4 && n < 300; n++) { const e = pool[Math.floor(Math.random() * pool.length)]; const m = e && shortMeaning(meaningOf(e.w)); if (m) opts.add(m); }
     const list = shuffle([...opts]);
     const need = Math.ceil(qs.length * PASS);
-    showModal(`<h2>胡牌確認 ${k + 1}/${qs.length}</h2><p class="sub">選對中文意思，這個字的台數才算數。${qs.length} 題至少要對 ${need} 題（${PASS * 100}%），不然這局算流局。</p>
+    showModal(`<h2>胡牌確認 ${k + 1}/${qs.length}</h2><p class="sub">選對中文意思，這個字才算數。${qs.length} 題至少要對 ${need} 題（${PASS * 100}%），不然這局算流局。</p>
       <div class="qw">${esc(x.w.toUpperCase())}${x.b !== x.w ? `<small>（${esc(x.b)}）</small>` : ''}</div>
       <div class="opts">${list.map((o, i) => `<button class="btn opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`, 'quiz');
     document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
@@ -7508,7 +7508,7 @@ const TUT = () => [
   ['👆 輪到你時', `<ol class="rl"><li>系統自動幫你摸一張。</li><li>依序點手牌拼字，拼字區會即時顯示是不是單字、幾級。</li><li>按「<b>組字</b>」。組好的字點一下可以拆開。</li><li>只點一張不要的牌，按「<b>打出</b>」。</li></ol><p class="note">卡住可以按「提示」，每局 3 次，每用一次少 1 台。</p>`],
   ['🀄 拿別人的牌', `<p>別人打出牌後，有幾秒可以按黃色的「<b>拿</b>」。</p><div class="tx">${tw('ca')}${tw('k', 'sm cl')}${tw('e')}<em>拿來的 K 放中間也行</em></div><p>用那張拼一個字亮出來，放在字的哪個位置都可以；剛好湊滿就直接胡。不想要就按「過」。</p>`],
   ['💰 台數和籌碼', `<p>每個字 L3＝1 台、L4＝2、L5＝3、L6＝4；7 個字母以上再 +1。自摸、門清、全部成字各 +1。</p><p>台數越多，別人付你越多籌碼：底 ${BASE}＋每台 ${PER}。</p><div class="tx">${tw('*')}<em>萬用牌可以當任何字母</em></div>`],
-  ['📚 胡了之後', `<p>胡牌時要選出每個計台單字的中文意思。選錯的字不算台，還會進「錯題本」，下次再拼到台數加倍；答對不到 75%，這局就直接流局。</p><p>一局結算後才能查字、看別人排了什麼。想跟朋友一起玩，按上面的「對戰」。</p><p class="note">這份教學之後可以在「規則」裡再打開。</p>`]
+  ['📚 胡了之後', `<p>胡牌時要選出每個單字的中文意思，連 L1、L2 的簡單字也要。選錯的字不算台，還會進「錯題本」，下次再拼到台數加倍；答對不到 75%，這局就直接流局。</p><p>一局結算後才能查字、看別人排了什麼。想跟朋友一起玩，按上面的「對戰」。</p><p class="note">這份教學之後可以在「規則」裡再打開。</p>`]
 ];
 let tutStep = 0;
 function showTut(i = 0) {
@@ -7532,7 +7532,7 @@ function panel(name) {
     <li><b>牌：</b>母音 A E I O U 各 8 張，常見子音 R T N S L C 各 6 張，其他字母各 4 張，另外有 ${LM.N_WILD} 張萬用牌（萬），可以當任何字母。每種還剩幾張可以在「公牌」裡看。</li>
     <li><b>籌碼：</b>每人起始 2,000。胡牌時放槍的人付「底 ${BASE} ＋ 台數 × ${PER}」，自摸則三家都付。一場可以打一局、一圈（4 局）或一將（4 圈 16 局），結束時依籌碼排名。</li>
     <li><b>台數：</b>每個字 L3=1、L4=2、L5=3、L6=4，7 字母以上 +1、9 字母以上 +2；錯題本裡的字加倍；自摸 +1、門清 +1、3 個字以上全部同一等級（L3 以上）+3；每用一次提示 −1。</li>
-    <li><b>胡牌確認：</b>每個計台的字都要選出正確中文意思（表外字也要），選錯的字不算台並加入錯題本。答對不到 ${PASS * 100}% 就不算胡，這局直接流局（例如 3 題要全對、4 題至少對 3 題）。</li>
+    <li><b>胡牌確認：</b>每個字都要選出正確中文意思（L1、L2 和表外字也要），選錯的字不算台並加入錯題本。答對不到 ${PASS * 100}% 就不算胡，這局直接流局（例如 3 題要全對、4 題至少對 3 題）。</li>
     <li><b>電腦程度：</b>分 A1 到 C2 六級（設定裡改）。等級越高認得的字越多（C1、C2 會整份 6000 字，還會表外字）；不過電腦跟人一樣會看漏，每回合只注意到它會的字裡的一部分。A2 以上會吃牌，吃了就會亮出單字。</li>
     <li><b>剩餘字母：</b>牌桌上的「剩餘字母」表列出每個字母還有幾張沒出現過。</li>
     <li><b>攤牌：</b>一局結束後，每家的牌都會攤開，看得到別人拼了哪些字。</li>
