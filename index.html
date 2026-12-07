@@ -6800,7 +6800,7 @@ if (typeof module !== 'undefined') module.exports = LM;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const { ABC, WILD } = LM;
-const APP_VERSION = '20261207.1211';
+const APP_VERSION = '20261207.1233';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -7129,14 +7129,14 @@ function hAct(seat, a) {
     const easy = asked.filter(i => mustAll(r.words[i])), hard = asked.filter(i => !mustAll(r.words[i]));
     const easyMiss = easy.some(i => !ok[i]), hardRight = hard.filter(i => ok[i]).length;
     if (easyMiss || (hard.length && hardRight < hard.length * PASS)) {
-      // 炸胡: the would-be winner pays every other player what this hand would have been worth
+      // 詐胡: the would-be winner pays every other player what this hand would have been worth
       H.shows[seat] = { g: r.words.map(x => x.w), r: '' };
       const tai = scoreLines(r.words, r.words.map(() => true), r).total, amt = BASE + PER * Math.max(0, tai), delta = [0, 0, 0, 0];
       for (let q = 0; q < 4; q++) if (q !== seat && H.seats[q].kind !== 'off') { delta[q] += amt; delta[seat] -= amt; }
       delta.forEach((d, i) => H.scores[i] += d);
       H.res = { draw: true, zha: true, amt, tai, bust: { p: seat, right, n: asked.length, easyMiss, hr: hardRight, hn: hard.length, words: asked.map(i => ({ w: r.words[i].w, lv: r.words[i].lv, est: r.words[i].src === 'est', ok: ok[i] })) }, delta, last: r.last };
       H.log.push({ k: 'zha', p: seat });
-      H.msg = `${s.name}炸胡，賠每家 ${amt}。`; return pub();
+      H.msg = `${s.name}詐胡，賠每家 ${amt}。`; return pub();
     }
     const { lines, total } = scoreLines(r.words, ok, r);
     Object.assign(r, { pending: false, ok, lines, total, ...pay(seat, r.from, total) });
@@ -7344,7 +7344,7 @@ function endFlow() {
   }
   if (!V || V.ph !== 'end') { if ($('#mbody').dataset.kind === 'end') hideModal(); return; }
   const r = V.res;
-  if (r && r.draw) { if (L.shownRound !== V.g) { L.shownRound = V.g; showModal(`${r.last ? finalHTML() : ''}<h2>${r.zha ? '💥 炸胡' : '流局'}</h2><p class="sub">${r.bust ? `${r.bust.p === me ? '你' : esc(seatName(r.bust.p))}胡了，但${r.bust.easyMiss ? '答錯了 6000 字裡的字（這種要全對）' : `表外字只答對 ${r.bust.hr}/${r.bust.hn}（要一半以上）`}，${r.zha ? `算炸胡：賠其他每家 ${r.amt}（底 ${BASE}＋${r.tai} 台 × ${PER}）。` : '所以這局算流局，籌碼不變。'}${r.bust.words ? `<br>${r.bust.words.map(x => `${esc(x.w.toUpperCase())}${x.lv ? `<small>(${x.est ? '表外' : ''}L${x.lv})</small>` : ''} ${x.ok ? '✓' : '✗'}`).join('　')}` : ''}` : '牌摸完了，沒有人胡，籌碼不變。'}</p>${r.last ? '' : standingsHTML(r.zha ? r.delta : null)}<div id="reveal">${revealHTML()}</div>${nextBtn()}`, 'end'); } return; }
+  if (r && r.draw) { if (L.shownRound !== V.g) { L.shownRound = V.g; showModal(`${r.last ? finalHTML() : ''}<h2>${r.zha ? '💥 詐胡' : '流局'}</h2><p class="sub">${r.bust ? `${r.bust.p === me ? '你' : esc(seatName(r.bust.p))}胡了，但${r.bust.easyMiss ? '答錯了 6000 字裡的字（這種要全對）' : `表外字只答對 ${r.bust.hr}/${r.bust.hn}（要一半以上）`}，${r.zha ? `算詐胡：賠其他每家 ${r.amt}（底 ${BASE}＋${r.tai} 台 × ${PER}）。` : '所以這局算流局，籌碼不變。'}${r.bust.words ? `<br>${r.bust.words.map(x => `${esc(x.w.toUpperCase())}${x.lv ? `<small>(${x.est ? '表外' : ''}L${x.lv})</small>` : ''} ${x.ok ? '✓' : '✗'}`).join('　')}` : ''}` : '牌摸完了，沒有人胡，籌碼不變。'}</p>${r.last ? '' : standingsHTML(r.zha ? r.delta : null)}<div id="reveal">${revealHTML()}</div>${nextBtn()}`, 'end'); } return; }
   if (!r) return;
   if (r.pending) {
     if (r.winner === me && L.quizRound !== V.g) { L.quizRound = V.g; quizFlow(r.words); }
@@ -7422,7 +7422,7 @@ function quizFlow(ws) {
     const list = shuffle([...opts]);
     const nEasy = qs.filter(i => mustAll(ws[i])).length, nHard = qs.length - nEasy;
     const rule = [nEasy ? `6000 字裡的 ${nEasy} 題要全對` : '', nHard ? `表外字 ${nHard} 題至少對 ${Math.ceil(nHard * PASS)} 題（一半）` : ''].filter(Boolean).join('，');
-    showModal(`<h2>胡牌確認 ${k + 1}/${qs.length}</h2><p class="sub">選對中文意思，這個字才算數。${rule}，不然算炸胡、要賠其他每家。</p>
+    showModal(`<h2>胡牌確認 ${k + 1}/${qs.length}</h2><p class="sub">選對中文意思，這個字才算數。${rule}，不然算詐胡、要賠其他每家。</p>
       <div class="qw">${esc(x.w.toUpperCase())}${x.b !== x.w ? `<small>（${esc(x.b)}）</small>` : ''}</div>
       <div class="opts">${list.map((o, i) => `<button class="btn opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`, 'quiz');
     document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
@@ -7533,7 +7533,7 @@ const TUT = () => [
   ['👆 輪到你時', `<ol class="rl"><li>系統自動幫你摸一張。</li><li>依序點手牌拼字，拼字區會即時顯示是不是單字、幾級。</li><li>按「<b>組字</b>」。組好的字點一下可以拆開。</li><li>只點一張不要的牌，按「<b>打出</b>」。</li></ol><p class="note">卡住可以按「提示」，每局 3 次，每用一次少 1 台。</p>`],
   ['🀄 拿別人的牌', `<p>別人打出牌後，有幾秒可以按黃色的「<b>拿</b>」。</p><div class="tx">${tw('ca')}${tw('k', 'sm cl')}${tw('e')}<em>拿來的 K 放中間也行</em></div><p>用那張拼一個字亮出來，放在字的哪個位置都可以；剛好湊滿就直接胡。不想要就按「過」。</p>`],
   ['💰 台數和籌碼', `<p>每個字 L3＝1 台、L4＝2、L5＝3、L6＝4；7 個字母以上再 +1。自摸、門清、全部成字各 +1。</p><p>台數越多，別人付你越多籌碼：底 ${BASE}＋每台 ${PER}。</p><div class="tx">${tw('*')}<em>萬用牌可以當任何字母</em></div>`],
-  ['📚 胡了之後', `<p>胡牌時要選出每個單字的中文意思，連 L1、L2 的簡單字也要。選錯的字不算台，還會進「錯題本」，下次再拼到台數加倍；6000 字裡的字錯一個、或表外字答對不到一半，就算「炸胡」，要賠其他每家。</p><p>一局結算後才能查字、看別人排了什麼。想跟朋友一起玩，按上面的「對戰」。</p><p class="note">這份教學之後可以在「規則」裡再打開。</p>`]
+  ['📚 胡了之後', `<p>胡牌時要選出每個單字的中文意思，連 L1、L2 的簡單字也要。選錯的字不算台，還會進「錯題本」，下次再拼到台數加倍；6000 字裡的字錯一個、或表外字答對不到一半，就算「詐胡」，要賠其他每家。</p><p>一局結算後才能查字、看別人排了什麼。想跟朋友一起玩，按上面的「對戰」。</p><p class="note">這份教學之後可以在「規則」裡再打開。</p>`]
 ];
 let tutStep = 0;
 function showTut(i = 0) {
@@ -7555,7 +7555,7 @@ function panel(name) {
     <li><b>吃：</b>別人打牌後幾秒內可以按「拿」。拿來的牌放在字裡任何位置都行，拼成字亮出，或直接胡；但不能當眼。</li>
     <li><b>等級：</b>學測 6000 字照官方 L1–L6，變化形（-s、-ed、-ing）算原形。表外字依常見程度估等級（標「估」），太罕見的不收。</li>
     <li><b>台數：</b>L3＝1、L4＝2、L5＝3、L6＝4；7 字母 +1、9 字母 +2；錯題本的字加倍。自摸、門清、全字胡各 +1；3 個字以上同一等級（L3 以上）+3；每用一次提示 −1。</li>
-    <li><b>胡牌確認：</b>選出每個字的中文意思。6000 字裡的字（和 L1–L2 的字）要全對，表外字要對一半以上，否則「炸胡」：賠其他每家「底＋這手台數×每台」。答錯的字不算台，並進錯題本。</li>
+    <li><b>胡牌確認：</b>選出每個字的中文意思。6000 字裡的字（和 L1–L2 的字）要全對，表外字要對一半以上，否則「詐胡」：賠其他每家「底＋這手台數×每台」。答錯的字不算台，並進錯題本。</li>
     <li><b>籌碼：</b>起始 2,000。放槍的人付「底 ${BASE}＋每台 ${PER}」；自摸由其他每家各付一份。</li>
     <li><b>局數：</b>一局；一圈＝每人當一次莊（4 人就是 4 局）；一將＝4 圈。打完依籌碼排名。</li>
     <li><b>電腦：</b>A1–C2 六級。等級越高會的字越多（C1 以上也會表外字），但每回合只注意得到一部分，會看漏。A2 以上會吃牌。</li>
